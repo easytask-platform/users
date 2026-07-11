@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import 'package:users/controllers/auth_controller.dart';
+import 'package:users/core/theme/app_colors.dart';
+
+/// Bootstraps the session: validates any stored token via GET /me and routes
+/// to /home or /login. A server-unreachable blip offers a retry instead of
+/// silently dumping a returning user at the login screen.
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  bool _unreachable = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _bootstrap();
+  }
+
+  Future<void> _bootstrap() async {
+    setState(() => _unreachable = false);
+    try {
+      final loggedIn = await Get.find<AuthController>().bootstrap();
+      Get.offAllNamed(loggedIn ? '/home' : '/login');
+    } catch (_) {
+      // Network error with a stored session — keep the session, offer retry.
+      if (mounted) setState(() => _unreachable = true);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.surface,
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              'assets/images/Asset 3easytask.png',
+              height: 132,
+              errorBuilder: (context, error, stackTrace) => const Icon(
+                Icons.check_circle_outline_rounded,
+                size: 92,
+                color: AppColors.primary,
+              ),
+            ),
+            const SizedBox(height: 36),
+            if (_unreachable) ...[
+              const Icon(Icons.wifi_off_rounded,
+                  color: AppColors.muted, size: 26),
+              const SizedBox(height: 12),
+              const Text(
+                "Can't reach the server",
+                style: TextStyle(
+                  color: AppColors.ink,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 4),
+              const Text(
+                'Check your connection and try again.',
+                style: TextStyle(color: AppColors.muted, fontSize: 13.5),
+              ),
+              const SizedBox(height: 20),
+              OutlinedButton.icon(
+                onPressed: _bootstrap,
+                icon: const Icon(Icons.refresh_rounded, size: 18),
+                label: const Text('Retry'),
+              ),
+            ] else
+              const SizedBox(
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator(strokeWidth: 2.5),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

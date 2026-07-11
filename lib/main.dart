@@ -1,122 +1,312 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import 'package:users/controllers/auth_controller.dart';
+import 'package:users/controllers/notifications_controller.dart';
+import 'package:users/core/api/api_client.dart';
+import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/theme/app_text_theme.dart';
+import 'package:users/core/theme/dimens.dart';
+import 'package:users/core/util/ui.dart';
+import 'package:users/models/project.dart';
+import 'package:users/models/task.dart';
+import 'package:users/screens/auth/change_password_screen.dart';
+import 'package:users/screens/auth/forgot_password_screen.dart';
+import 'package:users/screens/auth/login_screen.dart';
+import 'package:users/screens/auth/signup_screen.dart';
+import 'package:users/screens/auth/splash_screen.dart';
+import 'package:users/screens/notifications/notification_list_screen.dart';
+import 'package:users/screens/projects/edit_project_screen.dart';
+import 'package:users/screens/projects/project_details_screen.dart';
+import 'package:users/screens/projects/projects_list_screen.dart';
+import 'package:users/screens/shell/app_shell.dart';
+import 'package:users/screens/tasks/edit_task_screen.dart';
+import 'package:users/screens/tasks/review_queue_screen.dart';
+import 'package:users/screens/tasks/task_details_screen.dart';
+import 'package:users/screens/tasks/tasks_browse_screen.dart';
+import 'package:users/screens/team/my_team_screen.dart';
+import 'package:users/services/activity_service.dart';
+import 'package:users/services/attachment_service.dart';
+import 'package:users/services/auth_service.dart';
+import 'package:users/services/comment_service.dart';
+import 'package:users/services/dashboard_service.dart';
+import 'package:users/services/notification_service.dart';
+import 'package:users/services/project_service.dart';
+import 'package:users/services/task_service.dart';
+import 'package:users/services/time_entry_service.dart';
+import 'package:users/services/user_service.dart';
 
 void main() {
-  runApp(const MyApp());
+  runZonedGuarded(() {
+    WidgetsFlutterBinding.ensureInitialized();
+
+    // Framework (build/layout/render) errors.
+    FlutterError.onError = (details) {
+      if (kDebugMode) {
+        FlutterError.dumpErrorToConsole(details, forceReport: true);
+      }
+      showUnexpectedError(details.exception);
+    };
+    // Last-resort handler for anything that escapes a screen's try/catch,
+    // so nothing fails silently in release.
+    PlatformDispatcher.instance.onError = (error, stack) {
+      showUnexpectedError(error);
+      return true;
+    };
+
+    runApp(const EasyTaskApp());
+  }, (error, stack) => showUnexpectedError(error));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class EasyTaskApp extends StatelessWidget {
+  const EasyTaskApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+    return GetMaterialApp(
+      title: 'EasyTask',
+      debugShowCheckedModeBanner: false,
+      theme: _buildTheme(),
+      initialBinding: AppBinding(),
+      initialRoute: '/',
+      getPages: _pages(),
+      unknownRoute: GetPage(
+        name: '/not-found',
+        page: () => const Scaffold(
+          body: Center(child: Text('Page not found')),
+        ),
       ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+    );
+  }
+
+  List<GetPage> _pages() {
+    Map<String, dynamic> args() =>
+        Get.arguments is Map ? Map<String, dynamic>.from(Get.arguments) : {};
+
+    return [
+      GetPage(name: '/', page: () => const SplashScreen()),
+      GetPage(
+        name: '/login',
+        page: () => const LoginScreen(),
+        transition: Transition.fadeIn,
+      ),
+      GetPage(name: '/signup', page: () => const SignUpScreen()),
+      GetPage(
+          name: '/forgot-password', page: () => const ForgotPasswordScreen()),
+      GetPage(
+          name: '/change-password', page: () => const ChangePasswordScreen()),
+      GetPage(
+        name: '/home',
+        page: () => const AppShell(),
+        transition: Transition.fadeIn,
+      ),
+      // Standalone (pushed) variants of the shell tabs:
+      GetPage(
+          name: '/projects-all',
+          page: () => const ProjectsListScreen(standalone: true)),
+      GetPage(
+          name: '/tasks',
+          page: () => const TasksBrowseScreen(standalone: true)),
+      GetPage(
+          name: '/notifications',
+          page: () => const NotificationListScreen(standalone: true)),
+      GetPage(
+        name: '/project-details',
+        page: () =>
+            ProjectDetailsScreen(projectId: args()['projectId'] as String),
+      ),
+      GetPage(
+        name: '/add-project',
+        page: () => const EditProjectScreen(),
+      ),
+      GetPage(
+        name: '/edit-project',
+        page: () => EditProjectScreen(project: args()['project'] as Project?),
+      ),
+      GetPage(
+        name: '/task-details',
+        page: () => TaskDetailsScreen(taskId: args()['taskId'] as String),
+      ),
+      GetPage(
+        name: '/add-task',
+        page: () => EditTaskScreen(projectId: args()['projectId'] as String?),
+      ),
+      GetPage(
+        name: '/edit-task',
+        page: () => EditTaskScreen(task: args()['task'] as Task?),
+      ),
+      GetPage(name: '/review-queue', page: () => const ReviewQueueScreen()),
+      GetPage(name: '/team', page: () => const MyTeamScreen()),
+    ];
+  }
+
+  ThemeData _buildTheme() {
+    return ThemeData(
+      fontFamily: AppTextTheme.fontFamily,
+      primaryColor: AppColors.primary,
+      scaffoldBackgroundColor: AppColors.background,
+      colorScheme: const ColorScheme.light().copyWith(
+        primary: AppColors.primary,
+        secondary: AppColors.accent,
+        surface: AppColors.surface,
+        error: AppColors.error,
+        onSurface: AppColors.ink,
+      ),
+      textTheme: AppTextTheme.lightTextTheme,
+      primaryTextTheme: AppTextTheme.lightTextTheme,
+      splashFactory: InkSparkle.splashFactory,
+      // Content-first: a clean white app bar with ink text, not a colored bar.
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        foregroundColor: AppColors.ink,
+        elevation: 0,
+        scrolledUnderElevation: 0.5,
+        centerTitle: false,
+        titleTextStyle: AppTextTheme.lightTextTheme.titleLarge,
+        iconTheme: const IconThemeData(color: AppColors.ink),
+      ),
+      cardTheme: CardThemeData(
+        color: AppColors.surface,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(borderRadius: Dimens.cardRadius),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
+          disabledForegroundColor: Colors.white,
+          elevation: 0,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: Dimens.fieldRadius),
+          padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 24),
+          textStyle: AppTextTheme.lightTextTheme.labelLarge
+              ?.copyWith(color: Colors.white),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          textStyle: AppTextTheme.lightTextTheme.labelLarge,
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          side: const BorderSide(color: AppColors.border),
+          shape: RoundedRectangleBorder(borderRadius: Dimens.fieldRadius),
+          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 22),
+          textStyle: AppTextTheme.lightTextTheme.labelLarge,
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.fieldFill,
+        border: OutlineInputBorder(
+          borderRadius: Dimens.fieldRadius,
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: Dimens.fieldRadius,
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.8),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: Dimens.fieldRadius,
+          borderSide: const BorderSide(color: AppColors.error, width: 1.4),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: Dimens.fieldRadius,
+          borderSide: const BorderSide(color: AppColors.error, width: 1.8),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: Dimens.fieldRadius,
+          borderSide: BorderSide.none,
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
+        hintStyle: AppTextTheme.lightTextTheme.bodyMedium
+            ?.copyWith(color: AppColors.faint),
+        labelStyle: AppTextTheme.lightTextTheme.bodyMedium,
+        floatingLabelStyle: const TextStyle(color: AppColors.primary),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.surface,
+        side: const BorderSide(color: AppColors.border),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Dimens.radiusPill),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: Dimens.cardRadius),
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+        ),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.surface,
+        surfaceTintColor: Colors.transparent,
+        indicatorColor: AppColors.indigoSoft,
+        elevation: 0,
+        labelTextStyle: WidgetStatePropertyAll(
+          AppTextTheme.lightTextTheme.labelSmall?.copyWith(letterSpacing: 0.2),
+        ),
+      ),
+      progressIndicatorTheme: const ProgressIndicatorThemeData(
+        color: AppColors.primary,
+      ),
+      dividerColor: AppColors.border,
+      dividerTheme: const DividerThemeData(color: AppColors.border, space: 1),
+      disabledColor: AppColors.faint,
+      hintColor: AppColors.faint,
+      tabBarTheme: TabBarThemeData(
+        indicatorColor: AppColors.primary,
+        labelColor: AppColors.primary,
+        unselectedLabelColor: AppColors.muted,
+        dividerColor: AppColors.border,
+      ),
     );
   }
 }
 
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
-
+/// Dependency graph: one ApiClient, one service per contract area, and the
+/// two app-wide controllers (session + notification badge).
+class AppBinding extends Bindings {
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
+  void dependencies() {
+    final api = ApiClient();
+    Get.put<ApiClient>(api, permanent: true);
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+    Get.put<AuthService>(AuthService(api), permanent: true);
+    Get.put<UserService>(UserService(api), permanent: true);
+    Get.put<ProjectService>(ProjectService(api), permanent: true);
+    Get.put<TaskService>(TaskService(api), permanent: true);
+    Get.put<CommentService>(CommentService(api), permanent: true);
+    Get.put<AttachmentService>(AttachmentService(api), permanent: true);
+    Get.put<TimeEntryService>(TimeEntryService(api), permanent: true);
+    Get.put<ActivityService>(ActivityService(api), permanent: true);
+    Get.put<NotificationService>(NotificationService(api), permanent: true);
+    Get.put<DashboardService>(DashboardService(api), permanent: true);
 
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+    Get.put<AuthController>(
+      AuthController(Get.find<AuthService>(), api),
+      permanent: true,
+    );
+    Get.put<NotificationsController>(
+      NotificationsController(Get.find<NotificationService>()),
+      permanent: true,
     );
   }
 }

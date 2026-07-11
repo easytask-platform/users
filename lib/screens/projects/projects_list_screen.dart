@@ -142,6 +142,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
       ),
       floatingActionButton: _auth.can(Permissions.projectManage)
           ? FloatingActionButton(
+              heroTag: 'fab_projects',
               backgroundColor: AppColors.primary,
               onPressed: () async {
                 await Get.toNamed('/add-project');

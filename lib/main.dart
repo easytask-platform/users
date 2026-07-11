@@ -150,7 +150,7 @@ class EasyTaskApp extends StatelessWidget {
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.light().copyWith(
         primary: AppColors.primary,
-        secondary: AppColors.accent,
+        secondary: AppColors.secondary,
         surface: AppColors.surface,
         error: AppColors.error,
         onSurface: AppColors.ink,

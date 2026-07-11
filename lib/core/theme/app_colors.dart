@@ -1,43 +1,43 @@
 import 'package:flutter/material.dart';
 
-/// EasyTask palette — "The Workspace": a confident indigo anchored by a warm
-/// amber accent on a cool-clean canvas. Status colors form an intentional
-/// family (not a rainbow): the lifecycle is the app's visual spine.
+/// EasyTask palette. Brand and status colors are the project's originals; the
+/// neutral tokens (ink/muted/border/…) are the redesign's structural additions
+/// for cleaner hierarchy and contrast.
 class AppColors {
-  // ---- Brand -------------------------------------------------------------
-  static const Color primary = Color(0xFF4C5BD4); // confident indigo
-  static const Color primaryDark = Color(0xFF3A47B0);
-  static const Color primaryLight = Color(0xFF8791E6);
-  static const Color secondary = Color(0xFF7A84E8); // supporting indigo
-  static const Color secondaryLight = Color(0xFFC3C8F5);
-  static const Color indigoSoft = Color(0xFFEEF0FB); // tint surface
+  // ---- Brand (original palette) -----------------------------------------
+  static const Color primary = Color(0xFF556AB0);
+  static const Color secondary = Color(0xFF9398CC);
+  static const Color primaryDark = Color(0xFF3A4F8A);
+  static const Color primaryLight = Color(0xFF7B8FC7);
+  static const Color secondaryLight = Color(0xFFB5BAE6);
+  static const Color indigoSoft = Color(0xFFEDEFF7); // light tint of primary
 
-  // ---- Warm accent (attention / highlights) ------------------------------
-  static const Color accent = Color(0xFFF6A733); // amber
-  static const Color accentDark = Color(0xFFDC8A16);
-  static const Color accentSoft = Color(0xFFFDF1DD);
+  // ---- Accent (kept for compatibility; matches the brand, not amber) -----
+  static const Color accent = Color(0xFF556AB0);
+  static const Color accentDark = Color(0xFF3A4F8A);
+  static const Color accentSoft = Color(0xFFEDEFF7);
 
-  // ---- Surfaces & text ---------------------------------------------------
-  static const Color background = Color(0xFFF6F7FB); // cool canvas
+  // ---- Surfaces & text (structural additions) ---------------------------
+  static const Color background = Color(0xFFF5F7FA);
   static const Color surface = Colors.white;
-  static const Color ink = Color(0xFF1B1F2A); // near-black, cool
-  static const Color inkSoft = Color(0xFF3A4152); // strong body text
+  static const Color ink = Color(0xFF232838); // near-black, cool
+  static const Color inkSoft = Color(0xFF3F4658); // strong body text
   static const Color muted = Color(0xFF6B7280); // secondary text
   static const Color faint = Color(0xFF9AA1AE); // captions / disabled text
   static const Color border = Color(0xFFE6E8F0); // hairline
-  static const Color fieldFill = Color(0xFFF1F2F8);
+  static const Color fieldFill = Color(0xFFF1F2F7);
 
-  // ---- Feedback ----------------------------------------------------------
-  static const Color error = Color(0xFFE05260);
-  static const Color errorSoft = Color(0xFFFCECEE);
-  static const Color success = Color(0xFF12B886);
-  static const Color warning = Color(0xFFF6A733);
+  // ---- Feedback (original) ----------------------------------------------
+  static const Color error = Color(0xFFE74C3C);
+  static const Color errorSoft = Color(0xFFFDECEA);
+  static const Color success = Color(0xFF2ECC71);
+  static const Color warning = Color(0xFFF39C12);
 
-  // ---- Status family (the lifecycle spine) -------------------------------
-  static const Color statusToDo = Color(0xFF64748B); // slate — not started
-  static const Color statusInProgress = Color(0xFF4C5BD4); // indigo — the work
-  static const Color statusInReview = Color(0xFFF6A733); // amber — waiting
-  static const Color statusApproved = Color(0xFF12B886); // emerald — done
-  static const Color statusReopened = Color(0xFFF97362); // coral — rework
-  static const Color statusCancelled = Color(0xFF9AA3B2); // muted — dropped
+  // ---- Status family (original) -----------------------------------------
+  static const Color statusToDo = Color(0xFF95A5A6);
+  static const Color statusInProgress = Color(0xFF3498DB);
+  static const Color statusInReview = Color(0xFFF39C12);
+  static const Color statusApproved = Color(0xFF2ECC71);
+  static const Color statusReopened = Color(0xFFE67E22);
+  static const Color statusCancelled = Color(0xFFE74C3C);
 }

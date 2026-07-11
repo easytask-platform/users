@@ -152,6 +152,7 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
       backgroundColor: AppColors.background,
       floatingActionButton: _auth.can(Permissions.taskManage)
           ? FloatingActionButton.extended(
+              heroTag: 'fab_tasks',
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               onPressed: () async {

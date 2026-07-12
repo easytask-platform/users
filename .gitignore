@@ -44,3 +44,6 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 graphify-out/
+
+# Firebase Android config (keep out of VCS)
+android/app/google-services.json

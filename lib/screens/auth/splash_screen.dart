@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
+import 'package:users/core/push/push_messages.dart';
 import 'package:users/core/theme/app_colors.dart';
 
 /// Bootstraps the session: validates any stored token via GET /me and routes
@@ -28,6 +29,11 @@ class _SplashScreenState extends State<SplashScreen> {
     try {
       final loggedIn = await Get.find<AuthController>().bootstrap();
       Get.offAllNamed(loggedIn ? '/home' : '/login');
+      // App opened by tapping a push notification: go to the task.
+      final taskId = PushMessages.takePendingTaskId();
+      if (loggedIn && taskId != null) {
+        Get.toNamed('/task-details', arguments: {'taskId': taskId});
+      }
     } catch (_) {
       // Network error with a stored session — keep the session, offer retry.
       if (mounted) setState(() => _unreachable = true);

@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:get/get.dart';
 
 import 'package:users/core/api/api_client.dart';
 import 'package:users/core/api/api_exception.dart';
+import 'package:users/core/push/push_service.dart';
 import 'package:users/models/user.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -10,8 +13,9 @@ import 'package:users/services/auth_service.dart';
 class AuthController extends GetxController {
   final AuthService _auth;
   final ApiClient _api;
+  final PushService _push;
 
-  AuthController(this._auth, this._api);
+  AuthController(this._auth, this._api, this._push);
 
   final Rxn<User> currentUser = Rxn<User>();
 
@@ -44,6 +48,7 @@ class AuthController extends GetxController {
     }
     try {
       currentUser.value = await _auth.me();
+      unawaited(_push.onLoggedIn());
       return true;
     } on ApiException catch (e) {
       // A network blip must NOT look like a logout: keep the tokens and let
@@ -61,6 +66,7 @@ class AuthController extends GetxController {
       refreshToken: result.refreshToken,
     );
     currentUser.value = result.user;
+    unawaited(_push.onLoggedIn());
   }
 
   Future<void> registerOrganization({
@@ -80,6 +86,7 @@ class AuthController extends GetxController {
       refreshToken: result.refreshToken,
     );
     currentUser.value = result.user;
+    unawaited(_push.onLoggedIn());
   }
 
   Future<void> changePassword({
@@ -91,8 +98,11 @@ class AuthController extends GetxController {
         newPassword: newPassword,
       );
 
-  /// Revokes the refresh token server-side, then clears local state.
+  /// Unregisters the push device, revokes the refresh token server-side,
+  /// then clears local state.
   Future<void> logout() async {
+    // Needs the still-valid access token, so it runs before anything clears.
+    await _push.onLoggingOut();
     final refresh = await _api.tokens.readRefreshToken();
     if (refresh != null && refresh.isNotEmpty) {
       try {

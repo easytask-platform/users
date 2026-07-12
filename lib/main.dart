@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -7,6 +9,8 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/controllers/notifications_controller.dart';
 import 'package:users/core/api/api_client.dart';
+import 'package:users/core/push/push_messages.dart';
+import 'package:users/core/push/push_service.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/theme/app_text_theme.dart';
 import 'package:users/core/theme/dimens.dart';
@@ -33,6 +37,7 @@ import 'package:users/services/attachment_service.dart';
 import 'package:users/services/auth_service.dart';
 import 'package:users/services/comment_service.dart';
 import 'package:users/services/dashboard_service.dart';
+import 'package:users/services/device_service.dart';
 import 'package:users/services/notification_service.dart';
 import 'package:users/services/project_service.dart';
 import 'package:users/services/task_service.dart';
@@ -40,8 +45,20 @@ import 'package:users/services/time_entry_service.dart';
 import 'package:users/services/user_service.dart';
 
 void main() {
-  runZonedGuarded(() {
+  runZonedGuarded(() async {
     WidgetsFlutterBinding.ensureInitialized();
+
+    // Firebase (push). Android-only; a failure must never block app startup.
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+      try {
+        await Firebase.initializeApp();
+        FirebaseMessaging.onBackgroundMessage(
+            firebaseMessagingBackgroundHandler);
+        await PushMessages.init();
+      } catch (e) {
+        debugPrint('Firebase init failed (push disabled): $e');
+      }
+    }
 
     // Framework (build/layout/render) errors.
     FlutterError.onError = (details) {
@@ -299,9 +316,12 @@ class AppBinding extends Bindings {
     Get.put<ActivityService>(ActivityService(api), permanent: true);
     Get.put<NotificationService>(NotificationService(api), permanent: true);
     Get.put<DashboardService>(DashboardService(api), permanent: true);
+    Get.put<DeviceService>(DeviceService(api), permanent: true);
+    Get.put<PushService>(PushService(Get.find<DeviceService>()),
+        permanent: true);
 
     Get.put<AuthController>(
-      AuthController(Get.find<AuthService>(), api),
+      AuthController(Get.find<AuthService>(), api, Get.find<PushService>()),
       permanent: true,
     );
     Get.put<NotificationsController>(

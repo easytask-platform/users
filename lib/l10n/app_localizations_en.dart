@@ -377,4 +377,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeLinkAlerts => 'Alerts';
+
+  @override
+  String get commonAll => 'All';
+
+  @override
+  String get commonAdd => 'Add';
+
+  @override
+  String get commonRemove => 'Remove';
+
+  @override
+  String get commonSort => 'Sort';
+
+  @override
+  String get commonName => 'Name';
+
+  @override
+  String get commonDescription => 'Description';
+
+  @override
+  String get commonStatus => 'Status';
+
+  @override
+  String get commonStartDate => 'Start Date';
+
+  @override
+  String get commonDueDate => 'Due Date';
+
+  @override
+  String get commonSaveChanges => 'Save Changes';
+
+  @override
+  String get sortDueDateAsc => 'Due date ↑';
+
+  @override
+  String get sortDueDateDesc => 'Due date ↓';
+
+  @override
+  String get sortNameAZ => 'Name A–Z';
+
+  @override
+  String get sortNewest => 'Newest first';
+
+  @override
+  String get projectsSearchHint => 'Search projects…';
+
+  @override
+  String get projectsEmpty => 'No projects found.';
+
+  @override
+  String projectsDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String projectsMembersCount(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get projDetailTitle => 'Project';
+
+  @override
+  String get projDetailEditTooltip => 'Edit project';
+
+  @override
+  String get projDetailAddMember => 'Add member';
+
+  @override
+  String projDetailMemberAdded(String name) {
+    return '$name added to the project.';
+  }
+
+  @override
+  String get projDetailRemoveMember => 'Remove member';
+
+  @override
+  String projDetailRemoveConfirm(String name) {
+    return 'Remove $name from this project?';
+  }
+
+  @override
+  String get projDetailStart => 'Start';
+
+  @override
+  String get projDetailDue => 'Due';
+
+  @override
+  String get projDetailTasksByStatus => 'Tasks by Status';
+
+  @override
+  String projDetailMembers(int count) {
+    return 'Members ($count)';
+  }
+
+  @override
+  String get projDetailNoMembers => 'No members yet.';
+
+  @override
+  String get viewList => 'List';
+
+  @override
+  String get viewKanban => 'Kanban';
+
+  @override
+  String get viewCalendar => 'Calendar';
+
+  @override
+  String get editProjTitleEdit => 'Edit Project';
+
+  @override
+  String get editProjTitleNew => 'New Project';
+
+  @override
+  String get editProjCheckDates => 'Check the dates';
+
+  @override
+  String get editProjDueBeforeStart => 'Due date must be after the start date';
+
+  @override
+  String get editProjUpdated => 'Project updated.';
+
+  @override
+  String get editProjCreated => 'Project created.';
+
+  @override
+  String get editProjEnterName => 'Enter a project name';
+
+  @override
+  String get editProjNameHint => 'Project name';
+
+  @override
+  String get editProjDescHint => 'What is this project about?';
+
+  @override
+  String get editProjCreate => 'Create Project';
+
+  @override
+  String get teamSearchHint => 'Search team members…';
+
+  @override
+  String get teamEmpty => 'No team members visible to you.';
+
+  @override
+  String get teamInactive => 'Inactive';
 }

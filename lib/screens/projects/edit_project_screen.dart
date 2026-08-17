@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/api/api_exception.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
@@ -53,6 +54,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
   static String _d(DateTime d) => d.toIso8601String().split('T').first;
 
   Future<void> _save() async {
+    final l10n = context.l10n;
     setState(() => _serverErrors = {});
     if (!_formKey.currentState!.validate()) return;
     if (_startDate != null && _dueDate != null && _dueDate!.isBefore(_startDate!)) {
@@ -60,8 +62,8 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
         ApiException(
             status: 400,
             code: 'VALIDATION',
-            message: 'Due date must be after the start date'),
-        title: 'Check the dates',
+            message: l10n.editProjDueBeforeStart),
+        title: l10n.editProjCheckDates,
       );
       return;
     }
@@ -77,7 +79,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
           startDate: _startDate == null ? null : _d(_startDate!),
           dueDate: _dueDate == null ? null : _d(_dueDate!),
         );
-        showSuccess('Project updated.');
+        showSuccess(l10n.editProjUpdated);
       } else {
         await _service.create(
           name: _nameController.text.trim(),
@@ -86,7 +88,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
           startDate: _startDate == null ? null : _d(_startDate!),
           dueDate: _dueDate == null ? null : _d(_dueDate!),
         );
-        showSuccess('Project created.');
+        showSuccess(l10n.editProjCreated);
       }
       Get.back();
     } on ApiException catch (e) {
@@ -119,7 +121,10 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit Project' : 'New Project')),
+      appBar: AppBar(
+          title: Text(isEdit
+              ? context.l10n.editProjTitleEdit
+              : context.l10n.editProjTitleNew)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -134,12 +139,12 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                     final server = fieldError(_serverErrors, 'name');
                     if (server != null) return server;
                     return v == null || v.trim().isEmpty
-                        ? 'Enter a project name'
+                        ? context.l10n.editProjEnterName
                         : null;
                   },
-                  decoration: const InputDecoration(
-                    labelText: 'Name',
-                    hintText: 'Project name',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.commonName,
+                    hintText: context.l10n.editProjNameHint,
                   ),
                 ),
                 const SizedBox(height: 18),
@@ -147,16 +152,17 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                   controller: _descriptionController,
                   maxLines: 4,
                   validator: (v) => fieldError(_serverErrors, 'description'),
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
-                    hintText: 'What is this project about?',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.commonDescription,
+                    hintText: context.l10n.editProjDescHint,
                     alignLabelWithHint: true,
                   ),
                 ),
                 const SizedBox(height: 18),
                 DropdownButtonFormField<String>(
                   initialValue: _status,
-                  decoration: const InputDecoration(labelText: 'Status'),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.commonStatus),
                   items: [
                     for (final s in Labels.projectStatuses)
                       DropdownMenuItem(
@@ -169,7 +175,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                   children: [
                     Expanded(
                       child: _dateField(
-                        label: 'Start Date',
+                        label: context.l10n.commonStartDate,
                         value: _startDate,
                         onTap: () => _pickDate(start: true),
                       ),
@@ -177,7 +183,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                     const SizedBox(width: 12),
                     Expanded(
                       child: _dateField(
-                        label: 'Due Date',
+                        label: context.l10n.commonDueDate,
                         value: _dueDate,
                         onTap: () => _pickDate(start: false),
                       ),
@@ -196,7 +202,10 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : Text(isEdit ? 'Save Changes' : 'Create Project',
+                        : Text(
+                            isEdit
+                                ? context.l10n.commonSaveChanges
+                                : context.l10n.editProjCreate,
                             style: const TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600)),
                   ),
@@ -204,7 +213,7 @@ class _EditProjectScreenState extends State<EditProjectScreen> {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _isLoading ? null : Get.back,
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.commonCancel),
                 ),
               ],
             ),

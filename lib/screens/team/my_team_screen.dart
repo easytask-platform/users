@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/user.dart';
 import 'package:users/services/user_service.dart';
@@ -104,7 +105,7 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('My Team')),
+      appBar: AppBar(title: Text(context.l10n.homeStatMyTeam)),
       body: Column(
         children: [
           Padding(
@@ -115,9 +116,9 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
                 _debounce?.cancel();
                 _debounce = Timer(const Duration(milliseconds: 400), _load);
               },
-              decoration: const InputDecoration(
-                hintText: 'Search team members…',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: context.l10n.teamSearchHint,
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
           ),
@@ -127,9 +128,9 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
                 : _error != null
                     ? ErrorState(error: _error!, onRetry: _load)
                     : _items.isEmpty
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.groups_outlined,
-                            message: 'No team members visible to you.',
+                            message: context.l10n.teamEmpty,
                           )
                         : RefreshIndicator(
                             onRefresh: _load,
@@ -171,7 +172,7 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
                                     title: Text(user.fullName),
                                     subtitle: Text(
                                       '${user.email}\n${Labels.role(user.role)}'
-                                      '${user.active ? '' : ' · Inactive'}',
+                                      '${user.active ? '' : ' · ${context.l10n.teamInactive}'}',
                                       style: const TextStyle(fontSize: 12),
                                     ),
                                     isThreeLine: true,

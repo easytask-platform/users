@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/project.dart';
 import 'package:users/services/project_service.dart';
@@ -120,22 +121,28 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Projects'),
+        title: Text(context.l10n.navProjects),
         automaticallyImplyLeading: widget.standalone,
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.sort),
-            tooltip: 'Sort',
+            tooltip: context.l10n.commonSort,
             onSelected: (value) {
               setState(() => _sort = value);
               _load();
             },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'dueDate,asc', child: Text('Due date ↑')),
-              PopupMenuItem(value: 'dueDate,desc', child: Text('Due date ↓')),
-              PopupMenuItem(value: 'name,asc', child: Text('Name A–Z')),
+            itemBuilder: (context) => [
               PopupMenuItem(
-                  value: 'createdAt,desc', child: Text('Newest first')),
+                  value: 'dueDate,asc',
+                  child: Text(context.l10n.sortDueDateAsc)),
+              PopupMenuItem(
+                  value: 'dueDate,desc',
+                  child: Text(context.l10n.sortDueDateDesc)),
+              PopupMenuItem(
+                  value: 'name,asc', child: Text(context.l10n.sortNameAZ)),
+              PopupMenuItem(
+                  value: 'createdAt,desc',
+                  child: Text(context.l10n.sortNewest)),
             ],
           ),
         ],
@@ -159,7 +166,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
               controller: _searchController,
               onChanged: _onSearchChanged,
               decoration: InputDecoration(
-                hintText: 'Search projects…',
+                hintText: context.l10n.projectsSearchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _searchController.text.isEmpty
                     ? null
@@ -179,7 +186,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               children: [
-                _statusChip(null, 'All'),
+                _statusChip(null, context.l10n.commonAll),
                 for (final s in Labels.projectStatuses)
                   _statusChip(s, Labels.projectStatus(s)),
               ],
@@ -191,9 +198,9 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
                 : _error != null
                     ? ErrorState(error: _error!, onRetry: _load)
                     : _items.isEmpty
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.folder_off_outlined,
-                            message: 'No projects found.',
+                            message: context.l10n.projectsEmpty,
                           )
                         : RefreshIndicator(
                             onRefresh: _load,
@@ -222,7 +229,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
   Widget _statusChip(String? value, String label) {
     final selected = _statusFilter == value;
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: ChoiceChip(
         label: Text(label),
         selected: selected,
@@ -300,7 +307,7 @@ class _ProjectCard extends StatelessWidget {
                   Icon(Icons.event, size: 14, color: Colors.grey.shade500),
                   const SizedBox(width: 4),
                   Text(
-                    'Due ${Labels.date(project.dueDate)}',
+                    context.l10n.projectsDue(Labels.date(project.dueDate)),
                     style:
                         TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
@@ -309,7 +316,7 @@ class _ProjectCard extends StatelessWidget {
                       size: 14, color: Colors.grey.shade500),
                   const SizedBox(width: 4),
                   Text(
-                    '${project.memberCount} members',
+                    context.l10n.projectsMembersCount(project.memberCount),
                     style:
                         TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),

@@ -377,4 +377,150 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get homeLinkAlerts => 'التنبيهات';
+
+  @override
+  String get commonAll => 'الكل';
+
+  @override
+  String get commonAdd => 'إضافة';
+
+  @override
+  String get commonRemove => 'إزالة';
+
+  @override
+  String get commonSort => 'فرز';
+
+  @override
+  String get commonName => 'الاسم';
+
+  @override
+  String get commonDescription => 'الوصف';
+
+  @override
+  String get commonStatus => 'الحالة';
+
+  @override
+  String get commonStartDate => 'تاريخ البدء';
+
+  @override
+  String get commonDueDate => 'تاريخ الاستحقاق';
+
+  @override
+  String get commonSaveChanges => 'حفظ التغييرات';
+
+  @override
+  String get sortDueDateAsc => 'تاريخ الاستحقاق ↑';
+
+  @override
+  String get sortDueDateDesc => 'تاريخ الاستحقاق ↓';
+
+  @override
+  String get sortNameAZ => 'الاسم أ–ي';
+
+  @override
+  String get sortNewest => 'الأحدث أولاً';
+
+  @override
+  String get projectsSearchHint => 'ابحث في المشاريع…';
+
+  @override
+  String get projectsEmpty => 'لا توجد مشاريع.';
+
+  @override
+  String projectsDue(String date) {
+    return 'الاستحقاق $date';
+  }
+
+  @override
+  String projectsMembersCount(int count) {
+    return '$count من الأعضاء';
+  }
+
+  @override
+  String get projDetailTitle => 'المشروع';
+
+  @override
+  String get projDetailEditTooltip => 'تعديل المشروع';
+
+  @override
+  String get projDetailAddMember => 'إضافة عضو';
+
+  @override
+  String projDetailMemberAdded(String name) {
+    return 'تمت إضافة $name إلى المشروع.';
+  }
+
+  @override
+  String get projDetailRemoveMember => 'إزالة عضو';
+
+  @override
+  String projDetailRemoveConfirm(String name) {
+    return 'إزالة $name من هذا المشروع؟';
+  }
+
+  @override
+  String get projDetailStart => 'البدء';
+
+  @override
+  String get projDetailDue => 'الاستحقاق';
+
+  @override
+  String get projDetailTasksByStatus => 'المهام حسب الحالة';
+
+  @override
+  String projDetailMembers(int count) {
+    return 'الأعضاء ($count)';
+  }
+
+  @override
+  String get projDetailNoMembers => 'لا يوجد أعضاء بعد.';
+
+  @override
+  String get viewList => 'قائمة';
+
+  @override
+  String get viewKanban => 'كانبان';
+
+  @override
+  String get viewCalendar => 'التقويم';
+
+  @override
+  String get editProjTitleEdit => 'تعديل المشروع';
+
+  @override
+  String get editProjTitleNew => 'مشروع جديد';
+
+  @override
+  String get editProjCheckDates => 'تحقق من التواريخ';
+
+  @override
+  String get editProjDueBeforeStart =>
+      'يجب أن يكون تاريخ الاستحقاق بعد تاريخ البدء';
+
+  @override
+  String get editProjUpdated => 'تم تحديث المشروع.';
+
+  @override
+  String get editProjCreated => 'تم إنشاء المشروع.';
+
+  @override
+  String get editProjEnterName => 'أدخل اسم المشروع';
+
+  @override
+  String get editProjNameHint => 'اسم المشروع';
+
+  @override
+  String get editProjDescHint => 'ما موضوع هذا المشروع؟';
+
+  @override
+  String get editProjCreate => 'إنشاء المشروع';
+
+  @override
+  String get teamSearchHint => 'ابحث في أعضاء الفريق…';
+
+  @override
+  String get teamEmpty => 'لا يوجد أعضاء فريق ظاهرون لك.';
+
+  @override
+  String get teamInactive => 'غير نشط';
 }

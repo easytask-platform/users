@@ -141,5 +141,85 @@
   "homeStatTeamOverdue": "Team Overdue",
   "homeStatMyTeam": "My Team",
   "homeLinkCalendar": "Calendar",
-  "homeLinkAlerts": "Alerts"
+  "homeLinkAlerts": "Alerts",
+  "commonAll": "All",
+  "commonAdd": "Add",
+  "commonRemove": "Remove",
+  "commonSort": "Sort",
+  "commonName": "Name",
+  "commonDescription": "Description",
+  "commonStatus": "Status",
+  "commonStartDate": "Start Date",
+  "commonDueDate": "Due Date",
+  "commonSaveChanges": "Save Changes",
+  "sortDueDateAsc": "Due date ↑",
+  "sortDueDateDesc": "Due date ↓",
+  "sortNameAZ": "Name A–Z",
+  "sortNewest": "Newest first",
+  "projectsSearchHint": "Search projects…",
+  "projectsEmpty": "No projects found.",
+  "projectsDue": "Due {date}",
+  "@projectsDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "projectsMembersCount": "{count} members",
+  "@projectsMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projDetailTitle": "Project",
+  "projDetailEditTooltip": "Edit project",
+  "projDetailAddMember": "Add member",
+  "projDetailMemberAdded": "{name} added to the project.",
+  "@projDetailMemberAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projDetailRemoveMember": "Remove member",
+  "projDetailRemoveConfirm": "Remove {name} from this project?",
+  "@projDetailRemoveConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "projDetailStart": "Start",
+  "projDetailDue": "Due",
+  "projDetailTasksByStatus": "Tasks by Status",
+  "projDetailMembers": "Members ({count})",
+  "@projDetailMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "projDetailNoMembers": "No members yet.",
+  "viewList": "List",
+  "viewKanban": "Kanban",
+  "viewCalendar": "Calendar",
+  "editProjTitleEdit": "Edit Project",
+  "editProjTitleNew": "New Project",
+  "editProjCheckDates": "Check the dates",
+  "editProjDueBeforeStart": "Due date must be after the start date",
+  "editProjUpdated": "Project updated.",
+  "editProjCreated": "Project created.",
+  "editProjEnterName": "Enter a project name",
+  "editProjNameHint": "Project name",
+  "editProjDescHint": "What is this project about?",
+  "editProjCreate": "Create Project",
+  "teamSearchHint": "Search team members…",
+  "teamEmpty": "No team members visible to you.",
+  "teamInactive": "Inactive"
 }

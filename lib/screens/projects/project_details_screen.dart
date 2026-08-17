@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
@@ -60,15 +61,16 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   }
 
   Future<void> _addMember() async {
+    final l10n = context.l10n;
     final user = await UserPicker.pickOne(
       context,
       excludeIds: _members.map((m) => m.id).toSet(),
-      title: 'Add member',
+      title: l10n.projDetailAddMember,
     );
     if (user == null) return;
     try {
       await _service.addMember(widget.projectId, user.id);
-      showSuccess('${user.fullName} added to the project.');
+      showSuccess(l10n.projDetailMemberAdded(user.fullName));
       _load();
     } catch (e) {
       showApiError(e);
@@ -79,17 +81,17 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove member'),
-        content: Text('Remove ${user.fullName} from this project?'),
+        title: Text(context.l10n.projDetailRemoveMember),
+        content: Text(context.l10n.projDetailRemoveConfirm(user.fullName)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Remove'),
+            child: Text(context.l10n.commonRemove),
           ),
         ],
       ),
@@ -108,12 +110,12 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: Text(_project?.name ?? 'Project'),
+        title: Text(_project?.name ?? context.l10n.projDetailTitle),
         actions: [
           if (_auth.can(Permissions.projectManage) && _project != null)
             IconButton(
               icon: const Icon(Icons.edit_outlined),
-              tooltip: 'Edit project',
+              tooltip: context.l10n.projDetailEditTooltip,
               onPressed: () async {
                 await Get.toNamed('/edit-project', arguments: {
                   'project': _project,
@@ -189,9 +191,9 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              _dateChip('Start', p.startDate),
+              _dateChip(context.l10n.projDetailStart, p.startDate),
               const SizedBox(width: 10),
-              _dateChip('Due', p.dueDate),
+              _dateChip(context.l10n.projDetailDue, p.dueDate),
             ],
           ),
           const SizedBox(height: 14),
@@ -258,8 +260,8 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Tasks by Status',
-              style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(context.l10n.projDetailTasksByStatus,
+              style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
@@ -304,21 +306,21 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
         children: [
           Row(
             children: [
-              Text('Members (${_members.length})',
+              Text(context.l10n.projDetailMembers(_members.length),
                   style: const TextStyle(fontWeight: FontWeight.w700)),
               const Spacer(),
               if (_auth.can(Permissions.projectManage))
                 TextButton.icon(
                   onPressed: _addMember,
                   icon: const Icon(Icons.person_add_alt, size: 18),
-                  label: const Text('Add'),
+                  label: Text(context.l10n.commonAdd),
                 ),
             ],
           ),
           if (_members.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text('No members yet.',
+              child: Text(context.l10n.projDetailNoMembers,
                   style: TextStyle(color: Colors.grey.shade600)),
             )
           else
@@ -367,11 +369,12 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
 
     return Row(
       children: [
-        shortcut('List', Icons.list, 'list'),
+        shortcut(context.l10n.viewList, Icons.list, 'list'),
         const SizedBox(width: 8),
-        shortcut('Kanban', Icons.view_kanban_outlined, 'kanban'),
+        shortcut(context.l10n.viewKanban, Icons.view_kanban_outlined, 'kanban'),
         const SizedBox(width: 8),
-        shortcut('Calendar', Icons.calendar_month_outlined, 'calendar'),
+        shortcut(context.l10n.viewCalendar, Icons.calendar_month_outlined,
+            'calendar'),
       ],
     );
   }

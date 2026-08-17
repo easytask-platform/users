@@ -823,6 +823,276 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alerts'**
   String get homeLinkAlerts;
+
+  /// No description provided for @commonAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get commonAll;
+
+  /// No description provided for @commonAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get commonAdd;
+
+  /// No description provided for @commonRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get commonRemove;
+
+  /// No description provided for @commonSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get commonSort;
+
+  /// No description provided for @commonName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get commonName;
+
+  /// No description provided for @commonDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get commonDescription;
+
+  /// No description provided for @commonStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get commonStatus;
+
+  /// No description provided for @commonStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get commonStartDate;
+
+  /// No description provided for @commonDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Date'**
+  String get commonDueDate;
+
+  /// No description provided for @commonSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get commonSaveChanges;
+
+  /// No description provided for @sortDueDateAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date ↑'**
+  String get sortDueDateAsc;
+
+  /// No description provided for @sortDueDateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date ↓'**
+  String get sortDueDateDesc;
+
+  /// No description provided for @sortNameAZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Name A–Z'**
+  String get sortNameAZ;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get sortNewest;
+
+  /// No description provided for @projectsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects…'**
+  String get projectsSearchHint;
+
+  /// No description provided for @projectsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects found.'**
+  String get projectsEmpty;
+
+  /// No description provided for @projectsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String projectsDue(String date);
+
+  /// No description provided for @projectsMembersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String projectsMembersCount(int count);
+
+  /// No description provided for @projDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get projDetailTitle;
+
+  /// No description provided for @projDetailEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit project'**
+  String get projDetailEditTooltip;
+
+  /// No description provided for @projDetailAddMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get projDetailAddMember;
+
+  /// No description provided for @projDetailMemberAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} added to the project.'**
+  String projDetailMemberAdded(String name);
+
+  /// No description provided for @projDetailRemoveMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove member'**
+  String get projDetailRemoveMember;
+
+  /// No description provided for @projDetailRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this project?'**
+  String projDetailRemoveConfirm(String name);
+
+  /// No description provided for @projDetailStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get projDetailStart;
+
+  /// No description provided for @projDetailDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get projDetailDue;
+
+  /// No description provided for @projDetailTasksByStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks by Status'**
+  String get projDetailTasksByStatus;
+
+  /// No description provided for @projDetailMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members ({count})'**
+  String projDetailMembers(int count);
+
+  /// No description provided for @projDetailNoMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'No members yet.'**
+  String get projDetailNoMembers;
+
+  /// No description provided for @viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get viewList;
+
+  /// No description provided for @viewKanban.
+  ///
+  /// In en, this message translates to:
+  /// **'Kanban'**
+  String get viewKanban;
+
+  /// No description provided for @viewCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get viewCalendar;
+
+  /// No description provided for @editProjTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Project'**
+  String get editProjTitleEdit;
+
+  /// No description provided for @editProjTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Project'**
+  String get editProjTitleNew;
+
+  /// No description provided for @editProjCheckDates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the dates'**
+  String get editProjCheckDates;
+
+  /// No description provided for @editProjDueBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date must be after the start date'**
+  String get editProjDueBeforeStart;
+
+  /// No description provided for @editProjUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Project updated.'**
+  String get editProjUpdated;
+
+  /// No description provided for @editProjCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Project created.'**
+  String get editProjCreated;
+
+  /// No description provided for @editProjEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a project name'**
+  String get editProjEnterName;
+
+  /// No description provided for @editProjNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name'**
+  String get editProjNameHint;
+
+  /// No description provided for @editProjDescHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is this project about?'**
+  String get editProjDescHint;
+
+  /// No description provided for @editProjCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Project'**
+  String get editProjCreate;
+
+  /// No description provided for @teamSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search team members…'**
+  String get teamSearchHint;
+
+  /// No description provided for @teamEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No team members visible to you.'**
+  String get teamEmpty;
+
+  /// No description provided for @teamInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get teamInactive;
 }
 
 class _AppLocalizationsDelegate

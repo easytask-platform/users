@@ -10,6 +10,7 @@ import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/labels.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/attachment.dart';
 import 'package:users/models/task.dart';
@@ -69,12 +70,13 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
   }
 
   Future<void> _pickAndUpload() async {
+    final l10n = context.l10n;
     FilePickerResult? result;
     try {
       result = await FilePicker.platform.pickFiles(withData: true);
     } catch (e) {
       // Picker can throw on some OEMs (permission denied, plugin failure).
-      showApiErrorDialog(e, title: 'Could not open the file picker');
+      showApiErrorDialog(e, title: l10n.attachPickerFailed);
       return;
     }
     if (result == null || result.files.isEmpty) return;
@@ -85,10 +87,9 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
         ApiException(
           status: 0,
           code: 'FILE_UNREADABLE',
-          message:
-              "Couldn't read ${file.name}. Try a different file or copy it to local storage first.",
+          message: l10n.attachUnreadableBody(file.name),
         ),
-        title: 'File could not be read',
+        title: l10n.attachUnreadableTitle,
       );
       return;
     }
@@ -99,9 +100,9 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
           status: 413,
           code: 'FILE_TOO_LARGE',
           message:
-              '${file.name} is ${Labels.fileSize(bytes.length)} — the limit is 10 MB.',
+              l10n.attachTooLargeBody(file.name, Labels.fileSize(bytes.length)),
         ),
-        title: 'File too large',
+        title: l10n.attachTooLargeTitle,
       );
       return;
     }
@@ -113,16 +114,17 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
         filename: file.name,
         bytes: bytes,
       );
-      showSuccess('${file.name} uploaded.');
+      showSuccess(l10n.attachUploaded(file.name));
       await _load();
     } catch (e) {
-      showApiError(e, title: 'Upload failed');
+      showApiError(e, title: l10n.attachUploadFailed);
     } finally {
       if (mounted) setState(() => _uploading = false);
     }
   }
 
   Future<void> _download(Attachment attachment) async {
+    final l10n = context.l10n;
     setState(() => _downloadingId = attachment.id);
     try {
       final bytes = await _service.download(attachment.id);
@@ -131,30 +133,31 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
       await File(path).writeAsBytes(bytes);
       final result = await OpenFilex.open(path);
       if (result.type != ResultType.done) {
-        showSuccess('Saved to $path', title: 'Downloaded');
+        showSuccess(l10n.attachSavedTo(path), title: l10n.attachDownloadedTitle);
       }
     } catch (e) {
-      showApiErrorDialog(e, title: 'Download failed');
+      showApiErrorDialog(e, title: l10n.attachDownloadFailed);
     } finally {
       if (mounted) setState(() => _downloadingId = null);
     }
   }
 
   Future<void> _delete(Attachment attachment) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete attachment'),
-        content: Text('Delete ${attachment.originalFilename}?'),
+        title: Text(l10n.attachDeleteTitle),
+        content: Text(l10n.attachDeleteConfirm(attachment.originalFilename)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -164,7 +167,7 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
       await _service.remove(attachment.id);
       _load();
     } catch (e) {
-      showApiErrorDialog(e, title: 'Delete failed');
+      showApiErrorDialog(e, title: l10n.commonDeleteFailed);
     }
   }
 
@@ -194,9 +197,9 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
               : _error != null
                   ? ErrorState(error: _error!, onRetry: _load)
                   : _items.isEmpty
-                      ? const EmptyState(
+                      ? EmptyState(
                           icon: Icons.attach_file,
-                          message: 'No attachments yet.',
+                          message: context.l10n.attachEmpty,
                         )
                       : RefreshIndicator(
                           onRefresh: _load,
@@ -223,7 +226,9 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
                           strokeWidth: 2, color: Colors.white),
                     )
                   : const Icon(Icons.upload_file),
-              label: Text(_uploading ? 'Uploading…' : 'Upload File (max 10 MB)'),
+              label: Text(_uploading
+                  ? context.l10n.attachUploading
+                  : context.l10n.attachUploadButton),
             ),
           ),
         ),
@@ -267,13 +272,13 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
                   )
                 : IconButton(
                     icon: const Icon(Icons.download_outlined),
-                    tooltip: 'Download',
+                    tooltip: context.l10n.attachDownloadTooltip,
                     onPressed: () => _download(attachment),
                   ),
             if (_canDelete(attachment))
               IconButton(
                 icon: Icon(Icons.delete_outline, color: Colors.red.shade300),
-                tooltip: 'Delete',
+                tooltip: context.l10n.attachDeleteTooltip,
                 onPressed: () => _delete(attachment),
               ),
           ],

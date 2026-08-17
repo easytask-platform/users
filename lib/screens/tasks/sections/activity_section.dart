@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/activity.dart';
 import 'package:users/services/activity_service.dart';
@@ -58,9 +59,9 @@ class _ActivitySectionState extends State<ActivitySection>
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_error != null) return ErrorState(error: _error!, onRetry: _load);
     if (_items.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.history,
-        message: 'No activity recorded yet.',
+        message: context.l10n.activityEmpty,
       );
     }
     return RefreshIndicator(

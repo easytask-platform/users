@@ -916,4 +916,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editTaskCreate => 'Create Task';
+
+  @override
+  String attachUnreadableBody(String name) {
+    return 'Couldn\'t read $name. Try a different file or copy it to local storage first.';
+  }
+
+  @override
+  String attachTooLargeBody(String name, String size) {
+    return '$name is $size — the limit is 10 MB.';
+  }
+
+  @override
+  String get attachDownloadedTitle => 'Downloaded';
+
+  @override
+  String get attachDeleteTooltip => 'Delete';
+
+  @override
+  String timeLogged(String hours) {
+    return 'Logged $hours.';
+  }
+
+  @override
+  String get timeLoggedLabel => 'Logged';
+
+  @override
+  String get timeEstimatedLabel => 'Estimated';
+
+  @override
+  String get timerRunning => 'Timer running…';
+
+  @override
+  String get timerPaused => 'Paused';
+
+  @override
+  String get timerNoteHint => 'What are you working on?';
+
+  @override
+  String get timerStopSave => 'Stop & Save';
+
+  @override
+  String get timerDiscard => 'Discard';
 }

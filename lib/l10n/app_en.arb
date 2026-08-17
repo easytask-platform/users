@@ -440,5 +440,41 @@
   "editTaskHoursPositive": "Enter a positive number of hours",
   "editTaskEstimatedHours": "Estimated Hours",
   "editTaskTapAssign": "Tap to assign people",
-  "editTaskCreate": "Create Task"
+  "editTaskCreate": "Create Task",
+  "attachUnreadableBody": "Couldn't read {name}. Try a different file or copy it to local storage first.",
+  "@attachUnreadableBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachTooLargeBody": "{name} is {size} — the limit is 10 MB.",
+  "@attachTooLargeBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "attachDownloadedTitle": "Downloaded",
+  "attachDeleteTooltip": "Delete",
+  "timeLogged": "Logged {hours}.",
+  "@timeLogged": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLoggedLabel": "Logged",
+  "timeEstimatedLabel": "Estimated",
+  "timerRunning": "Timer running…",
+  "timerPaused": "Paused",
+  "timerNoteHint": "What are you working on?",
+  "timerStopSave": "Stop & Save",
+  "timerDiscard": "Discard"
 }

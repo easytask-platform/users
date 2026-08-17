@@ -763,7 +763,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String attachSavedTo(String path) {
-    return 'حُفظ في $path';
+    return 'تم الحفظ في $path';
   }
 
   @override
@@ -790,10 +790,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get attachDownloadTooltip => 'تنزيل';
 
   @override
-  String get timeSaveFailed => 'تعذر حفظ إدخال الوقت';
+  String get timeSaveFailed => 'تعذر حفظ تسجيل الوقت';
 
   @override
-  String get timeDeleteTitle => 'حذف إدخال الوقت';
+  String get timeDeleteTitle => 'حذف تسجيل الوقت';
 
   @override
   String timeDeleteConfirm(String hours, String date) {
@@ -818,13 +818,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get timeManualEntry => 'إدخال يدوي';
 
   @override
-  String get timeStartTimer => 'تشغيل المؤقت';
+  String get timeStartTimer => 'بدء المؤقّت';
 
   @override
   String get timeLogTitle => 'تسجيل وقت';
 
   @override
-  String get timeEditTitle => 'تعديل إدخال الوقت';
+  String get timeEditTitle => 'تعديل تسجيل الوقت';
 
   @override
   String get timeWorkDate => 'تاريخ العمل';
@@ -836,10 +836,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get timeHoursMax => 'بحد أقصى 24 ساعة لكل إدخال';
 
   @override
-  String get timeHoursSpent => 'الساعات المستغرقة';
+  String get timeHoursSpent => 'الساعات';
 
   @override
-  String get timeNoteOptional => 'ملاحظة (اختياري)';
+  String get timeNoteOptional => 'ملاحظة (اختيارية)';
 
   @override
   String get timeTimerRunning => 'المؤقت يعمل…';
@@ -915,4 +915,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editTaskCreate => 'إنشاء المهمة';
+
+  @override
+  String attachUnreadableBody(String name) {
+    return 'تعذرت قراءة $name. جرّب ملفاً آخر أو انسخه إلى التخزين المحلي أولاً.';
+  }
+
+  @override
+  String attachTooLargeBody(String name, String size) {
+    return 'حجم $name هو $size — الحد الأقصى 10 MB.';
+  }
+
+  @override
+  String get attachDownloadedTitle => 'تم التنزيل';
+
+  @override
+  String get attachDeleteTooltip => 'حذف';
+
+  @override
+  String timeLogged(String hours) {
+    return 'تم تسجيل $hours.';
+  }
+
+  @override
+  String get timeLoggedLabel => 'المسجَّل';
+
+  @override
+  String get timeEstimatedLabel => 'المقدَّر';
+
+  @override
+  String get timerRunning => 'المؤقّت يعمل…';
+
+  @override
+  String get timerPaused => 'متوقف مؤقتاً';
+
+  @override
+  String get timerNoteHint => 'على ماذا تعمل الآن؟';
+
+  @override
+  String get timerStopSave => 'إيقاف وحفظ';
+
+  @override
+  String get timerDiscard => 'تجاهل';
 }

@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/labels.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/task.dart';
 import 'package:users/models/time_entry.dart';
@@ -94,26 +95,27 @@ class _TimeSectionState extends State<TimeSection>
       await _load();
       widget.onChanged?.call();
     } catch (e) {
-      showApiError(e, title: 'Could not save time entry');
+      if (mounted) showApiError(e, title: context.l10n.timeSaveFailed);
     }
   }
 
   Future<void> _delete(TimeEntry entry) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete time entry'),
-        content: Text(
-            'Delete ${Labels.hours(entry.hoursSpent)} on ${Labels.date(entry.workDate)}?'),
+        title: Text(l10n.timeDeleteTitle),
+        content: Text(l10n.timeDeleteConfirm(
+            Labels.hours(entry.hoursSpent), Labels.date(entry.workDate))),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(l10n.commonDelete),
           ),
         ],
       ),
@@ -124,11 +126,12 @@ class _TimeSectionState extends State<TimeSection>
       await _load();
       widget.onChanged?.call();
     } catch (e) {
-      showApiErrorDialog(e, title: 'Delete failed');
+      showApiErrorDialog(e, title: l10n.commonDeleteFailed);
     }
   }
 
   Future<void> _startTimer() async {
+    final l10n = context.l10n;
     final result = await _RunningTimerSheet.show(context);
     if (result == null) return;
     // Stopping the client-side timer submits a normal time entry (contract).
@@ -140,11 +143,11 @@ class _TimeSectionState extends State<TimeSection>
         hoursSpent: double.parse(hours.toStringAsFixed(2)),
         note: result.note,
       );
-      showSuccess('Logged ${Labels.hours(hours.toDouble())}.');
+      showSuccess(l10n.timeLogged(Labels.hours(hours.toDouble())));
       await _load();
       widget.onChanged?.call();
     } catch (e) {
-      showApiError(e, title: 'Could not log time');
+      showApiError(e, title: l10n.timeLogFailed);
     }
   }
 
@@ -169,7 +172,7 @@ class _TimeSectionState extends State<TimeSection>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Logged',
+                    Text(context.l10n.timeLoggedLabel,
                         style: TextStyle(
                             fontSize: 12, color: Colors.grey.shade600)),
                     Text(
@@ -185,7 +188,7 @@ class _TimeSectionState extends State<TimeSection>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Estimated',
+                      Text(context.l10n.timeEstimatedLabel,
                           style: TextStyle(
                               fontSize: 12, color: Colors.grey.shade600)),
                       Text(
@@ -224,9 +227,9 @@ class _TimeSectionState extends State<TimeSection>
         ),
         Expanded(
           child: page.items.isEmpty
-              ? const EmptyState(
+              ? EmptyState(
                   icon: Icons.timer_outlined,
-                  message: 'No time logged yet.',
+                  message: context.l10n.timeEmpty,
                 )
               : RefreshIndicator(
                   onRefresh: _load,
@@ -270,12 +273,13 @@ class _TimeSectionState extends State<TimeSection>
                                   onSelected: (action) => action == 'edit'
                                       ? _addOrEdit(entry: entry)
                                       : _delete(entry),
-                                  itemBuilder: (context) => const [
+                                  itemBuilder: (context) => [
                                     PopupMenuItem(
-                                        value: 'edit', child: Text('Edit')),
+                                        value: 'edit',
+                                        child: Text(context.l10n.commonEdit)),
                                     PopupMenuItem(
                                         value: 'delete',
-                                        child: Text('Delete')),
+                                        child: Text(context.l10n.commonDelete)),
                                   ],
                                 )
                               : null,
@@ -297,7 +301,7 @@ class _TimeSectionState extends State<TimeSection>
                     child: OutlinedButton.icon(
                       onPressed: () => _addOrEdit(),
                       icon: const Icon(Icons.add, size: 18),
-                      label: const Text('Manual Entry'),
+                      label: Text(context.l10n.timeManualEntry),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -305,7 +309,7 @@ class _TimeSectionState extends State<TimeSection>
                     child: ElevatedButton.icon(
                       onPressed: _startTimer,
                       icon: const Icon(Icons.play_arrow, size: 18),
-                      label: const Text('Start Timer'),
+                      label: Text(context.l10n.timeStartTimer),
                     ),
                   ),
                 ],
@@ -385,7 +389,7 @@ class _TimeEntrySheetState extends State<_TimeEntrySheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              widget.entry == null ? 'Log Time' : 'Edit Time Entry',
+              widget.entry == null ? context.l10n.timeLogTitle : context.l10n.timeEditTitle,
               style:
                   const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
@@ -402,7 +406,7 @@ class _TimeEntrySheetState extends State<_TimeEntrySheet> {
               },
               borderRadius: BorderRadius.circular(12),
               child: InputDecorator(
-                decoration: const InputDecoration(labelText: 'Work Date'),
+                decoration: InputDecoration(labelText: context.l10n.timeWorkDate),
                 child: Text(Labels.date(_workDate)),
               ),
             ),
@@ -420,14 +424,14 @@ class _TimeEntrySheetState extends State<_TimeEntrySheet> {
                 if (parsed > 24) return 'Max 24 hours per entry';
                 return null;
               },
-              decoration: const InputDecoration(labelText: 'Hours Spent'),
+              decoration: InputDecoration(labelText: context.l10n.timeHoursSpent),
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _noteController,
               maxLines: 2,
               decoration:
-                  const InputDecoration(labelText: 'Note (optional)'),
+                  InputDecoration(labelText: context.l10n.timeNoteOptional),
             ),
             const SizedBox(height: 20),
             Row(
@@ -435,7 +439,7 @@ class _TimeEntrySheetState extends State<_TimeEntrySheet> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Cancel'),
+                    child: Text(context.l10n.commonCancel),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -449,7 +453,7 @@ class _TimeEntrySheetState extends State<_TimeEntrySheet> {
                         _noteController.text.trim(),
                       ));
                     },
-                    child: const Text('Save'),
+                    child: Text(context.l10n.commonSave),
                   ),
                 ),
               ],
@@ -542,16 +546,16 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              _stopwatch.isRunning ? 'Timer running…' : 'Paused',
+              _stopwatch.isRunning ? context.l10n.timerRunning : context.l10n.timerPaused,
               style: TextStyle(color: Colors.grey.shade600),
             ),
           ),
           const SizedBox(height: 20),
           TextField(
             controller: _noteController,
-            decoration: const InputDecoration(
-                labelText: 'Note (optional)',
-                hintText: 'What are you working on?'),
+            decoration: InputDecoration(
+                labelText: context.l10n.timeNoteOptional,
+                hintText: context.l10n.timerNoteHint),
           ),
           const SizedBox(height: 20),
           Row(
@@ -577,7 +581,7 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
                       : () => Navigator.of(context).pop(_TimerResult(
                           _stopwatch.elapsed, _noteController.text.trim())),
                   icon: const Icon(Icons.stop, size: 18),
-                  label: const Text('Stop & Save'),
+                  label: Text(context.l10n.timerStopSave),
                 ),
               ),
             ],
@@ -585,7 +589,7 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
           const SizedBox(height: 8),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Discard',
+            child: Text(context.l10n.timerDiscard,
                 style: TextStyle(color: AppColors.error)),
           ),
         ],

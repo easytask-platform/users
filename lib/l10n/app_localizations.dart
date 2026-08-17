@@ -1825,6 +1825,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create Task'**
   String get editTaskCreate;
+
+  /// No description provided for @attachUnreadableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read {name}. Try a different file or copy it to local storage first.'**
+  String attachUnreadableBody(String name);
+
+  /// No description provided for @attachTooLargeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is {size} — the limit is 10 MB.'**
+  String attachTooLargeBody(String name, String size);
+
+  /// No description provided for @attachDownloadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get attachDownloadedTitle;
+
+  /// No description provided for @attachDeleteTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get attachDeleteTooltip;
+
+  /// No description provided for @timeLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {hours}.'**
+  String timeLogged(String hours);
+
+  /// No description provided for @timeLoggedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get timeLoggedLabel;
+
+  /// No description provided for @timeEstimatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get timeEstimatedLabel;
+
+  /// No description provided for @timerRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer running…'**
+  String get timerRunning;
+
+  /// No description provided for @timerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timerPaused;
+
+  /// No description provided for @timerNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working on?'**
+  String get timerNoteHint;
+
+  /// No description provided for @timerStopSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop & Save'**
+  String get timerStopSave;
+
+  /// No description provided for @timerDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get timerDiscard;
 }
 
 class _AppLocalizationsDelegate

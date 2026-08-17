@@ -239,4 +239,142 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileLanguageArabic => 'العربية';
+
+  @override
+  String get commonDone => 'تم';
+
+  @override
+  String get commonOk => 'حسناً';
+
+  @override
+  String get commonUnexpectedError => 'خطأ غير متوقع';
+
+  @override
+  String get splashCheckConnection => 'تحقق من اتصالك وحاول مجدداً.';
+
+  @override
+  String get statusToDo => 'للتنفيذ';
+
+  @override
+  String get statusInProgress => 'قيد التنفيذ';
+
+  @override
+  String get statusInReview => 'قيد المراجعة';
+
+  @override
+  String get statusApproved => 'معتمدة';
+
+  @override
+  String get statusReopened => 'أُعيد فتحها';
+
+  @override
+  String get statusCancelled => 'ملغاة';
+
+  @override
+  String get priorityLow => 'منخفضة';
+
+  @override
+  String get priorityMedium => 'متوسطة';
+
+  @override
+  String get priorityHigh => 'عالية';
+
+  @override
+  String get priorityCritical => 'حرجة';
+
+  @override
+  String get roleOrganizationAdmin => 'مسؤول المنظمة';
+
+  @override
+  String get roleManager => 'مدير';
+
+  @override
+  String get roleEmployee => 'موظف';
+
+  @override
+  String get projectStatusPlanned => 'مخطط';
+
+  @override
+  String get projectStatusActive => 'نشط';
+
+  @override
+  String get projectStatusCompleted => 'مكتمل';
+
+  @override
+  String get projectStatusCancelled => 'ملغي';
+
+  @override
+  String get eventTaskCreated => 'إنشاء مهمة';
+
+  @override
+  String get eventTaskUpdated => 'تحديث مهمة';
+
+  @override
+  String get eventStatusChanged => 'تغيير الحالة';
+
+  @override
+  String get eventAssigneeAdded => 'إضافة مكلَّف';
+
+  @override
+  String get eventAssigneeRemoved => 'إزالة مكلَّف';
+
+  @override
+  String get eventCommentAdded => 'إضافة تعليق';
+
+  @override
+  String get eventAttachmentAdded => 'إضافة مرفق';
+
+  @override
+  String get eventAttachmentDeleted => 'حذف مرفق';
+
+  @override
+  String get eventTimeEntryLogged => 'تسجيل وقت';
+
+  @override
+  String get eventTaskApproved => 'اعتماد المهمة';
+
+  @override
+  String get homeGreetingMorning => 'صباح الخير،';
+
+  @override
+  String get homeGreetingAfternoon => 'مساء الخير،';
+
+  @override
+  String get homeGreetingEvening => 'مساء الخير،';
+
+  @override
+  String get homeQuickLinks => 'روابط سريعة';
+
+  @override
+  String get homeUpcomingTasks => 'المهام القادمة';
+
+  @override
+  String get homeNoTasks => 'لا توجد مهام مسندة إليك بعد.';
+
+  @override
+  String get homeStatAssigned => 'المسندة';
+
+  @override
+  String get homeStatOverdue => 'المتأخرة';
+
+  @override
+  String get homeStatUnread => 'غير المقروءة';
+
+  @override
+  String get homeStatManaged => 'تحت إدارتك';
+
+  @override
+  String get homeStatToReview => 'بانتظار المراجعة';
+
+  @override
+  String get homeStatTeamOverdue => 'متأخرات الفريق';
+
+  @override
+  String get homeStatMyTeam => 'فريقي';
+
+  @override
+  String get homeLinkCalendar => 'التقويم';
+
+  @override
+  String get homeLinkAlerts => 'التنبيهات';
 }

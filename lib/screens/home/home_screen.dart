@@ -6,6 +6,7 @@ import 'package:users/controllers/auth_controller.dart';
 import 'package:users/controllers/notifications_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/theme/dimens.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/task.dart';
 import 'package:users/services/dashboard_service.dart';
@@ -103,16 +104,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           _managerRow(_managerStats!),
                         ],
                         const SizedBox(height: 24),
-                        _sectionTitle('Quick Links'),
+                        _sectionTitle(context.l10n.homeQuickLinks),
                         const SizedBox(height: 8),
                         _quickLinks(),
                         const SizedBox(height: 24),
-                        _sectionTitle('Upcoming Tasks'),
+                        _sectionTitle(context.l10n.homeUpcomingTasks),
                         const SizedBox(height: 8),
                         if (_upcoming.isEmpty)
-                          const EmptyState(
+                          EmptyState(
                             icon: Icons.task_alt,
-                            message: 'No tasks assigned to you yet.',
+                            message: context.l10n.homeNoTasks,
                           )
                         else
                           ..._upcoming.map((t) => TaskCard(
@@ -129,9 +130,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String get _greeting {
     final h = DateTime.now().hour;
-    if (h < 12) return 'Good morning';
-    if (h < 17) return 'Good afternoon';
-    return 'Good evening';
+    if (h < 12) return context.l10n.homeGreetingMorning;
+    if (h < 17) return context.l10n.homeGreetingAfternoon;
+    return context.l10n.homeGreetingEvening;
   }
 
   Widget _header() {
@@ -142,7 +143,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('$_greeting,',
+              Text(_greeting,
                   style: Theme.of(context).textTheme.bodyMedium),
               const SizedBox(height: 2),
               Text(
@@ -192,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _sectionTitle(String title) => Padding(
-        padding: const EdgeInsets.only(left: 2),
+        padding: const EdgeInsetsDirectional.only(start: 2),
         child: Eyebrow(title),
       );
 
@@ -200,22 +201,22 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _statCard('Assigned', '$_assignedCount', Icons.assignment_outlined,
-            AppColors.primary,
+        _statCard(context.l10n.homeStatAssigned, '$_assignedCount',
+            Icons.assignment_outlined, AppColors.primary,
             onTap: () => Get.toNamed('/tasks', arguments: {'mine': true})),
         const SizedBox(width: 10),
-        _statCard('Overdue', '$_overdueCount', Icons.warning_amber_rounded,
-            AppColors.error,
+        _statCard(context.l10n.homeStatOverdue, '$_overdueCount',
+            Icons.warning_amber_rounded, AppColors.error,
             onTap: () => Get.toNamed('/tasks',
                 arguments: {'mine': true, 'overdue': true})),
         const SizedBox(width: 10),
-        _statCard('In Review', '$_inReviewCount', Icons.rate_review_outlined,
-            AppColors.statusInReview,
+        _statCard(context.l10n.statusInReview, '$_inReviewCount',
+            Icons.rate_review_outlined, AppColors.statusInReview,
             onTap: () => Get.toNamed('/tasks',
                 arguments: {'mine': true, 'status': 'IN_REVIEW'})),
         const SizedBox(width: 10),
-        _statCard('Unread', '$unread', Icons.notifications_active_outlined,
-            AppColors.secondary,
+        _statCard(context.l10n.homeStatUnread, '$unread',
+            Icons.notifications_active_outlined, AppColors.secondary,
             onTap: () => Get.toNamed('/notifications')),
       ],
     );
@@ -225,17 +226,18 @@ class _HomeScreenState extends State<HomeScreen> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _statCard('Managed', '${stats.managedTaskCount}',
+        _statCard(context.l10n.homeStatManaged, '${stats.managedTaskCount}',
             Icons.folder_special_outlined, AppColors.primaryDark),
         const SizedBox(width: 10),
-        _statCard('To Review', '${stats.tasksAwaitingReview}',
+        _statCard(context.l10n.homeStatToReview, '${stats.tasksAwaitingReview}',
             Icons.pending_actions_outlined, AppColors.statusInReview,
             onTap: () => Get.toNamed('/review-queue')),
         const SizedBox(width: 10),
-        _statCard('Team Overdue', '${stats.overdueTaskCount}',
+        _statCard(context.l10n.homeStatTeamOverdue, '${stats.overdueTaskCount}',
             Icons.hourglass_bottom_rounded, AppColors.error),
         const SizedBox(width: 10),
-        _statCard('My Team', '', Icons.groups_outlined, AppColors.secondary,
+        _statCard(context.l10n.homeStatMyTeam, '', Icons.groups_outlined,
+            AppColors.secondary,
             onTap: () => Get.toNamed('/team')),
       ],
     );
@@ -332,14 +334,16 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Row(
       children: [
-        link('Projects', Icons.folder_outlined, '/projects-all'),
+        link(context.l10n.navProjects, Icons.folder_outlined, '/projects-all'),
         const SizedBox(width: 10),
-        link('Tasks', Icons.check_circle_outline, '/tasks'),
+        link(context.l10n.navTasks, Icons.check_circle_outline, '/tasks'),
         const SizedBox(width: 10),
-        link('Calendar', Icons.calendar_month_outlined, '/tasks',
+        link(context.l10n.homeLinkCalendar, Icons.calendar_month_outlined,
+            '/tasks',
             arguments: {'view': 'calendar'}),
         const SizedBox(width: 10),
-        link('Alerts', Icons.notifications_outlined, '/notifications'),
+        link(context.l10n.homeLinkAlerts, Icons.notifications_outlined,
+            '/notifications'),
       ],
     );
   }

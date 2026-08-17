@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/push/push_messages.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 
 /// Bootstraps the session: validates any stored token via GET /me and routes
 /// to /home or /login. A server-unreachable blip offers a retry instead of
@@ -63,24 +64,24 @@ class _SplashScreenState extends State<SplashScreen> {
               const Icon(Icons.wifi_off_rounded,
                   color: AppColors.muted, size: 26),
               const SizedBox(height: 12),
-              const Text(
-                "Can't reach the server",
-                style: TextStyle(
+              Text(
+                context.l10n.splashUnreachable,
+                style: const TextStyle(
                   color: AppColors.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Check your connection and try again.',
-                style: TextStyle(color: AppColors.muted, fontSize: 13.5),
+              Text(
+                context.l10n.splashCheckConnection,
+                style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
               ),
               const SizedBox(height: 20),
               OutlinedButton.icon(
                 onPressed: _bootstrap,
                 icon: const Icon(Icons.refresh_rounded, size: 18),
-                label: const Text('Retry'),
+                label: Text(context.l10n.splashRetry),
               ),
             ] else
               const SizedBox(

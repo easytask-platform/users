@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/controllers/notifications_controller.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/screens/home/home_screen.dart';
 import 'package:users/screens/notifications/notification_list_screen.dart';
 import 'package:users/screens/profile/profile_screen.dart';
@@ -49,20 +50,20 @@ class _AppShellState extends State<AppShell> {
             if (i == 3) _notifications.load(read: _notifications.readFilter);
           },
           destinations: [
-            const NavigationDestination(
-              icon: Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home),
-              label: 'Home',
+            NavigationDestination(
+              icon: const Icon(Icons.home_outlined),
+              selectedIcon: const Icon(Icons.home),
+              label: context.l10n.navHome,
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.folder_outlined),
-              selectedIcon: Icon(Icons.folder),
-              label: 'Projects',
+            NavigationDestination(
+              icon: const Icon(Icons.folder_outlined),
+              selectedIcon: const Icon(Icons.folder),
+              label: context.l10n.navProjects,
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.check_circle_outline),
-              selectedIcon: Icon(Icons.check_circle),
-              label: 'Tasks',
+            NavigationDestination(
+              icon: const Icon(Icons.check_circle_outline),
+              selectedIcon: const Icon(Icons.check_circle),
+              label: context.l10n.navTasks,
             ),
             NavigationDestination(
               icon: Badge(
@@ -75,12 +76,12 @@ class _AppShellState extends State<AppShell> {
                 label: Text('$unread'),
                 child: const Icon(Icons.notifications),
               ),
-              label: 'Alerts',
+              label: context.l10n.navNotifications,
             ),
-            const NavigationDestination(
-              icon: Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person),
-              label: 'Profile',
+            NavigationDestination(
+              icon: const Icon(Icons.person_outline),
+              selectedIcon: const Icon(Icons.person),
+              label: context.l10n.navProfile,
             ),
           ],
         );

@@ -239,4 +239,142 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileLanguageArabic => 'العربية';
+
+  @override
+  String get commonDone => 'Done';
+
+  @override
+  String get commonOk => 'OK';
+
+  @override
+  String get commonUnexpectedError => 'Unexpected error';
+
+  @override
+  String get splashCheckConnection => 'Check your connection and try again.';
+
+  @override
+  String get statusToDo => 'To Do';
+
+  @override
+  String get statusInProgress => 'In Progress';
+
+  @override
+  String get statusInReview => 'In Review';
+
+  @override
+  String get statusApproved => 'Approved';
+
+  @override
+  String get statusReopened => 'Reopened';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityCritical => 'Critical';
+
+  @override
+  String get roleOrganizationAdmin => 'Organization Admin';
+
+  @override
+  String get roleManager => 'Manager';
+
+  @override
+  String get roleEmployee => 'Employee';
+
+  @override
+  String get projectStatusPlanned => 'Planned';
+
+  @override
+  String get projectStatusActive => 'Active';
+
+  @override
+  String get projectStatusCompleted => 'Completed';
+
+  @override
+  String get projectStatusCancelled => 'Cancelled';
+
+  @override
+  String get eventTaskCreated => 'Task Created';
+
+  @override
+  String get eventTaskUpdated => 'Task Updated';
+
+  @override
+  String get eventStatusChanged => 'Status Changed';
+
+  @override
+  String get eventAssigneeAdded => 'Assignee Added';
+
+  @override
+  String get eventAssigneeRemoved => 'Assignee Removed';
+
+  @override
+  String get eventCommentAdded => 'Comment Added';
+
+  @override
+  String get eventAttachmentAdded => 'Attachment Added';
+
+  @override
+  String get eventAttachmentDeleted => 'Attachment Deleted';
+
+  @override
+  String get eventTimeEntryLogged => 'Time Entry Logged';
+
+  @override
+  String get eventTaskApproved => 'Task Approved';
+
+  @override
+  String get homeGreetingMorning => 'Good morning,';
+
+  @override
+  String get homeGreetingAfternoon => 'Good afternoon,';
+
+  @override
+  String get homeGreetingEvening => 'Good evening,';
+
+  @override
+  String get homeQuickLinks => 'Quick Links';
+
+  @override
+  String get homeUpcomingTasks => 'Upcoming Tasks';
+
+  @override
+  String get homeNoTasks => 'No tasks assigned to you yet.';
+
+  @override
+  String get homeStatAssigned => 'Assigned';
+
+  @override
+  String get homeStatOverdue => 'Overdue';
+
+  @override
+  String get homeStatUnread => 'Unread';
+
+  @override
+  String get homeStatManaged => 'Managed';
+
+  @override
+  String get homeStatToReview => 'To Review';
+
+  @override
+  String get homeStatTeamOverdue => 'Team Overdue';
+
+  @override
+  String get homeStatMyTeam => 'My Team';
+
+  @override
+  String get homeLinkCalendar => 'Calendar';
+
+  @override
+  String get homeLinkAlerts => 'Alerts';
 }

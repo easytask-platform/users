@@ -547,6 +547,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'العربية'**
   String get profileLanguageArabic;
+
+  /// No description provided for @commonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get commonDone;
+
+  /// No description provided for @commonOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get commonOk;
+
+  /// No description provided for @commonUnexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error'**
+  String get commonUnexpectedError;
+
+  /// No description provided for @splashCheckConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get splashCheckConnection;
+
+  /// No description provided for @statusToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'To Do'**
+  String get statusToDo;
+
+  /// No description provided for @statusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In Progress'**
+  String get statusInProgress;
+
+  /// No description provided for @statusInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In Review'**
+  String get statusInReview;
+
+  /// No description provided for @statusApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get statusApproved;
+
+  /// No description provided for @statusReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened'**
+  String get statusReopened;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get statusCancelled;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical'**
+  String get priorityCritical;
+
+  /// No description provided for @roleOrganizationAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Organization Admin'**
+  String get roleOrganizationAdmin;
+
+  /// No description provided for @roleManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get roleManager;
+
+  /// No description provided for @roleEmployee.
+  ///
+  /// In en, this message translates to:
+  /// **'Employee'**
+  String get roleEmployee;
+
+  /// No description provided for @projectStatusPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get projectStatusPlanned;
+
+  /// No description provided for @projectStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get projectStatusActive;
+
+  /// No description provided for @projectStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get projectStatusCompleted;
+
+  /// No description provided for @projectStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get projectStatusCancelled;
+
+  /// No description provided for @eventTaskCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Created'**
+  String get eventTaskCreated;
+
+  /// No description provided for @eventTaskUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Updated'**
+  String get eventTaskUpdated;
+
+  /// No description provided for @eventStatusChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Changed'**
+  String get eventStatusChanged;
+
+  /// No description provided for @eventAssigneeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignee Added'**
+  String get eventAssigneeAdded;
+
+  /// No description provided for @eventAssigneeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignee Removed'**
+  String get eventAssigneeRemoved;
+
+  /// No description provided for @eventCommentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment Added'**
+  String get eventCommentAdded;
+
+  /// No description provided for @eventAttachmentAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment Added'**
+  String get eventAttachmentAdded;
+
+  /// No description provided for @eventAttachmentDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment Deleted'**
+  String get eventAttachmentDeleted;
+
+  /// No description provided for @eventTimeEntryLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Entry Logged'**
+  String get eventTimeEntryLogged;
+
+  /// No description provided for @eventTaskApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Task Approved'**
+  String get eventTaskApproved;
+
+  /// No description provided for @homeGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning,'**
+  String get homeGreetingMorning;
+
+  /// No description provided for @homeGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon,'**
+  String get homeGreetingAfternoon;
+
+  /// No description provided for @homeGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening,'**
+  String get homeGreetingEvening;
+
+  /// No description provided for @homeQuickLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Links'**
+  String get homeQuickLinks;
+
+  /// No description provided for @homeUpcomingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Tasks'**
+  String get homeUpcomingTasks;
+
+  /// No description provided for @homeNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks assigned to you yet.'**
+  String get homeNoTasks;
+
+  /// No description provided for @homeStatAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get homeStatAssigned;
+
+  /// No description provided for @homeStatOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get homeStatOverdue;
+
+  /// No description provided for @homeStatUnread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get homeStatUnread;
+
+  /// No description provided for @homeStatManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Managed'**
+  String get homeStatManaged;
+
+  /// No description provided for @homeStatToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'To Review'**
+  String get homeStatToReview;
+
+  /// No description provided for @homeStatTeamOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Team Overdue'**
+  String get homeStatTeamOverdue;
+
+  /// No description provided for @homeStatMyTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'My Team'**
+  String get homeStatMyTeam;
+
+  /// No description provided for @homeLinkCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get homeLinkCalendar;
+
+  /// No description provided for @homeLinkAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get homeLinkAlerts;
 }
 
 class _AppLocalizationsDelegate

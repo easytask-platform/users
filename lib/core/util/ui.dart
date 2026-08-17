@@ -4,6 +4,15 @@ import 'package:get/get.dart';
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/theme/dimens.dart';
+import 'package:users/l10n/app_localizations.dart';
+
+/// Localizations from the ambient navigator context, or null before the first
+/// frame — callers fall back to English defaults.
+AppLocalizations? get _l10n {
+  final ctx = Get.context;
+  if (ctx == null) return null;
+  return Localizations.of<AppLocalizations>(ctx, AppLocalizations);
+}
 
 String _messageOf(Object error) =>
     error is ApiException ? error.message : error.toString();
@@ -22,11 +31,11 @@ IconData _iconFor(Object error) {
 // Snackbars — transient, non-blocking outcomes.
 // ---------------------------------------------------------------------------
 
-void showApiError(Object error, {String title = 'Something went wrong'}) {
+void showApiError(Object error, {String? title}) {
   Get.rawSnackbar(
     messageText: _Toast(
       icon: _iconFor(error),
-      title: title,
+      title: title ?? _l10n?.commonError ?? 'Something went wrong',
       message: _messageOf(error),
       color: AppColors.error,
     ),
@@ -39,11 +48,11 @@ void showApiError(Object error, {String title = 'Something went wrong'}) {
   );
 }
 
-void showSuccess(String message, {String title = 'Done'}) {
+void showSuccess(String message, {String? title}) {
   Get.rawSnackbar(
     messageText: _Toast(
       icon: Icons.check_circle_outline_rounded,
-      title: title,
+      title: title ?? _l10n?.commonDone ?? 'Done',
       message: message,
       color: AppColors.success,
     ),
@@ -65,20 +74,21 @@ void showSuccess(String message, {String title = 'Done'}) {
 /// a transient snackbar could be missed.
 Future<void> showApiErrorDialog(
   Object error, {
-  String title = 'Something went wrong',
+  String? title,
 }) {
   final message = _messageOf(error);
   return Get.dialog(
     AlertDialog(
       icon: Icon(_iconFor(error), color: AppColors.error, size: 32),
-      title: Text(title, textAlign: TextAlign.center),
+      title: Text(title ?? _l10n?.commonError ?? 'Something went wrong',
+          textAlign: TextAlign.center),
       content: Text(message, textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
           onPressed: () => Get.back(),
-          child: const Text('OK'),
+          child: Text(_l10n?.commonOk ?? 'OK'),
         ),
       ],
     ),
@@ -97,15 +107,16 @@ void showUnexpectedError(Object error) {
   }
   _lastUnexpected = now;
   if (Get.isSnackbarOpen) return;
-  showApiError(error, title: 'Unexpected error');
+  showApiError(error,
+      title: _l10n?.commonUnexpectedError ?? 'Unexpected error');
 }
 
 /// Reusable confirmation for destructive actions. Returns true on confirm.
 Future<bool> confirmAction({
   required String title,
   required String message,
-  String confirmLabel = 'Confirm',
-  String cancelLabel = 'Cancel',
+  String? confirmLabel,
+  String? cancelLabel,
   bool destructive = false,
 }) async {
   final result = await Get.dialog<bool>(
@@ -115,14 +126,14 @@ Future<bool> confirmAction({
       actions: [
         TextButton(
           onPressed: () => Get.back(result: false),
-          child: Text(cancelLabel),
+          child: Text(cancelLabel ?? _l10n?.commonCancel ?? 'Cancel'),
         ),
         FilledButton(
           style: FilledButton.styleFrom(
             backgroundColor: destructive ? AppColors.error : AppColors.primary,
           ),
           onPressed: () => Get.back(result: true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel ?? _l10n?.commonConfirm ?? 'Confirm'),
         ),
       ],
     ),

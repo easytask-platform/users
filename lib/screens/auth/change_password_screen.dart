@@ -122,7 +122,20 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       : null,
                   decoration: _decoration('Confirm New Password'),
                 ),
-                const SizedBox(height: 36),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: () async {
+                      // Reset-by-code path: revoke this session first, then
+                      // the public forgot-password flow takes over.
+                      await authController.logout();
+                      Get.toNamed('/forgot-password');
+                    },
+                    child: const Text('Forgot your current password?'),
+                  ),
+                ),
+                const SizedBox(height: 20),
                 SizedBox(
                   height: 52,
                   child: ElevatedButton(

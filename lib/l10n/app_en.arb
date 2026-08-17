@@ -221,5 +221,224 @@
   "editProjCreate": "Create Project",
   "teamSearchHint": "Search team members…",
   "teamEmpty": "No team members visible to you.",
-  "teamInactive": "Inactive"
+  "teamInactive": "Inactive",
+  "commonPriority": "Priority",
+  "commonProject": "Project",
+  "commonFrom": "From",
+  "commonTo": "To",
+  "commonEdit": "Edit",
+  "commonDelete": "Delete",
+  "commonDeleteFailed": "Delete failed",
+  "tasksNewTask": "New Task",
+  "tasksOfUser": "{name}'s Tasks",
+  "@tasksOfUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksFilters": "Filters",
+  "tasksSearchHint": "Search tasks…",
+  "tasksEmptyFiltered": "No tasks match your filters.",
+  "tasksClearAll": "Clear all",
+  "tasksAnyProject": "Any project",
+  "tasksAssignee": "Assignee",
+  "tasksFilterByAssignee": "Filter by assignee",
+  "tasksAnyone": "Anyone",
+  "tasksSelectedUser": "Selected user",
+  "tasksOverdueOnly": "Overdue only",
+  "tasksApplyFilters": "Apply Filters",
+  "kanbanLoadMoreFailed": "Could not load more",
+  "kanbanEmptyColumn": "No {status} tasks",
+  "@kanbanEmptyColumn": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "calMonth": "Month",
+  "calWeek": "Week",
+  "calEmptyDate": "No tasks on this date.",
+  "taskDetailTitle": "Task",
+  "taskDetailEditTooltip": "Edit task",
+  "taskTabComments": "Comments",
+  "taskTabFiles": "Files",
+  "taskTabTime": "Time",
+  "taskTabActivity": "Activity",
+  "taskNowStatus": "Task is now {status}.",
+  "@taskNowStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "taskAlreadyChanged": "Task already changed",
+  "taskStatusChangeFailed": "Status change failed",
+  "taskLogged": "Logged",
+  "taskAssignees": "Assignees",
+  "actionStartTask": "Start Task",
+  "actionResumeWork": "Resume Work",
+  "actionSubmitReview": "Submit for Review",
+  "actionApprove": "Approve",
+  "actionReopen": "Reopen",
+  "actionCancelTask": "Cancel Task",
+  "statusSheetTitle": "Change Status",
+  "statusSheetReopenHint": "Why is this task being reopened? (optional)",
+  "statusSheetCancelHint": "Why is this task being cancelled? (optional)",
+  "reviewTitle": "Review Queue",
+  "reviewSearchHint": "Search submitted tasks…",
+  "reviewAnyAssignee": "Any assignee",
+  "reviewEmpty": "Nothing waiting for review. Great job!",
+  "reviewApproved": "\"{title}\" approved.",
+  "@reviewApproved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewReopened": "\"{title}\" reopened.",
+  "@reviewReopened": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewActionFailed": "Review action failed",
+  "reviewButton": "Review",
+  "reviewHoursLogged": "{hours} logged",
+  "@reviewHoursLogged": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoteLabel": "Note (required to reopen)",
+  "reviewNoteHint": "Feedback for the assignees…",
+  "reviewNoteRequired": "Tell the assignees what needs changing",
+  "commentsSendFailed": "Comment failed",
+  "commentsEditTitle": "Edit Comment",
+  "commentsEditFailed": "Edit failed",
+  "commentsDeleteTitle": "Delete comment",
+  "commentsDeleteBody": "This comment will be permanently deleted.",
+  "commentsEmpty": "No comments yet. Start the conversation!",
+  "commentsAddHint": "Add a comment…",
+  "commentsEdited": "edited",
+  "attachPickerFailed": "Could not open the file picker",
+  "attachUnreadableTitle": "File could not be read",
+  "attachUnreadableMsg": "Couldn't read {name}. Try a different file or copy it to local storage first.",
+  "@attachUnreadableMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachTooLargeTitle": "File too large",
+  "attachTooLargeMsg": "{name} is {size} — the limit is 10 MB.",
+  "@attachTooLargeMsg": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "attachUploaded": "{name} uploaded.",
+  "@attachUploaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachUploadFailed": "Upload failed",
+  "attachDownloaded": "Downloaded",
+  "attachSavedTo": "Saved to {path}",
+  "@attachSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "attachDownloadFailed": "Download failed",
+  "attachDeleteTitle": "Delete attachment",
+  "attachDeleteConfirm": "Delete {name}?",
+  "@attachDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "attachEmpty": "No attachments yet.",
+  "attachUploading": "Uploading…",
+  "attachUploadButton": "Upload File (max 10 MB)",
+  "attachDownloadTooltip": "Download",
+  "timeSaveFailed": "Could not save time entry",
+  "timeDeleteTitle": "Delete time entry",
+  "timeDeleteConfirm": "Delete {hours} on {date}?",
+  "@timeDeleteConfirm": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLoggedToast": "Logged {hours}.",
+  "@timeLoggedToast": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLogFailed": "Could not log time",
+  "timeEstimated": "Estimated",
+  "timeEmpty": "No time logged yet.",
+  "timeManualEntry": "Manual Entry",
+  "timeStartTimer": "Start Timer",
+  "timeLogTitle": "Log Time",
+  "timeEditTitle": "Edit Time Entry",
+  "timeWorkDate": "Work Date",
+  "timeHoursInvalid": "Enter hours as a positive number",
+  "timeHoursMax": "Max 24 hours per entry",
+  "timeHoursSpent": "Hours Spent",
+  "timeNoteOptional": "Note (optional)",
+  "timeTimerRunning": "Timer running…",
+  "timeTimerPaused": "Paused",
+  "timeTimerHint": "What are you working on?",
+  "timePause": "Pause",
+  "timeResume": "Resume",
+  "timeStopSave": "Stop & Save",
+  "timeDiscard": "Discard",
+  "activityEmpty": "No activity recorded yet.",
+  "editTaskLoadProjectsFailed": "Could not load projects",
+  "editTaskChooseProject": "Choose a project first",
+  "editTaskMissingProject": "Missing project",
+  "editTaskInvalidNumber": "Enter a valid number",
+  "editTaskUpdated": "Task updated.",
+  "editTaskCreated": "Task created.",
+  "editTaskConflict": "Task can no longer be edited",
+  "editTaskTitleEdit": "Edit Task",
+  "editTaskTitleNew": "New Task",
+  "editTaskProjectHint": "Choose a project",
+  "editTaskEnterTitle": "Enter a title",
+  "editTaskTitleMin": "Title must be at least 3 characters",
+  "editTaskTitleLabel": "Title",
+  "editTaskHoursPositive": "Enter a positive number of hours",
+  "editTaskEstimatedHours": "Estimated Hours",
+  "editTaskTapAssign": "Tap to assign people",
+  "editTaskCreate": "Create Task"
 }

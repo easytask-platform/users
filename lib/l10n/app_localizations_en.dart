@@ -522,4 +522,398 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get teamInactive => 'Inactive';
+
+  @override
+  String get commonPriority => 'Priority';
+
+  @override
+  String get commonProject => 'Project';
+
+  @override
+  String get commonFrom => 'From';
+
+  @override
+  String get commonTo => 'To';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonDeleteFailed => 'Delete failed';
+
+  @override
+  String get tasksNewTask => 'New Task';
+
+  @override
+  String tasksOfUser(String name) {
+    return '$name\'s Tasks';
+  }
+
+  @override
+  String get tasksFilters => 'Filters';
+
+  @override
+  String get tasksSearchHint => 'Search tasks…';
+
+  @override
+  String get tasksEmptyFiltered => 'No tasks match your filters.';
+
+  @override
+  String get tasksClearAll => 'Clear all';
+
+  @override
+  String get tasksAnyProject => 'Any project';
+
+  @override
+  String get tasksAssignee => 'Assignee';
+
+  @override
+  String get tasksFilterByAssignee => 'Filter by assignee';
+
+  @override
+  String get tasksAnyone => 'Anyone';
+
+  @override
+  String get tasksSelectedUser => 'Selected user';
+
+  @override
+  String get tasksOverdueOnly => 'Overdue only';
+
+  @override
+  String get tasksApplyFilters => 'Apply Filters';
+
+  @override
+  String get kanbanLoadMoreFailed => 'Could not load more';
+
+  @override
+  String kanbanEmptyColumn(String status) {
+    return 'No $status tasks';
+  }
+
+  @override
+  String get calMonth => 'Month';
+
+  @override
+  String get calWeek => 'Week';
+
+  @override
+  String get calEmptyDate => 'No tasks on this date.';
+
+  @override
+  String get taskDetailTitle => 'Task';
+
+  @override
+  String get taskDetailEditTooltip => 'Edit task';
+
+  @override
+  String get taskTabComments => 'Comments';
+
+  @override
+  String get taskTabFiles => 'Files';
+
+  @override
+  String get taskTabTime => 'Time';
+
+  @override
+  String get taskTabActivity => 'Activity';
+
+  @override
+  String taskNowStatus(String status) {
+    return 'Task is now $status.';
+  }
+
+  @override
+  String get taskAlreadyChanged => 'Task already changed';
+
+  @override
+  String get taskStatusChangeFailed => 'Status change failed';
+
+  @override
+  String get taskLogged => 'Logged';
+
+  @override
+  String get taskAssignees => 'Assignees';
+
+  @override
+  String get actionStartTask => 'Start Task';
+
+  @override
+  String get actionResumeWork => 'Resume Work';
+
+  @override
+  String get actionSubmitReview => 'Submit for Review';
+
+  @override
+  String get actionApprove => 'Approve';
+
+  @override
+  String get actionReopen => 'Reopen';
+
+  @override
+  String get actionCancelTask => 'Cancel Task';
+
+  @override
+  String get statusSheetTitle => 'Change Status';
+
+  @override
+  String get statusSheetReopenHint =>
+      'Why is this task being reopened? (optional)';
+
+  @override
+  String get statusSheetCancelHint =>
+      'Why is this task being cancelled? (optional)';
+
+  @override
+  String get reviewTitle => 'Review Queue';
+
+  @override
+  String get reviewSearchHint => 'Search submitted tasks…';
+
+  @override
+  String get reviewAnyAssignee => 'Any assignee';
+
+  @override
+  String get reviewEmpty => 'Nothing waiting for review. Great job!';
+
+  @override
+  String reviewApproved(String title) {
+    return '\"$title\" approved.';
+  }
+
+  @override
+  String reviewReopened(String title) {
+    return '\"$title\" reopened.';
+  }
+
+  @override
+  String get reviewActionFailed => 'Review action failed';
+
+  @override
+  String get reviewButton => 'Review';
+
+  @override
+  String reviewHoursLogged(String hours) {
+    return '$hours logged';
+  }
+
+  @override
+  String get reviewNoteLabel => 'Note (required to reopen)';
+
+  @override
+  String get reviewNoteHint => 'Feedback for the assignees…';
+
+  @override
+  String get reviewNoteRequired => 'Tell the assignees what needs changing';
+
+  @override
+  String get commentsSendFailed => 'Comment failed';
+
+  @override
+  String get commentsEditTitle => 'Edit Comment';
+
+  @override
+  String get commentsEditFailed => 'Edit failed';
+
+  @override
+  String get commentsDeleteTitle => 'Delete comment';
+
+  @override
+  String get commentsDeleteBody => 'This comment will be permanently deleted.';
+
+  @override
+  String get commentsEmpty => 'No comments yet. Start the conversation!';
+
+  @override
+  String get commentsAddHint => 'Add a comment…';
+
+  @override
+  String get commentsEdited => 'edited';
+
+  @override
+  String get attachPickerFailed => 'Could not open the file picker';
+
+  @override
+  String get attachUnreadableTitle => 'File could not be read';
+
+  @override
+  String attachUnreadableMsg(String name) {
+    return 'Couldn\'t read $name. Try a different file or copy it to local storage first.';
+  }
+
+  @override
+  String get attachTooLargeTitle => 'File too large';
+
+  @override
+  String attachTooLargeMsg(String name, String size) {
+    return '$name is $size — the limit is 10 MB.';
+  }
+
+  @override
+  String attachUploaded(String name) {
+    return '$name uploaded.';
+  }
+
+  @override
+  String get attachUploadFailed => 'Upload failed';
+
+  @override
+  String get attachDownloaded => 'Downloaded';
+
+  @override
+  String attachSavedTo(String path) {
+    return 'Saved to $path';
+  }
+
+  @override
+  String get attachDownloadFailed => 'Download failed';
+
+  @override
+  String get attachDeleteTitle => 'Delete attachment';
+
+  @override
+  String attachDeleteConfirm(String name) {
+    return 'Delete $name?';
+  }
+
+  @override
+  String get attachEmpty => 'No attachments yet.';
+
+  @override
+  String get attachUploading => 'Uploading…';
+
+  @override
+  String get attachUploadButton => 'Upload File (max 10 MB)';
+
+  @override
+  String get attachDownloadTooltip => 'Download';
+
+  @override
+  String get timeSaveFailed => 'Could not save time entry';
+
+  @override
+  String get timeDeleteTitle => 'Delete time entry';
+
+  @override
+  String timeDeleteConfirm(String hours, String date) {
+    return 'Delete $hours on $date?';
+  }
+
+  @override
+  String timeLoggedToast(String hours) {
+    return 'Logged $hours.';
+  }
+
+  @override
+  String get timeLogFailed => 'Could not log time';
+
+  @override
+  String get timeEstimated => 'Estimated';
+
+  @override
+  String get timeEmpty => 'No time logged yet.';
+
+  @override
+  String get timeManualEntry => 'Manual Entry';
+
+  @override
+  String get timeStartTimer => 'Start Timer';
+
+  @override
+  String get timeLogTitle => 'Log Time';
+
+  @override
+  String get timeEditTitle => 'Edit Time Entry';
+
+  @override
+  String get timeWorkDate => 'Work Date';
+
+  @override
+  String get timeHoursInvalid => 'Enter hours as a positive number';
+
+  @override
+  String get timeHoursMax => 'Max 24 hours per entry';
+
+  @override
+  String get timeHoursSpent => 'Hours Spent';
+
+  @override
+  String get timeNoteOptional => 'Note (optional)';
+
+  @override
+  String get timeTimerRunning => 'Timer running…';
+
+  @override
+  String get timeTimerPaused => 'Paused';
+
+  @override
+  String get timeTimerHint => 'What are you working on?';
+
+  @override
+  String get timePause => 'Pause';
+
+  @override
+  String get timeResume => 'Resume';
+
+  @override
+  String get timeStopSave => 'Stop & Save';
+
+  @override
+  String get timeDiscard => 'Discard';
+
+  @override
+  String get activityEmpty => 'No activity recorded yet.';
+
+  @override
+  String get editTaskLoadProjectsFailed => 'Could not load projects';
+
+  @override
+  String get editTaskChooseProject => 'Choose a project first';
+
+  @override
+  String get editTaskMissingProject => 'Missing project';
+
+  @override
+  String get editTaskInvalidNumber => 'Enter a valid number';
+
+  @override
+  String get editTaskUpdated => 'Task updated.';
+
+  @override
+  String get editTaskCreated => 'Task created.';
+
+  @override
+  String get editTaskConflict => 'Task can no longer be edited';
+
+  @override
+  String get editTaskTitleEdit => 'Edit Task';
+
+  @override
+  String get editTaskTitleNew => 'New Task';
+
+  @override
+  String get editTaskProjectHint => 'Choose a project';
+
+  @override
+  String get editTaskEnterTitle => 'Enter a title';
+
+  @override
+  String get editTaskTitleMin => 'Title must be at least 3 characters';
+
+  @override
+  String get editTaskTitleLabel => 'Title';
+
+  @override
+  String get editTaskHoursPositive => 'Enter a positive number of hours';
+
+  @override
+  String get editTaskEstimatedHours => 'Estimated Hours';
+
+  @override
+  String get editTaskTapAssign => 'Tap to assign people';
+
+  @override
+  String get editTaskCreate => 'Create Task';
 }

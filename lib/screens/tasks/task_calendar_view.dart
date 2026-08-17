@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/models/task.dart';
 import 'package:users/services/task_service.dart';
 import 'package:users/widgets/states.dart';
@@ -96,9 +97,9 @@ class _TaskCalendarViewState extends State<TaskCalendarView> {
             lastDay: DateTime(2035),
             focusedDay: _focusedDay,
             calendarFormat: _format,
-            availableCalendarFormats: const {
-              CalendarFormat.month: 'Month',
-              CalendarFormat.week: 'Week',
+            availableCalendarFormats: {
+              CalendarFormat.month: context.l10n.calMonth,
+              CalendarFormat.week: context.l10n.calWeek,
             },
             selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
             eventLoader: _tasksFor,
@@ -136,9 +137,9 @@ class _TaskCalendarViewState extends State<TaskCalendarView> {
           child: _loading
               ? const Center(child: CircularProgressIndicator())
               : selectedTasks.isEmpty
-                  ? const EmptyState(
+                  ? EmptyState(
                       icon: Icons.event_available,
-                      message: 'No tasks on this date.',
+                      message: context.l10n.calEmptyDate,
                     )
                   : ListView.builder(
                       padding: const EdgeInsets.all(12),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/comment.dart';
@@ -65,6 +66,7 @@ class _CommentsSectionState extends State<CommentsSection>
   }
 
   Future<void> _send() async {
+    final l10n = context.l10n;
     final text = _inputController.text.trim();
     if (text.isEmpty || _sending) return;
     setState(() => _sending = true);
@@ -73,13 +75,14 @@ class _CommentsSectionState extends State<CommentsSection>
       _inputController.clear();
       await _load();
     } catch (e) {
-      showApiError(e, title: 'Comment failed');
+      showApiError(e, title: l10n.commentsSendFailed);
     } finally {
       if (mounted) setState(() => _sending = false);
     }
   }
 
   Future<void> _edit(Comment comment) async {
+    final l10n = context.l10n;
     final controller = TextEditingController(text: comment.text);
     final newText = await showModalBottomSheet<String>(
       context: context,
@@ -95,8 +98,9 @@ class _CommentsSectionState extends State<CommentsSection>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text('Edit Comment',
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            Text(context.l10n.commentsEditTitle,
+                style: const TextStyle(
+                    fontSize: 17, fontWeight: FontWeight.w700)),
             const SizedBox(height: 14),
             TextField(controller: controller, maxLines: 4, autofocus: true),
             const SizedBox(height: 16),
@@ -105,7 +109,7 @@ class _CommentsSectionState extends State<CommentsSection>
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Cancel'),
+                    child: Text(context.l10n.commonCancel),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -116,7 +120,7 @@ class _CommentsSectionState extends State<CommentsSection>
                       if (text.isEmpty) return;
                       Navigator.of(context).pop(text);
                     },
-                    child: const Text('Save'),
+                    child: Text(context.l10n.commonSave),
                   ),
                 ),
               ],
@@ -130,25 +134,26 @@ class _CommentsSectionState extends State<CommentsSection>
       await _service.update(comment.id, newText);
       _load();
     } catch (e) {
-      showApiError(e, title: 'Edit failed');
+      showApiError(e, title: l10n.commentsEditFailed);
     }
   }
 
   Future<void> _delete(Comment comment) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete comment'),
-        content: const Text('This comment will be permanently deleted.'),
+        title: Text(context.l10n.commentsDeleteTitle),
+        content: Text(context.l10n.commentsDeleteBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Delete'),
+            child: Text(context.l10n.commonDelete),
           ),
         ],
       ),
@@ -158,7 +163,7 @@ class _CommentsSectionState extends State<CommentsSection>
       await _service.remove(comment.id);
       _load();
     } catch (e) {
-      showApiErrorDialog(e, title: 'Delete failed');
+      showApiErrorDialog(e, title: l10n.commonDeleteFailed);
     }
   }
 
@@ -173,9 +178,9 @@ class _CommentsSectionState extends State<CommentsSection>
               : _error != null
                   ? ErrorState(error: _error!, onRetry: _load)
                   : _comments.isEmpty
-                      ? const EmptyState(
+                      ? EmptyState(
                           icon: Icons.chat_bubble_outline,
-                          message: 'No comments yet. Start the conversation!',
+                          message: context.l10n.commentsEmpty,
                         )
                       : RefreshIndicator(
                           onRefresh: _load,
@@ -201,7 +206,7 @@ class _CommentsSectionState extends State<CommentsSection>
                     maxLines: 4,
                     textInputAction: TextInputAction.newline,
                     decoration:
-                        const InputDecoration(hintText: 'Add a comment…'),
+                        InputDecoration(hintText: context.l10n.commentsAddHint),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -263,7 +268,7 @@ class _CommentsSectionState extends State<CommentsSection>
                     ),
                     Text(
                       '${Labels.dateTime(comment.createdAt)}'
-                      '${edited ? ' · edited' : ''}',
+                      '${edited ? ' · ${context.l10n.commentsEdited}' : ''}',
                       style: TextStyle(
                           fontSize: 11, color: Colors.grey.shade500),
                     ),
@@ -276,9 +281,12 @@ class _CommentsSectionState extends State<CommentsSection>
                   onSelected: (action) => action == 'edit'
                       ? _edit(comment)
                       : _delete(comment),
-                  itemBuilder: (context) => const [
-                    PopupMenuItem(value: 'edit', child: Text('Edit')),
-                    PopupMenuItem(value: 'delete', child: Text('Delete')),
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                        value: 'edit', child: Text(context.l10n.commonEdit)),
+                    PopupMenuItem(
+                        value: 'delete',
+                        child: Text(context.l10n.commonDelete)),
                   ],
                 ),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:users/core/util/l10n.dart';
 import 'package:users/widgets/badges.dart';
 
 /// Confirms a status transition; reopen/cancel offer an optional note that
@@ -60,18 +61,23 @@ class _StatusConfirmationSheetState extends State<StatusConfirmationSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
-            'Change Status',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          Text(
+            context.l10n.statusSheetTitle,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               StatusBadge(widget.currentStatus, fontSize: 14),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 12),
-                child: Icon(Icons.arrow_forward, size: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Icon(
+                  Directionality.of(context) == TextDirection.rtl
+                      ? Icons.arrow_back
+                      : Icons.arrow_forward,
+                  size: 20,
+                ),
               ),
               StatusBadge(widget.targetStatus, fontSize: 14),
             ],
@@ -83,8 +89,8 @@ class _StatusConfirmationSheetState extends State<StatusConfirmationSheet> {
               maxLines: 3,
               decoration: InputDecoration(
                 hintText: widget.targetStatus == 'REOPENED'
-                    ? 'Why is this task being reopened? (optional)'
-                    : 'Why is this task being cancelled? (optional)',
+                    ? context.l10n.statusSheetReopenHint
+                    : context.l10n.statusSheetCancelHint,
               ),
             ),
           ],
@@ -94,7 +100,7 @@ class _StatusConfirmationSheetState extends State<StatusConfirmationSheet> {
               Expanded(
                 child: OutlinedButton(
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.commonCancel),
                 ),
               ),
               const SizedBox(width: 12),
@@ -102,7 +108,7 @@ class _StatusConfirmationSheetState extends State<StatusConfirmationSheet> {
                 child: ElevatedButton(
                   onPressed: () =>
                       Navigator.of(context).pop(_noteController.text.trim()),
-                  child: const Text('Confirm'),
+                  child: Text(context.l10n.commonConfirm),
                 ),
               ),
             ],

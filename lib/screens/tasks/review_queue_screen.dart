@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
@@ -120,16 +121,17 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
   }
 
   Future<void> _review(Task task) async {
+    final l10n = context.l10n;
     final action = await _ReviewActionSheet.show(context, task: task);
     if (action == null) return;
     try {
       await _service.changeStatus(task.id, action.status, note: action.note);
       showSuccess(action.status == 'APPROVED'
-          ? '"${task.title}" approved.'
-          : '"${task.title}" reopened.');
+          ? l10n.reviewApproved(task.title)
+          : l10n.reviewReopened(task.title));
       _load();
     } catch (e) {
-      showApiErrorDialog(e, title: 'Review action failed');
+      showApiErrorDialog(e, title: l10n.reviewActionFailed);
     }
   }
 
@@ -137,7 +139,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
-      appBar: AppBar(title: const Text('Review Queue')),
+      appBar: AppBar(title: Text(context.l10n.reviewTitle)),
       body: Column(
         children: [
           Padding(
@@ -148,9 +150,9 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                 _debounce?.cancel();
                 _debounce = Timer(const Duration(milliseconds: 400), _load);
               },
-              decoration: const InputDecoration(
-                hintText: 'Search submitted tasks…',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: context.l10n.reviewSearchHint,
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
           ),
@@ -165,14 +167,15 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                         ? _projectId
                         : null,
                     isExpanded: true,
-                    hint: const Text('Any project'),
+                    hint: Text(context.l10n.tasksAnyProject),
                     decoration: const InputDecoration(
                       contentPadding:
                           EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     ),
                     items: [
-                      const DropdownMenuItem<String>(
-                          value: null, child: Text('Any project')),
+                      DropdownMenuItem<String>(
+                          value: null,
+                          child: Text(context.l10n.tasksAnyProject)),
                       for (final p in _projectOptions)
                         DropdownMenuItem(value: p.id, child: Text(p.name)),
                     ],
@@ -189,7 +192,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                         padding: const EdgeInsets.symmetric(vertical: 12)),
                     onPressed: () async {
                       final user = await UserPicker.pickOne(context,
-                          title: 'Filter by assignee');
+                          title: context.l10n.tasksFilterByAssignee);
                       if (user != null) {
                         setState(() {
                           _assigneeId = user.id;
@@ -200,7 +203,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                     },
                     icon: const Icon(Icons.person_search, size: 18),
                     label: Text(
-                      _assigneeName ?? 'Any assignee',
+                      _assigneeName ?? context.l10n.reviewAnyAssignee,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -225,9 +228,9 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                 : _error != null
                     ? ErrorState(error: _error!, onRetry: _load)
                     : _items.isEmpty
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.task_alt,
-                            message: 'Nothing waiting for review. Great job!',
+                            message: context.l10n.reviewEmpty,
                           )
                         : RefreshIndicator(
                             onRefresh: _load,
@@ -285,7 +288,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                   Icon(Icons.event, size: 14, color: Colors.grey.shade500),
                   const SizedBox(width: 3),
                   Text(
-                    'Due ${Labels.date(task.dueDate)}',
+                    context.l10n.projectsDue(Labels.date(task.dueDate)),
                     style:
                         TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
@@ -311,7 +314,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                   ),
                   onPressed: () => _review(task),
                   icon: const Icon(Icons.rate_review_outlined, size: 18),
-                  label: const Text('Review'),
+                  label: Text(context.l10n.reviewButton),
                 ),
               ),
             ],
@@ -386,7 +389,8 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
               const StatusBadge('IN_REVIEW'),
               const SizedBox(width: 8),
               Text(
-                '${Labels.hours(task.totalLoggedHours)} logged',
+                context.l10n
+                    .reviewHoursLogged(Labels.hours(task.totalLoggedHours)),
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
               ),
             ],
@@ -399,8 +403,8 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
               if (_noteError != null) setState(() => _noteError = null);
             },
             decoration: InputDecoration(
-              labelText: 'Note (required to reopen)',
-              hintText: 'Feedback for the assignees…',
+              labelText: context.l10n.reviewNoteLabel,
+              hintText: context.l10n.reviewNoteHint,
               errorText: _noteError,
             ),
           ),
@@ -417,14 +421,14 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
                   onPressed: () {
                     final note = _noteController.text.trim();
                     if (note.isEmpty) {
-                      setState(() => _noteError =
-                          'Tell the assignees what needs changing');
+                      setState(
+                          () => _noteError = context.l10n.reviewNoteRequired);
                       return;
                     }
                     Navigator.of(context).pop(_ReviewAction('REOPENED', note));
                   },
                   icon: const Icon(Icons.replay, size: 18),
-                  label: const Text('Reopen'),
+                  label: Text(context.l10n.actionReopen),
                 ),
               ),
               const SizedBox(width: 12),
@@ -440,7 +444,7 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
                           ? null
                           : _noteController.text.trim())),
                   icon: const Icon(Icons.check, size: 18),
-                  label: const Text('Approve'),
+                  label: Text(context.l10n.actionApprove),
                 ),
               ),
             ],
@@ -448,7 +452,7 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
           const SizedBox(height: 8),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
         ],
       ),

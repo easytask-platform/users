@@ -523,4 +523,396 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get teamInactive => 'غير نشط';
+
+  @override
+  String get commonPriority => 'الأولوية';
+
+  @override
+  String get commonProject => 'المشروع';
+
+  @override
+  String get commonFrom => 'من';
+
+  @override
+  String get commonTo => 'إلى';
+
+  @override
+  String get commonEdit => 'تعديل';
+
+  @override
+  String get commonDelete => 'حذف';
+
+  @override
+  String get commonDeleteFailed => 'فشل الحذف';
+
+  @override
+  String get tasksNewTask => 'مهمة جديدة';
+
+  @override
+  String tasksOfUser(String name) {
+    return 'مهام $name';
+  }
+
+  @override
+  String get tasksFilters => 'عوامل التصفية';
+
+  @override
+  String get tasksSearchHint => 'ابحث في المهام…';
+
+  @override
+  String get tasksEmptyFiltered => 'لا توجد مهام مطابقة لعوامل التصفية.';
+
+  @override
+  String get tasksClearAll => 'مسح الكل';
+
+  @override
+  String get tasksAnyProject => 'أي مشروع';
+
+  @override
+  String get tasksAssignee => 'المكلَّف';
+
+  @override
+  String get tasksFilterByAssignee => 'تصفية حسب المكلَّف';
+
+  @override
+  String get tasksAnyone => 'أي شخص';
+
+  @override
+  String get tasksSelectedUser => 'مستخدم محدد';
+
+  @override
+  String get tasksOverdueOnly => 'المتأخرة فقط';
+
+  @override
+  String get tasksApplyFilters => 'تطبيق التصفية';
+
+  @override
+  String get kanbanLoadMoreFailed => 'تعذر تحميل المزيد';
+
+  @override
+  String kanbanEmptyColumn(String status) {
+    return 'لا توجد مهام $status';
+  }
+
+  @override
+  String get calMonth => 'شهر';
+
+  @override
+  String get calWeek => 'أسبوع';
+
+  @override
+  String get calEmptyDate => 'لا توجد مهام في هذا التاريخ.';
+
+  @override
+  String get taskDetailTitle => 'المهمة';
+
+  @override
+  String get taskDetailEditTooltip => 'تعديل المهمة';
+
+  @override
+  String get taskTabComments => 'التعليقات';
+
+  @override
+  String get taskTabFiles => 'الملفات';
+
+  @override
+  String get taskTabTime => 'الوقت';
+
+  @override
+  String get taskTabActivity => 'النشاط';
+
+  @override
+  String taskNowStatus(String status) {
+    return 'أصبحت المهمة $status.';
+  }
+
+  @override
+  String get taskAlreadyChanged => 'تغيّرت المهمة بالفعل';
+
+  @override
+  String get taskStatusChangeFailed => 'فشل تغيير الحالة';
+
+  @override
+  String get taskLogged => 'المسجَّل';
+
+  @override
+  String get taskAssignees => 'المكلَّفون';
+
+  @override
+  String get actionStartTask => 'بدء المهمة';
+
+  @override
+  String get actionResumeWork => 'استئناف العمل';
+
+  @override
+  String get actionSubmitReview => 'إرسال للمراجعة';
+
+  @override
+  String get actionApprove => 'اعتماد';
+
+  @override
+  String get actionReopen => 'إعادة فتح';
+
+  @override
+  String get actionCancelTask => 'إلغاء المهمة';
+
+  @override
+  String get statusSheetTitle => 'تغيير الحالة';
+
+  @override
+  String get statusSheetReopenHint => 'لماذا يُعاد فتح هذه المهمة؟ (اختياري)';
+
+  @override
+  String get statusSheetCancelHint => 'لماذا تُلغى هذه المهمة؟ (اختياري)';
+
+  @override
+  String get reviewTitle => 'قائمة المراجعة';
+
+  @override
+  String get reviewSearchHint => 'ابحث في المهام المُرسلة…';
+
+  @override
+  String get reviewAnyAssignee => 'أي مكلَّف';
+
+  @override
+  String get reviewEmpty => 'لا شيء بانتظار المراجعة. عمل رائع!';
+
+  @override
+  String reviewApproved(String title) {
+    return 'تم اعتماد \"$title\".';
+  }
+
+  @override
+  String reviewReopened(String title) {
+    return 'أُعيد فتح \"$title\".';
+  }
+
+  @override
+  String get reviewActionFailed => 'فشل إجراء المراجعة';
+
+  @override
+  String get reviewButton => 'مراجعة';
+
+  @override
+  String reviewHoursLogged(String hours) {
+    return 'المسجَّل $hours';
+  }
+
+  @override
+  String get reviewNoteLabel => 'ملاحظة (مطلوبة لإعادة الفتح)';
+
+  @override
+  String get reviewNoteHint => 'ملاحظات للمكلَّفين…';
+
+  @override
+  String get reviewNoteRequired => 'أخبر المكلَّفين بما يجب تغييره';
+
+  @override
+  String get commentsSendFailed => 'فشل إرسال التعليق';
+
+  @override
+  String get commentsEditTitle => 'تعديل التعليق';
+
+  @override
+  String get commentsEditFailed => 'فشل التعديل';
+
+  @override
+  String get commentsDeleteTitle => 'حذف التعليق';
+
+  @override
+  String get commentsDeleteBody => 'سيُحذف هذا التعليق نهائياً.';
+
+  @override
+  String get commentsEmpty => 'لا توجد تعليقات بعد. ابدأ النقاش!';
+
+  @override
+  String get commentsAddHint => 'أضف تعليقاً…';
+
+  @override
+  String get commentsEdited => 'معدَّل';
+
+  @override
+  String get attachPickerFailed => 'تعذر فتح منتقي الملفات';
+
+  @override
+  String get attachUnreadableTitle => 'تعذرت قراءة الملف';
+
+  @override
+  String attachUnreadableMsg(String name) {
+    return 'تعذرت قراءة $name. جرّب ملفاً آخر أو انسخه إلى وحدة التخزين المحلية أولاً.';
+  }
+
+  @override
+  String get attachTooLargeTitle => 'الملف كبير جداً';
+
+  @override
+  String attachTooLargeMsg(String name, String size) {
+    return 'حجم $name هو $size — الحد الأقصى 10 MB.';
+  }
+
+  @override
+  String attachUploaded(String name) {
+    return 'تم رفع $name.';
+  }
+
+  @override
+  String get attachUploadFailed => 'فشل الرفع';
+
+  @override
+  String get attachDownloaded => 'تم التنزيل';
+
+  @override
+  String attachSavedTo(String path) {
+    return 'حُفظ في $path';
+  }
+
+  @override
+  String get attachDownloadFailed => 'فشل التنزيل';
+
+  @override
+  String get attachDeleteTitle => 'حذف المرفق';
+
+  @override
+  String attachDeleteConfirm(String name) {
+    return 'حذف $name؟';
+  }
+
+  @override
+  String get attachEmpty => 'لا توجد مرفقات بعد.';
+
+  @override
+  String get attachUploading => 'جارٍ الرفع…';
+
+  @override
+  String get attachUploadButton => 'رفع ملف (بحد أقصى 10 MB)';
+
+  @override
+  String get attachDownloadTooltip => 'تنزيل';
+
+  @override
+  String get timeSaveFailed => 'تعذر حفظ إدخال الوقت';
+
+  @override
+  String get timeDeleteTitle => 'حذف إدخال الوقت';
+
+  @override
+  String timeDeleteConfirm(String hours, String date) {
+    return 'حذف $hours بتاريخ $date؟';
+  }
+
+  @override
+  String timeLoggedToast(String hours) {
+    return 'تم تسجيل $hours.';
+  }
+
+  @override
+  String get timeLogFailed => 'تعذر تسجيل الوقت';
+
+  @override
+  String get timeEstimated => 'المقدَّر';
+
+  @override
+  String get timeEmpty => 'لم يُسجَّل وقت بعد.';
+
+  @override
+  String get timeManualEntry => 'إدخال يدوي';
+
+  @override
+  String get timeStartTimer => 'تشغيل المؤقت';
+
+  @override
+  String get timeLogTitle => 'تسجيل وقت';
+
+  @override
+  String get timeEditTitle => 'تعديل إدخال الوقت';
+
+  @override
+  String get timeWorkDate => 'تاريخ العمل';
+
+  @override
+  String get timeHoursInvalid => 'أدخل الساعات كرقم موجب';
+
+  @override
+  String get timeHoursMax => 'بحد أقصى 24 ساعة لكل إدخال';
+
+  @override
+  String get timeHoursSpent => 'الساعات المستغرقة';
+
+  @override
+  String get timeNoteOptional => 'ملاحظة (اختياري)';
+
+  @override
+  String get timeTimerRunning => 'المؤقت يعمل…';
+
+  @override
+  String get timeTimerPaused => 'متوقف مؤقتاً';
+
+  @override
+  String get timeTimerHint => 'على ماذا تعمل الآن؟';
+
+  @override
+  String get timePause => 'إيقاف مؤقت';
+
+  @override
+  String get timeResume => 'استئناف';
+
+  @override
+  String get timeStopSave => 'إيقاف وحفظ';
+
+  @override
+  String get timeDiscard => 'تجاهل';
+
+  @override
+  String get activityEmpty => 'لا يوجد نشاط مسجَّل بعد.';
+
+  @override
+  String get editTaskLoadProjectsFailed => 'تعذر تحميل المشاريع';
+
+  @override
+  String get editTaskChooseProject => 'اختر مشروعاً أولاً';
+
+  @override
+  String get editTaskMissingProject => 'المشروع غير محدد';
+
+  @override
+  String get editTaskInvalidNumber => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get editTaskUpdated => 'تم تحديث المهمة.';
+
+  @override
+  String get editTaskCreated => 'تم إنشاء المهمة.';
+
+  @override
+  String get editTaskConflict => 'لم يعد بالإمكان تعديل المهمة';
+
+  @override
+  String get editTaskTitleEdit => 'تعديل المهمة';
+
+  @override
+  String get editTaskTitleNew => 'مهمة جديدة';
+
+  @override
+  String get editTaskProjectHint => 'اختر مشروعاً';
+
+  @override
+  String get editTaskEnterTitle => 'أدخل عنواناً';
+
+  @override
+  String get editTaskTitleMin => 'العنوان 3 أحرف على الأقل';
+
+  @override
+  String get editTaskTitleLabel => 'العنوان';
+
+  @override
+  String get editTaskHoursPositive => 'أدخل عدد ساعات موجباً';
+
+  @override
+  String get editTaskEstimatedHours => 'الساعات المقدَّرة';
+
+  @override
+  String get editTaskTapAssign => 'انقر لإسناد أشخاص';
+
+  @override
+  String get editTaskCreate => 'إنشاء المهمة';
 }

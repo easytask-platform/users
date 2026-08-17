@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/models/task.dart';
 import 'package:users/screens/tasks/task_calendar_view.dart';
 import 'package:users/screens/tasks/task_filter_sheet.dart';
@@ -161,15 +162,17 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
                 _load();
               },
               icon: const Icon(Icons.add),
-              label: const Text('New Task'),
+              label: Text(context.l10n.tasksNewTask),
             )
           : null,
       appBar: AppBar(
-        title: Text(_contextLabel == null ? 'Tasks' : "$_contextLabel's Tasks"),
+        title: Text(_contextLabel == null
+            ? context.l10n.navTasks
+            : context.l10n.tasksOfUser(_contextLabel!)),
         automaticallyImplyLeading: widget.standalone,
         actions: [
           IconButton(
-            tooltip: 'Filters',
+            tooltip: context.l10n.tasksFilters,
             onPressed: _openFilters,
             icon: Badge(
               isLabelVisible: _filters.activeCount > 0,
@@ -179,18 +182,26 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
           ),
           PopupMenuButton<String>(
             icon: const Icon(Icons.sort),
-            tooltip: 'Sort',
+            tooltip: context.l10n.commonSort,
             onSelected: (value) {
               setState(() => _filters.sort = value);
               _load();
             },
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'dueDate,asc', child: Text('Due date ↑')),
-              PopupMenuItem(value: 'dueDate,desc', child: Text('Due date ↓')),
-              PopupMenuItem(value: 'priority,desc', child: Text('Priority')),
-              PopupMenuItem(value: 'status,asc', child: Text('Status')),
+            itemBuilder: (context) => [
               PopupMenuItem(
-                  value: 'createdAt,desc', child: Text('Newest first')),
+                  value: 'dueDate,asc',
+                  child: Text(context.l10n.sortDueDateAsc)),
+              PopupMenuItem(
+                  value: 'dueDate,desc',
+                  child: Text(context.l10n.sortDueDateDesc)),
+              PopupMenuItem(
+                  value: 'priority,desc',
+                  child: Text(context.l10n.commonPriority)),
+              PopupMenuItem(
+                  value: 'status,asc', child: Text(context.l10n.commonStatus)),
+              PopupMenuItem(
+                  value: 'createdAt,desc',
+                  child: Text(context.l10n.sortNewest)),
             ],
           ),
         ],
@@ -208,7 +219,7 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
                       Timer(const Duration(milliseconds: 400), _load);
                 },
                 decoration: InputDecoration(
-                  hintText: 'Search tasks…',
+                  hintText: context.l10n.tasksSearchHint,
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: _searchController.text.isEmpty
                       ? null
@@ -225,21 +236,21 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
             child: SegmentedButton<TaskViewMode>(
-              segments: const [
+              segments: [
                 ButtonSegment(
                   value: TaskViewMode.list,
-                  icon: Icon(Icons.list),
-                  label: Text('List'),
+                  icon: const Icon(Icons.list),
+                  label: Text(context.l10n.viewList),
                 ),
                 ButtonSegment(
                   value: TaskViewMode.kanban,
-                  icon: Icon(Icons.view_kanban_outlined),
-                  label: Text('Kanban'),
+                  icon: const Icon(Icons.view_kanban_outlined),
+                  label: Text(context.l10n.viewKanban),
                 ),
                 ButtonSegment(
                   value: TaskViewMode.calendar,
-                  icon: Icon(Icons.calendar_month_outlined),
-                  label: Text('Calendar'),
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: Text(context.l10n.viewCalendar),
                 ),
               ],
               selected: {_view},
@@ -279,9 +290,9 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
     if (_loading) return const Center(child: CircularProgressIndicator());
     if (_error != null) return ErrorState(error: _error!, onRetry: _load);
     if (_items.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.task_alt,
-        message: 'No tasks match your filters.',
+        message: context.l10n.tasksEmptyFiltered,
       );
     }
     return RefreshIndicator(

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/project.dart';
 import 'package:users/services/project_service.dart';
@@ -83,20 +84,20 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
           children: [
             Row(
               children: [
-                const Expanded(
-                  child: Text('Filters',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                Expanded(
+                  child: Text(context.l10n.tasksFilters,
+                      style: const TextStyle(
+                          fontSize: 18, fontWeight: FontWeight.w700)),
                 ),
                 TextButton(
                   onPressed: () =>
                       Navigator.of(context).pop(TaskFilters(sort: _filters.sort)),
-                  child: const Text('Clear all'),
+                  child: Text(context.l10n.tasksClearAll),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            _label('Status'),
+            _label(context.l10n.commonStatus),
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -113,7 +114,7 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
               ],
             ),
             const SizedBox(height: 16),
-            _label('Priority'),
+            _label(context.l10n.commonPriority),
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -131,17 +132,17 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
             ),
             if (widget.showProjectField) ...[
               const SizedBox(height: 16),
-              _label('Project'),
+              _label(context.l10n.commonProject),
               DropdownButtonFormField<String>(
                 initialValue: _projectOptions
                         .any((p) => p.id == _filters.projectId)
                     ? _filters.projectId
                     : null,
                 isExpanded: true,
-                hint: const Text('Any project'),
+                hint: Text(context.l10n.tasksAnyProject),
                 items: [
-                  const DropdownMenuItem<String>(
-                      value: null, child: Text('Any project')),
+                  DropdownMenuItem<String>(
+                      value: null, child: Text(context.l10n.tasksAnyProject)),
                   for (final p in _projectOptions)
                     DropdownMenuItem(value: p.id, child: Text(p.name)),
                 ],
@@ -150,11 +151,11 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
             ],
             if (_auth.can(Permissions.userRead)) ...[
               const SizedBox(height: 16),
-              _label('Assignee'),
+              _label(context.l10n.tasksAssignee),
               InkWell(
                 onTap: () async {
                   final user = await UserPicker.pickOne(context,
-                      title: 'Filter by assignee');
+                      title: context.l10n.tasksFilterByAssignee);
                   if (user != null) {
                     setState(() {
                       _filters.assigneeId = user.id;
@@ -170,8 +171,9 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                       Expanded(
                         child: Text(
                           _filters.assigneeId == null
-                              ? 'Anyone'
-                              : (_assigneeName ?? 'Selected user'),
+                              ? context.l10n.tasksAnyone
+                              : (_assigneeName ??
+                                  context.l10n.tasksSelectedUser),
                         ),
                       ),
                       if (_filters.assigneeId != null)
@@ -188,17 +190,18 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
               ),
             ],
             const SizedBox(height: 16),
-            _label('Due date'),
+            _label(context.l10n.commonDueDate),
             Row(
               children: [
                 Expanded(
-                  child: _dateField('From', _filters.dueFrom, (d) {
+                  child: _dateField(context.l10n.commonFrom, _filters.dueFrom,
+                      (d) {
                     setState(() => _filters.dueFrom = d);
                   }),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: _dateField('To', _filters.dueTo, (d) {
+                  child: _dateField(context.l10n.commonTo, _filters.dueTo, (d) {
                     setState(() => _filters.dueTo = d);
                   }),
                 ),
@@ -207,7 +210,7 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
             const SizedBox(height: 12),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Overdue only'),
+              title: Text(context.l10n.tasksOverdueOnly),
               value: _filters.overdue == true,
               activeThumbColor: AppColors.primary,
               onChanged: (v) =>
@@ -218,9 +221,9 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
               height: 50,
               child: ElevatedButton(
                 onPressed: () => Navigator.of(context).pop(_filters),
-                child: const Text('Apply Filters',
-                    style:
-                        TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                child: Text(context.l10n.tasksApplyFilters,
+                    style: const TextStyle(
+                        fontSize: 16, fontWeight: FontWeight.w600)),
               ),
             ),
             const SizedBox(height: 12),

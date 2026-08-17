@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/api/api_exception.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
@@ -63,7 +64,9 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
       final page = await _projects.list(size: 50, sort: 'name,asc');
       if (mounted) setState(() => _projectOptions = page.items);
     } catch (e) {
-      showApiError(e, title: 'Could not load projects');
+      if (mounted) {
+        showApiError(e, title: context.l10n.editTaskLoadProjectsFailed);
+      }
     }
   }
 
@@ -81,19 +84,22 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     final picked = await UserPicker.pickMany(
       context,
       initiallySelectedIds: _assignees.map((a) => a.id).toSet(),
-      title: 'Assignees',
+      title: context.l10n.taskAssignees,
     );
     if (picked != null) setState(() => _assignees = picked);
   }
 
   Future<void> _save() async {
+    final l10n = context.l10n;
     setState(() => _serverErrors = {});
     if (!_formKey.currentState!.validate()) return;
     if (!isEdit && _projectId == null) {
       showApiError(
         ApiException(
-            status: 400, code: 'VALIDATION', message: 'Choose a project first'),
-        title: 'Missing project',
+            status: 400,
+            code: 'VALIDATION',
+            message: l10n.editTaskChooseProject),
+        title: l10n.editTaskMissingProject,
       );
       return;
     }
@@ -102,7 +108,8 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     // tryParse (not parse) so a stray value never throws an uncaught error.
     final estimatedHours = hoursText.isEmpty ? null : double.tryParse(hoursText);
     if (hoursText.isNotEmpty && estimatedHours == null) {
-      setState(() => _serverErrors = {'estimatedHours': 'Enter a valid number'});
+      setState(() =>
+          _serverErrors = {'estimatedHours': l10n.editTaskInvalidNumber});
       _formKey.currentState!.validate();
       return;
     }
@@ -120,7 +127,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
           estimatedHours: estimatedHours,
           assigneeIds: _assignees.map((a) => a.id).toList(),
         );
-        showSuccess('Task updated.');
+        showSuccess(l10n.editTaskUpdated);
       } else {
         await _tasks.create(
           projectId: _projectId!,
@@ -132,7 +139,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
           estimatedHours: estimatedHours,
           assigneeIds: _assignees.map((a) => a.id).toList(),
         );
-        showSuccess('Task created.');
+        showSuccess(l10n.editTaskCreated);
       }
       Get.back();
     } on ApiException catch (e) {
@@ -140,7 +147,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
         setState(() => _serverErrors = e.fields);
         _formKey.currentState!.validate();
       } else if (e.isConflict) {
-        showApiErrorDialog(e, title: 'Task can no longer be edited');
+        showApiErrorDialog(e, title: l10n.editTaskConflict);
       } else {
         showApiError(e);
       }
@@ -154,7 +161,10 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(isEdit ? 'Edit Task' : 'New Task')),
+      appBar: AppBar(
+          title: Text(isEdit
+              ? context.l10n.editTaskTitleEdit
+              : context.l10n.editTaskTitleNew)),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -170,8 +180,9 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                         ? _projectId
                         : null,
                     isExpanded: true,
-                    decoration: const InputDecoration(labelText: 'Project'),
-                    hint: const Text('Choose a project'),
+                    decoration:
+                        InputDecoration(labelText: context.l10n.commonProject),
+                    hint: Text(context.l10n.editTaskProjectHint),
                     items: [
                       for (final p in _projectOptions)
                         DropdownMenuItem(value: p.id, child: Text(p.name)),
@@ -185,28 +196,32 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                   validator: (v) {
                     final server = fieldError(_serverErrors, 'title');
                     if (server != null) return server;
-                    if (v == null || v.trim().isEmpty) return 'Enter a title';
+                    if (v == null || v.trim().isEmpty) {
+                      return context.l10n.editTaskEnterTitle;
+                    }
                     if (v.trim().length < 3) {
-                      return 'Title must be at least 3 characters';
+                      return context.l10n.editTaskTitleMin;
                     }
                     return null;
                   },
-                  decoration: const InputDecoration(labelText: 'Title'),
+                  decoration: InputDecoration(
+                      labelText: context.l10n.editTaskTitleLabel),
                 ),
                 const SizedBox(height: 18),
                 TextFormField(
                   controller: _descriptionController,
                   maxLines: 4,
                   validator: (v) => fieldError(_serverErrors, 'description'),
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.commonDescription,
                     alignLabelWithHint: true,
                   ),
                 ),
                 const SizedBox(height: 18),
                 DropdownButtonFormField<String>(
                   initialValue: _priority,
-                  decoration: const InputDecoration(labelText: 'Priority'),
+                  decoration:
+                      InputDecoration(labelText: context.l10n.commonPriority),
                   items: [
                     for (final p in Labels.priorities)
                       DropdownMenuItem(
@@ -218,12 +233,12 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: _dateField('Start Date', _startDate,
-                          (d) => setState(() => _startDate = d)),
+                      child: _dateField(context.l10n.commonStartDate,
+                          _startDate, (d) => setState(() => _startDate = d)),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: _dateField('Due Date', _dueDate,
+                      child: _dateField(context.l10n.commonDueDate, _dueDate,
                           (d) => setState(() => _dueDate = d)),
                     ),
                   ],
@@ -240,21 +255,22 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                     if (v == null || v.trim().isEmpty) return null;
                     final parsed = double.tryParse(v.trim());
                     if (parsed == null || parsed <= 0) {
-                      return 'Enter a positive number of hours';
+                      return context.l10n.editTaskHoursPositive;
                     }
                     return null;
                   },
-                  decoration:
-                      const InputDecoration(labelText: 'Estimated Hours'),
+                  decoration: InputDecoration(
+                      labelText: context.l10n.editTaskEstimatedHours),
                 ),
                 const SizedBox(height: 18),
                 InkWell(
                   onTap: _pickAssignees,
                   borderRadius: BorderRadius.circular(12),
                   child: InputDecorator(
-                    decoration: const InputDecoration(labelText: 'Assignees'),
+                    decoration: InputDecoration(
+                        labelText: context.l10n.taskAssignees),
                     child: _assignees.isEmpty
-                        ? Text('Tap to assign people',
+                        ? Text(context.l10n.editTaskTapAssign,
                             style: TextStyle(color: Colors.grey.shade500))
                         : Wrap(
                             spacing: 6,
@@ -284,7 +300,10 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : Text(isEdit ? 'Save Changes' : 'Create Task',
+                        : Text(
+                            isEdit
+                                ? context.l10n.commonSaveChanges
+                                : context.l10n.editTaskCreate,
                             style: const TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600)),
                   ),
@@ -292,7 +311,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _isLoading ? null : Get.back,
-                  child: const Text('Cancel'),
+                  child: Text(context.l10n.commonCancel),
                 ),
               ],
             ),

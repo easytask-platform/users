@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/task_status_transitions.dart';
 import 'package:users/core/api/api_exception.dart';
@@ -90,6 +91,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   }
 
   Future<void> _changeStatus(String target) async {
+    final l10n = context.l10n;
     final note = await StatusConfirmationSheet.show(
       context,
       currentStatus: _task!.status,
@@ -102,18 +104,18 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
       final updated =
           await _service.changeStatus(_task!.id, target, note: note);
       setState(() => _task = updated);
-      showSuccess('Task is now ${Labels.status(target)}.');
+      showSuccess(l10n.taskNowStatus(Labels.status(target)));
     } on ApiException catch (e) {
       // A 409 means the task moved underneath us; a blocking dialog plus a
       // reload refreshes the now-stale action bar.
       if (e.isConflict) {
-        await showApiErrorDialog(e, title: 'Task already changed');
+        await showApiErrorDialog(e, title: l10n.taskAlreadyChanged);
         await _load();
       } else {
-        showApiErrorDialog(e, title: 'Status change failed');
+        showApiErrorDialog(e, title: l10n.taskStatusChangeFailed);
       }
     } catch (e) {
-      showApiErrorDialog(e, title: 'Status change failed');
+      showApiErrorDialog(e, title: l10n.taskStatusChangeFailed);
     } finally {
       if (mounted) setState(() => _changingStatus = false);
     }
@@ -125,7 +127,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Task'),
+        title: Text(context.l10n.taskDetailTitle),
         actions: [
           if (_auth.can(Permissions.taskManage) &&
               task != null &&
@@ -133,7 +135,7 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
               task.status != 'CANCELLED')
             IconButton(
               icon: const Icon(Icons.edit_outlined),
-              tooltip: 'Edit task',
+              tooltip: context.l10n.taskDetailEditTooltip,
               onPressed: () async {
                 await Get.toNamed('/edit-task', arguments: {'task': task});
                 _load();
@@ -162,11 +164,11 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
                                 indicatorSize: TabBarIndicatorSize.label,
                                 labelStyle: const TextStyle(
                                     fontWeight: FontWeight.w700, fontSize: 13.5),
-                                tabs: const [
-                                  Tab(text: 'Comments'),
-                                  Tab(text: 'Files'),
-                                  Tab(text: 'Time'),
-                                  Tab(text: 'Activity'),
+                                tabs: [
+                                  Tab(text: context.l10n.taskTabComments),
+                                  Tab(text: context.l10n.taskTabFiles),
+                                  Tab(text: context.l10n.taskTabTime),
+                                  Tab(text: context.l10n.taskTabActivity),
                                 ],
                               ),
                             ),
@@ -247,18 +249,19 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
           const SizedBox(height: 14),
           Row(
             children: [
-              _metaCell('Priority', child: PriorityBadge(task.priority)),
+              _metaCell(context.l10n.commonPriority,
+                  child: PriorityBadge(task.priority)),
               _metaCell(
-                'Due date',
+                context.l10n.commonDueDate,
                 text: Labels.date(task.dueDate),
                 danger: task.overdue,
               ),
-              _metaCell('Logged', text: loggedLabel),
+              _metaCell(context.l10n.taskLogged, text: loggedLabel),
             ],
           ),
           if (task.assignees.isNotEmpty) ...[
             const SizedBox(height: 16),
-            const Eyebrow('Assignees'),
+            Eyebrow(context.l10n.taskAssignees),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -340,15 +343,17 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
     String label(String target) {
       switch (target) {
         case 'IN_PROGRESS':
-          return _task!.status == 'TO_DO' ? 'Start Task' : 'Resume Work';
+          return _task!.status == 'TO_DO'
+              ? context.l10n.actionStartTask
+              : context.l10n.actionResumeWork;
         case 'IN_REVIEW':
-          return 'Submit for Review';
+          return context.l10n.actionSubmitReview;
         case 'APPROVED':
-          return 'Approve';
+          return context.l10n.actionApprove;
         case 'REOPENED':
-          return 'Reopen';
+          return context.l10n.actionReopen;
         case 'CANCELLED':
-          return 'Cancel Task';
+          return context.l10n.actionCancelTask;
         default:
           return Labels.status(target);
       }

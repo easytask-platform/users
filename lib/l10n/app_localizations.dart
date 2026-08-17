@@ -1093,6 +1093,738 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Inactive'**
   String get teamInactive;
+
+  /// No description provided for @commonPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get commonPriority;
+
+  /// No description provided for @commonProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project'**
+  String get commonProject;
+
+  /// No description provided for @commonFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get commonFrom;
+
+  /// No description provided for @commonTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get commonTo;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonDeleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete failed'**
+  String get commonDeleteFailed;
+
+  /// No description provided for @tasksNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'New Task'**
+  String get tasksNewTask;
+
+  /// No description provided for @tasksOfUser.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s Tasks'**
+  String tasksOfUser(String name);
+
+  /// No description provided for @tasksFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get tasksFilters;
+
+  /// No description provided for @tasksSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks…'**
+  String get tasksSearchHint;
+
+  /// No description provided for @tasksEmptyFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks match your filters.'**
+  String get tasksEmptyFiltered;
+
+  /// No description provided for @tasksClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get tasksClearAll;
+
+  /// No description provided for @tasksAnyProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Any project'**
+  String get tasksAnyProject;
+
+  /// No description provided for @tasksAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignee'**
+  String get tasksAssignee;
+
+  /// No description provided for @tasksFilterByAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by assignee'**
+  String get tasksFilterByAssignee;
+
+  /// No description provided for @tasksAnyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone'**
+  String get tasksAnyone;
+
+  /// No description provided for @tasksSelectedUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected user'**
+  String get tasksSelectedUser;
+
+  /// No description provided for @tasksOverdueOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue only'**
+  String get tasksOverdueOnly;
+
+  /// No description provided for @tasksApplyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Filters'**
+  String get tasksApplyFilters;
+
+  /// No description provided for @kanbanLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more'**
+  String get kanbanLoadMoreFailed;
+
+  /// No description provided for @kanbanEmptyColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'No {status} tasks'**
+  String kanbanEmptyColumn(String status);
+
+  /// No description provided for @calMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get calMonth;
+
+  /// No description provided for @calWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get calWeek;
+
+  /// No description provided for @calEmptyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks on this date.'**
+  String get calEmptyDate;
+
+  /// No description provided for @taskDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Task'**
+  String get taskDetailTitle;
+
+  /// No description provided for @taskDetailEditTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get taskDetailEditTooltip;
+
+  /// No description provided for @taskTabComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get taskTabComments;
+
+  /// No description provided for @taskTabFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files'**
+  String get taskTabFiles;
+
+  /// No description provided for @taskTabTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get taskTabTime;
+
+  /// No description provided for @taskTabActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get taskTabActivity;
+
+  /// No description provided for @taskNowStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Task is now {status}.'**
+  String taskNowStatus(String status);
+
+  /// No description provided for @taskAlreadyChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Task already changed'**
+  String get taskAlreadyChanged;
+
+  /// No description provided for @taskStatusChangeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Status change failed'**
+  String get taskStatusChangeFailed;
+
+  /// No description provided for @taskLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged'**
+  String get taskLogged;
+
+  /// No description provided for @taskAssignees.
+  ///
+  /// In en, this message translates to:
+  /// **'Assignees'**
+  String get taskAssignees;
+
+  /// No description provided for @actionStartTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Task'**
+  String get actionStartTask;
+
+  /// No description provided for @actionResumeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume Work'**
+  String get actionResumeWork;
+
+  /// No description provided for @actionSubmitReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for Review'**
+  String get actionSubmitReview;
+
+  /// No description provided for @actionApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get actionApprove;
+
+  /// No description provided for @actionReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get actionReopen;
+
+  /// No description provided for @actionCancelTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Task'**
+  String get actionCancelTask;
+
+  /// No description provided for @statusSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Status'**
+  String get statusSheetTitle;
+
+  /// No description provided for @statusSheetReopenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is this task being reopened? (optional)'**
+  String get statusSheetReopenHint;
+
+  /// No description provided for @statusSheetCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Why is this task being cancelled? (optional)'**
+  String get statusSheetCancelHint;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Queue'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search submitted tasks…'**
+  String get reviewSearchHint;
+
+  /// No description provided for @reviewAnyAssignee.
+  ///
+  /// In en, this message translates to:
+  /// **'Any assignee'**
+  String get reviewAnyAssignee;
+
+  /// No description provided for @reviewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting for review. Great job!'**
+  String get reviewEmpty;
+
+  /// No description provided for @reviewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" approved.'**
+  String reviewApproved(String title);
+
+  /// No description provided for @reviewReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" reopened.'**
+  String reviewReopened(String title);
+
+  /// No description provided for @reviewActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Review action failed'**
+  String get reviewActionFailed;
+
+  /// No description provided for @reviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get reviewButton;
+
+  /// No description provided for @reviewHoursLogged.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} logged'**
+  String reviewHoursLogged(String hours);
+
+  /// No description provided for @reviewNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (required to reopen)'**
+  String get reviewNoteLabel;
+
+  /// No description provided for @reviewNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback for the assignees…'**
+  String get reviewNoteHint;
+
+  /// No description provided for @reviewNoteRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the assignees what needs changing'**
+  String get reviewNoteRequired;
+
+  /// No description provided for @commentsSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment failed'**
+  String get commentsSendFailed;
+
+  /// No description provided for @commentsEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Comment'**
+  String get commentsEditTitle;
+
+  /// No description provided for @commentsEditFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit failed'**
+  String get commentsEditFailed;
+
+  /// No description provided for @commentsDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete comment'**
+  String get commentsDeleteTitle;
+
+  /// No description provided for @commentsDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This comment will be permanently deleted.'**
+  String get commentsDeleteBody;
+
+  /// No description provided for @commentsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet. Start the conversation!'**
+  String get commentsEmpty;
+
+  /// No description provided for @commentsAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment…'**
+  String get commentsAddHint;
+
+  /// No description provided for @commentsEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get commentsEdited;
+
+  /// No description provided for @attachPickerFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the file picker'**
+  String get attachPickerFailed;
+
+  /// No description provided for @attachUnreadableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File could not be read'**
+  String get attachUnreadableTitle;
+
+  /// No description provided for @attachUnreadableMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read {name}. Try a different file or copy it to local storage first.'**
+  String attachUnreadableMsg(String name);
+
+  /// No description provided for @attachTooLargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'File too large'**
+  String get attachTooLargeTitle;
+
+  /// No description provided for @attachTooLargeMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is {size} — the limit is 10 MB.'**
+  String attachTooLargeMsg(String name, String size);
+
+  /// No description provided for @attachUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} uploaded.'**
+  String attachUploaded(String name);
+
+  /// No description provided for @attachUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed'**
+  String get attachUploadFailed;
+
+  /// No description provided for @attachDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get attachDownloaded;
+
+  /// No description provided for @attachSavedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}'**
+  String attachSavedTo(String path);
+
+  /// No description provided for @attachDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get attachDownloadFailed;
+
+  /// No description provided for @attachDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete attachment'**
+  String get attachDeleteTitle;
+
+  /// No description provided for @attachDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}?'**
+  String attachDeleteConfirm(String name);
+
+  /// No description provided for @attachEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No attachments yet.'**
+  String get attachEmpty;
+
+  /// No description provided for @attachUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get attachUploading;
+
+  /// No description provided for @attachUploadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload File (max 10 MB)'**
+  String get attachUploadButton;
+
+  /// No description provided for @attachDownloadTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get attachDownloadTooltip;
+
+  /// No description provided for @timeSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save time entry'**
+  String get timeSaveFailed;
+
+  /// No description provided for @timeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete time entry'**
+  String get timeDeleteTitle;
+
+  /// No description provided for @timeDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {hours} on {date}?'**
+  String timeDeleteConfirm(String hours, String date);
+
+  /// No description provided for @timeLoggedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged {hours}.'**
+  String timeLoggedToast(String hours);
+
+  /// No description provided for @timeLogFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not log time'**
+  String get timeLogFailed;
+
+  /// No description provided for @timeEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated'**
+  String get timeEstimated;
+
+  /// No description provided for @timeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No time logged yet.'**
+  String get timeEmpty;
+
+  /// No description provided for @timeManualEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Entry'**
+  String get timeManualEntry;
+
+  /// No description provided for @timeStartTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Timer'**
+  String get timeStartTimer;
+
+  /// No description provided for @timeLogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Time'**
+  String get timeLogTitle;
+
+  /// No description provided for @timeEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Time Entry'**
+  String get timeEditTitle;
+
+  /// No description provided for @timeWorkDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Date'**
+  String get timeWorkDate;
+
+  /// No description provided for @timeHoursInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter hours as a positive number'**
+  String get timeHoursInvalid;
+
+  /// No description provided for @timeHoursMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Max 24 hours per entry'**
+  String get timeHoursMax;
+
+  /// No description provided for @timeHoursSpent.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours Spent'**
+  String get timeHoursSpent;
+
+  /// No description provided for @timeNoteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get timeNoteOptional;
+
+  /// No description provided for @timeTimerRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer running…'**
+  String get timeTimerRunning;
+
+  /// No description provided for @timeTimerPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timeTimerPaused;
+
+  /// No description provided for @timeTimerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you working on?'**
+  String get timeTimerHint;
+
+  /// No description provided for @timePause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get timePause;
+
+  /// No description provided for @timeResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get timeResume;
+
+  /// No description provided for @timeStopSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop & Save'**
+  String get timeStopSave;
+
+  /// No description provided for @timeDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get timeDiscard;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity recorded yet.'**
+  String get activityEmpty;
+
+  /// No description provided for @editTaskLoadProjectsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load projects'**
+  String get editTaskLoadProjectsFailed;
+
+  /// No description provided for @editTaskChooseProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project first'**
+  String get editTaskChooseProject;
+
+  /// No description provided for @editTaskMissingProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing project'**
+  String get editTaskMissingProject;
+
+  /// No description provided for @editTaskInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number'**
+  String get editTaskInvalidNumber;
+
+  /// No description provided for @editTaskUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task updated.'**
+  String get editTaskUpdated;
+
+  /// No description provided for @editTaskCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Task created.'**
+  String get editTaskCreated;
+
+  /// No description provided for @editTaskConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Task can no longer be edited'**
+  String get editTaskConflict;
+
+  /// No description provided for @editTaskTitleEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Task'**
+  String get editTaskTitleEdit;
+
+  /// No description provided for @editTaskTitleNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New Task'**
+  String get editTaskTitleNew;
+
+  /// No description provided for @editTaskProjectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get editTaskProjectHint;
+
+  /// No description provided for @editTaskEnterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a title'**
+  String get editTaskEnterTitle;
+
+  /// No description provided for @editTaskTitleMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Title must be at least 3 characters'**
+  String get editTaskTitleMin;
+
+  /// No description provided for @editTaskTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get editTaskTitleLabel;
+
+  /// No description provided for @editTaskHoursPositive.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a positive number of hours'**
+  String get editTaskHoursPositive;
+
+  /// No description provided for @editTaskEstimatedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated Hours'**
+  String get editTaskEstimatedHours;
+
+  /// No description provided for @editTaskTapAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to assign people'**
+  String get editTaskTapAssign;
+
+  /// No description provided for @editTaskCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Task'**
+  String get editTaskCreate;
 }
 
 class _AppLocalizationsDelegate

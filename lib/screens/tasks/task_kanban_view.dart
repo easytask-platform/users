@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/task.dart';
 import 'package:users/services/task_service.dart';
@@ -95,7 +96,9 @@ class _TaskKanbanViewState extends State<TaskKanbanView> {
       });
       // Append failures kept the loaded cards; tell the user rather than
       // silently dropping the loader.
-      if (append) showApiError(e, title: 'Could not load more');
+      if (append && mounted) {
+        showApiError(e, title: context.l10n.kanbanLoadMoreFailed);
+      }
     }
   }
 
@@ -115,7 +118,7 @@ class _TaskKanbanViewState extends State<TaskKanbanView> {
     final color = Labels.statusColor(status);
     return Container(
       width: 290,
-      margin: const EdgeInsets.only(right: 12),
+      margin: const EdgeInsetsDirectional.only(end: 12),
       decoration: BoxDecoration(
         color: Colors.grey.shade100,
         borderRadius: BorderRadius.circular(14),
@@ -168,7 +171,8 @@ class _TaskKanbanViewState extends State<TaskKanbanView> {
                     : col.items.isEmpty
                         ? EmptyState(
                             icon: Icons.check_box_outline_blank,
-                            message: 'No ${Labels.status(status)} tasks',
+                            message: context.l10n
+                                .kanbanEmptyColumn(Labels.status(status)),
                           )
                         : NotificationListener<ScrollNotification>(
                             onNotification: (n) {

@@ -17,7 +17,8 @@ import 'package:users/core/theme/dimens.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
 import 'package:users/models/task.dart';
-import 'package:users/screens/auth/change_password_screen.dart';
+import 'package:users/screens/auth/reset_code_screen.dart';
+import 'package:users/screens/auth/reset_password_screen.dart';
 import 'package:users/screens/auth/forgot_password_screen.dart';
 import 'package:users/screens/auth/login_screen.dart';
 import 'package:users/screens/auth/force_password_screen.dart';
@@ -114,8 +115,9 @@ class EasyTaskApp extends StatelessWidget {
           name: '/force-password', page: () => const ForcePasswordScreen()),
       GetPage(
           name: '/forgot-password', page: () => const ForgotPasswordScreen()),
+      GetPage(name: '/reset-code', page: () => const ResetCodeScreen()),
       GetPage(
-          name: '/change-password', page: () => const ChangePasswordScreen()),
+          name: '/reset-password', page: () => const ResetPasswordScreen()),
       GetPage(
         name: '/home',
         page: () => const AppShell(),

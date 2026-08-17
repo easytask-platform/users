@@ -74,29 +74,6 @@ class AuthController extends GetxController {
   String get postAuthRoute =>
       (user?.mustChangePassword ?? false) ? '/force-password' : '/home';
 
-  /// Forced first-login change: replaces the admin-set password, then logs
-  /// back in (the change revokes every session) so the flag clears.
-  Future<void> completeForcedChange({
-    required String currentPassword,
-    required String newPassword,
-  }) async {
-    final email = user?.email;
-    await _auth.changePassword(
-      currentPassword: currentPassword,
-      newPassword: newPassword,
-    );
-    await login(email!, newPassword);
-  }
-
-  Future<void> changePassword({
-    required String currentPassword,
-    required String newPassword,
-  }) =>
-      _auth.changePassword(
-        currentPassword: currentPassword,
-        newPassword: newPassword,
-      );
-
   /// Unregisters the push device, revokes the refresh token server-side,
   /// then clears local state.
   Future<void> logout() async {

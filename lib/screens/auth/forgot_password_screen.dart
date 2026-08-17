@@ -6,9 +6,8 @@ import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
-/// Two-step reset (backend follow-up B2): request a reset token by email,
-/// then submit the token + new password. The token is delivered by email
-/// (logged to the server console in dev).
+/// Step 1 of the code-based reset flow (logged-out users): email only.
+/// Unknown emails are told so plainly (404 from the backend).
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
 
@@ -19,22 +18,14 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _auth = Get.find<AuthService>();
   final _emailController = TextEditingController();
-  final _tokenController = TextEditingController();
-  final _passwordController = TextEditingController();
-  final _confirmController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
-  bool _requestSent = false;
   bool _isLoading = false;
-  bool _obscure = true;
   Map<String, String> _serverErrors = {};
 
   @override
   void dispose() {
     _emailController.dispose();
-    _tokenController.dispose();
-    _passwordController.dispose();
-    _confirmController.dispose();
     super.dispose();
   }
 
@@ -43,31 +34,23 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     if (!_formKey.currentState!.validate()) return;
 
     setState(() => _isLoading = true);
+    final email = _emailController.text.trim();
     try {
-      if (!_requestSent) {
-        await _auth.forgotPassword(_emailController.text.trim());
-        setState(() => _requestSent = true);
-        showSuccess(
-          'If that email exists, a reset code was sent to it.',
-          title: 'Check your email',
-        );
-      } else {
-        await _auth.resetPassword(
-          token: _tokenController.text.trim(),
-          newPassword: _passwordController.text,
-        );
-        Get.offAllNamed('/login');
-        showSuccess('Password reset. Log in with your new password.');
-      }
+      await _auth.forgotPassword(email);
+      Get.toNamed('/reset-code', arguments: {'email': email});
     } on ApiException catch (e) {
-      if (e.isValidation) {
+      if (e.status == 404) {
+        setState(() =>
+            _serverErrors = {'email': 'There is no account for this email'});
+        _formKey.currentState!.validate();
+      } else if (e.isValidation) {
         setState(() => _serverErrors = e.fields);
         _formKey.currentState!.validate();
       } else {
-        showApiError(e, title: 'Reset failed');
+        showApiError(e, title: 'Could not send the code');
       }
     } catch (e) {
-      showApiError(e, title: 'Reset failed');
+      showApiError(e, title: 'Could not send the code');
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -102,16 +85,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  _requestSent
-                      ? 'Enter the reset code from the email plus your new password.'
-                      : 'Enter your account email and we will send a reset code.',
+                  'Enter your account email and we will send you a code.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(
                   controller: _emailController,
-                  enabled: !_requestSent,
                   keyboardType: TextInputType.emailAddress,
                   validator: (v) {
                     final server = fieldError(_serverErrors, 'email');
@@ -126,58 +106,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   },
                   decoration: const InputDecoration(hintText: 'Email Address'),
                 ),
-                if (_requestSent) ...[
-                  const SizedBox(height: 20),
-                  TextFormField(
-                    controller: _tokenController,
-                    validator: (v) {
-                      final server = fieldError(_serverErrors, 'token');
-                      if (server != null) return server;
-                      return v == null || v.trim().isEmpty
-                          ? 'Enter the reset code'
-                          : null;
-                    },
-                    decoration:
-                        const InputDecoration(hintText: 'Reset Code'),
-                  ),
-                  const SizedBox(height: 20),
-                  TextFormField(
-                    controller: _passwordController,
-                    obscureText: _obscure,
-                    validator: (v) {
-                      final server =
-                          fieldError(_serverErrors, 'newPassword');
-                      if (server != null) return server;
-                      if (v == null || v.isEmpty) {
-                        return 'Enter a new password';
-                      }
-                      if (v.length < 8) {
-                        return 'Password must be at least 8 characters';
-                      }
-                      return null;
-                    },
-                    decoration: InputDecoration(
-                      hintText: 'New Password',
-                      suffixIcon: IconButton(
-                        icon: Icon(
-                          _obscure ? Icons.visibility : Icons.visibility_off,
-                          color: Colors.black54,
-                        ),
-                        onPressed: () => setState(() => _obscure = !_obscure),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  TextFormField(
-                    controller: _confirmController,
-                    obscureText: _obscure,
-                    validator: (v) => v != _passwordController.text
-                        ? 'Passwords do not match'
-                        : null,
-                    decoration: const InputDecoration(
-                        hintText: 'Confirm New Password'),
-                  ),
-                ],
                 const SizedBox(height: 32),
                 SizedBox(
                   height: 52,
@@ -190,18 +118,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : Text(
-                            _requestSent ? 'Reset Password' : 'Send Reset Code',
-                            style: const TextStyle(
+                        : const Text(
+                            'Send Code',
+                            style: TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600),
                           ),
                   ),
                 ),
-                if (_requestSent)
-                  TextButton(
-                    onPressed: () => setState(() => _requestSent = false),
-                    child: const Text('Use a different email'),
-                  ),
                 const SizedBox(height: 24),
               ],
             ),

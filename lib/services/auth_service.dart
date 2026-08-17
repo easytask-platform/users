@@ -45,6 +45,10 @@ class AuthService {
   Future<void> forgotPassword(String email) =>
       _api.post('/auth/forgot-password', body: {'email': email}, auth: false);
 
+  /// Validates a code without consuming it — backs the standalone code page.
+  Future<void> verifyResetCode(String token) =>
+      _api.post('/auth/verify-reset-code', body: {'token': token}, auth: false);
+
   Future<void> resetPassword({
     required String token,
     required String newPassword,

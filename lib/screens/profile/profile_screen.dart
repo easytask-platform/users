@@ -5,6 +5,7 @@ import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
+import 'package:users/services/auth_service.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -128,8 +129,22 @@ class ProfileScreen extends StatelessWidget {
                     leading:
                         const Icon(Icons.lock_outline, color: AppColors.primary),
                     title: const Text('Change Password'),
+                    subtitle: const Text('We\'ll email a code to your address'),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => Get.toNamed('/change-password'),
+                    onTap: () async {
+                      // Code-based change (P3 UX): the account is known, so
+                      // the code goes straight to its email — nothing to type.
+                      final email = auth.user?.email;
+                      if (email == null) return;
+                      try {
+                        await Get.find<AuthService>().forgotPassword(email);
+                        showSuccess('Code sent to $email');
+                        Get.toNamed('/reset-code',
+                            arguments: {'email': email});
+                      } catch (e) {
+                        showApiError(e, title: 'Could not send the code');
+                      }
+                    },
                   ),
                   const Divider(height: 1),
                   ListTile(

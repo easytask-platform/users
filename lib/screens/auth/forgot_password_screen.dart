@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -30,6 +31,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = context.l10n;
     setState(() => _serverErrors = {});
     if (!_formKey.currentState!.validate()) return;
 
@@ -41,16 +43,16 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     } on ApiException catch (e) {
       if (e.status == 404) {
         setState(() =>
-            _serverErrors = {'email': 'There is no account for this email'});
+            _serverErrors = {'email': l10n.forgotNoAccount});
         _formKey.currentState!.validate();
       } else if (e.isValidation) {
         setState(() => _serverErrors = e.fields);
         _formKey.currentState!.validate();
       } else {
-        showApiError(e, title: 'Could not send the code');
+        showApiError(e, title: l10n.forgotSendFailed);
       }
     } catch (e) {
-      showApiError(e, title: 'Could not send the code');
+      showApiError(e, title: l10n.forgotSendFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -76,7 +78,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 Icon(Icons.lock_reset, size: 64, color: AppColors.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'Reset Password',
+                  context.l10n.forgotTitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
@@ -85,7 +87,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Enter your account email and we will send you a code.',
+                  context.l10n.forgotSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
@@ -97,14 +99,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                     final server = fieldError(_serverErrors, 'email');
                     if (server != null) return server;
                     if (v == null || v.trim().isEmpty) {
-                      return 'Enter your email';
+                      return context.l10n.forgotEnterEmail;
                     }
                     if (!GetUtils.isEmail(v.trim())) {
-                      return 'Enter a valid email address';
+                      return context.l10n.commonInvalidEmail;
                     }
                     return null;
                   },
-                  decoration: const InputDecoration(hintText: 'Email Address'),
+                  decoration: InputDecoration(hintText: context.l10n.forgotEmailHint),
                 ),
                 const SizedBox(height: 32),
                 SizedBox(
@@ -118,9 +120,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : const Text(
-                            'Send Code',
-                            style: TextStyle(
+                        : Text(
+                            context.l10n.forgotSendCode,
+                            style: const TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600),
                           ),
                   ),

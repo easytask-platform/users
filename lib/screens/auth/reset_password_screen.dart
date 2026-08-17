@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -35,6 +36,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = context.l10n;
     setState(() => _serverErrors = {});
     if (!_formKey.currentState!.validate()) return;
 
@@ -51,16 +53,16 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       } else {
         Get.offAllNamed('/login');
       }
-      showSuccess('Password set. Log in with your new password.');
+      showSuccess(l10n.newPasswordDone);
     } on ApiException catch (e) {
       if (e.isValidation) {
         setState(() => _serverErrors = e.fields);
         _formKey.currentState!.validate();
       } else {
-        showApiError(e, title: 'Could not set the password');
+        showApiError(e, title: l10n.newPasswordFailed);
       }
     } catch (e) {
-      showApiError(e, title: 'Could not set the password');
+      showApiError(e, title: l10n.newPasswordFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -86,7 +88,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 Icon(Icons.key_rounded, size: 64, color: AppColors.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'New Password',
+                  context.l10n.newPasswordTitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
@@ -95,7 +97,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Code verified — choose your new password.',
+                  context.l10n.newPasswordSubtitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
@@ -106,14 +108,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   validator: (v) {
                     final server = fieldError(_serverErrors, 'newPassword');
                     if (server != null) return server;
-                    if (v == null || v.isEmpty) return 'Enter a new password';
+                    if (v == null || v.isEmpty) return context.l10n.newPasswordEnter;
                     if (v.length < 8) {
-                      return 'Password must be at least 8 characters';
+                      return context.l10n.newPasswordMinLength;
                     }
                     return null;
                   },
                   decoration: InputDecoration(
-                    hintText: 'New Password',
+                    hintText: context.l10n.newPasswordHint,
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscure ? Icons.visibility : Icons.visibility_off,
@@ -128,10 +130,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   controller: _confirmController,
                   obscureText: _obscure,
                   validator: (v) => v != _passwordController.text
-                      ? 'Passwords do not match'
+                      ? context.l10n.newPasswordMismatch
                       : null,
                   decoration:
-                      const InputDecoration(hintText: 'Confirm New Password'),
+                      InputDecoration(hintText: context.l10n.newPasswordConfirmHint),
                 ),
                 const SizedBox(height: 32),
                 SizedBox(
@@ -145,9 +147,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : const Text(
-                            'Set New Password',
-                            style: TextStyle(
+                        : Text(
+                            context.l10n.newPasswordButton,
+                            style: const TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600),
                           ),
                   ),

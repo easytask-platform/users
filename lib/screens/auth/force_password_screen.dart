@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -22,6 +23,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
   bool _isLoading = false;
 
   Future<void> _sendCode() async {
+    final l10n = context.l10n;
     final email = authController.user?.email;
     if (email == null) return;
     setState(() => _isLoading = true);
@@ -29,7 +31,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
       await _auth.forgotPassword(email);
       Get.toNamed('/reset-code', arguments: {'email': email});
     } catch (e) {
-      showApiError(e, title: 'Could not send the code');
+      showApiError(e, title: l10n.forgotSendFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -52,7 +54,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
                 Icon(Icons.key_rounded, size: 64, color: AppColors.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'Choose your own password',
+                  context.l10n.forceTitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
@@ -61,8 +63,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your password was set by an administrator. '
-                  'We\'ll email a code to $email — enter it and pick your own.',
+                  context.l10n.forceSubtitle(email),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
@@ -78,9 +79,9 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : const Text(
-                            'Email me a code',
-                            style: TextStyle(
+                        : Text(
+                            context.l10n.forceEmailMeCode,
+                            style: const TextStyle(
                                 fontSize: 16, fontWeight: FontWeight.w600),
                           ),
                   ),
@@ -88,7 +89,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: _isLoading ? null : authController.logout,
-                  child: const Text('Log out'),
+                  child: Text(context.l10n.forceLogout),
                 ),
               ],
             ),

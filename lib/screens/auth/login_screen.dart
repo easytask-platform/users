@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -42,14 +43,15 @@ class _LoginScreenState extends State<LoginScreen> {
       );
       Get.offAllNamed(authController.postAuthRoute);
     } on ApiException catch (e) {
+      if (!mounted) return;
       if (e.isValidation) {
         setState(() => _serverErrors = e.fields);
         _formKey.currentState!.validate();
       } else {
-        showApiError(e, title: 'Login failed');
+        showApiError(e, title: context.l10n.loginFailed);
       }
     } catch (e) {
-      showApiError(e, title: 'Login failed');
+      if (mounted) showApiError(e, title: context.l10n.loginFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -89,18 +91,18 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 28),
                 Text(
-                  'Welcome back',
+                  context.l10n.loginTitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.displayMedium,
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Sign in to your workspace',
+                  context.l10n.loginSubtitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 40),
-                _fieldLabel('Email'),
+                _fieldLabel(context.l10n.loginEmail),
                 TextFormField(
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
@@ -109,20 +111,20 @@ class _LoginScreenState extends State<LoginScreen> {
                     final server = fieldError(_serverErrors, 'email');
                     if (server != null) return server;
                     if (value == null || value.isEmpty) {
-                      return 'Please enter your email';
+                      return context.l10n.loginEnterEmail;
                     }
                     if (!GetUtils.isEmail(value.trim())) {
-                      return 'Enter a valid email address';
+                      return context.l10n.commonInvalidEmail;
                     }
                     return null;
                   },
-                  decoration: const InputDecoration(
-                    hintText: 'you@company.com',
-                    prefixIcon: Icon(Icons.mail_outline_rounded),
+                  decoration: InputDecoration(
+                    hintText: context.l10n.loginEmailHint,
+                    prefixIcon: const Icon(Icons.mail_outline_rounded),
                   ),
                 ),
                 const SizedBox(height: 18),
-                _fieldLabel('Password'),
+                _fieldLabel(context.l10n.loginPassword),
                 TextFormField(
                   controller: _passwordController,
                   obscureText: !_isPasswordVisible,
@@ -132,11 +134,11 @@ class _LoginScreenState extends State<LoginScreen> {
                     final server = fieldError(_serverErrors, 'password');
                     if (server != null) return server;
                     return value == null || value.isEmpty
-                        ? 'Please enter your password'
+                        ? context.l10n.loginEnterPassword
                         : null;
                   },
                   decoration: InputDecoration(
-                    hintText: 'Your password',
+                    hintText: context.l10n.loginPasswordHint,
                     prefixIcon: const Icon(Icons.lock_outline_rounded),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -153,10 +155,10 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 8),
                 Align(
-                  alignment: Alignment.centerRight,
+                  alignment: AlignmentDirectional.centerEnd,
                   child: TextButton(
                     onPressed: () => Get.toNamed('/forgot-password'),
-                    child: const Text('Forgot password?'),
+                    child: Text(context.l10n.loginForgotPassword),
                   ),
                 ),
                 const SizedBox(height: 20),
@@ -173,8 +175,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               color: Colors.white,
                             ),
                           )
-                        : const Text('Sign in',
-                            style: TextStyle(fontSize: 16)),
+                        : Text(context.l10n.loginButton,
+                            style: const TextStyle(fontSize: 16)),
                   ),
                 ),
                 const SizedBox(height: 24),

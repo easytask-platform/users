@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -32,6 +33,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
   }
 
   Future<void> _submit() async {
+    final l10n = context.l10n;
     setState(() => _codeError = null);
     if (!_formKey.currentState!.validate()) return;
 
@@ -42,13 +44,13 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
       Get.toNamed('/reset-password', arguments: {'code': code});
     } on ApiException catch (e) {
       if (e.status == 401) {
-        setState(() => _codeError = 'That code is invalid or expired');
+        setState(() => _codeError = l10n.codeInvalid);
         _formKey.currentState!.validate();
       } else {
-        showApiError(e, title: 'Could not verify the code');
+        showApiError(e, title: l10n.codeVerifyFailed);
       }
     } catch (e) {
-      showApiError(e, title: 'Could not verify the code');
+      showApiError(e, title: l10n.codeVerifyFailed);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -56,11 +58,12 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
 
   Future<void> _resend() async {
     if (_email.isEmpty) return;
+    final l10n = context.l10n;
     try {
       await _auth.forgotPassword(_email);
-      showSuccess('A new code is on its way.');
+      showSuccess(l10n.codeResent);
     } catch (e) {
-      showApiError(e, title: 'Could not resend the code');
+      showApiError(e, title: l10n.codeResendFailed);
     }
   }
 
@@ -85,7 +88,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                     size: 64, color: AppColors.primary),
                 const SizedBox(height: 16),
                 Text(
-                  'Enter the Code',
+                  context.l10n.codeTitle,
                   textAlign: TextAlign.center,
                   style: Theme.of(context)
                       .textTheme
@@ -95,8 +98,8 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                 const SizedBox(height: 8),
                 Text(
                   _email.isEmpty
-                      ? 'We sent a code to your email.'
-                      : 'We sent a code to $_email.',
+                      ? context.l10n.codeSentGeneric
+                      : context.l10n.codeSentToEmail(_email),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600),
                 ),
@@ -114,10 +117,10 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                   validator: (v) {
                     if (_codeError != null) return _codeError;
                     if (v == null || v.trim().isEmpty) {
-                      return 'Enter the 6-digit code from the email';
+                      return context.l10n.codeEnterDigits;
                     }
                     if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
-                      return 'The code is 6 digits';
+                      return context.l10n.codeSixDigits;
                     }
                     return null;
                   },
@@ -136,16 +139,16 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                             child: CircularProgressIndicator(
                                 strokeWidth: 2, color: Colors.white),
                           )
-                        : const Text(
-                            'Continue',
-                            style: TextStyle(
+                        : Text(
+                            context.l10n.codeContinue,
+                            style: const TextStyle(
                                 fontSize: 17, fontWeight: FontWeight.w600),
                           ),
                   ),
                 ),
                 TextButton(
                   onPressed: _resend,
-                  child: const Text('Didn\'t get it? Send a new code'),
+                  child: Text(context.l10n.codeResend),
                 ),
                 const SizedBox(height: 24),
               ],

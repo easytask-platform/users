@@ -3,7 +3,9 @@ import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
+import 'package:users/core/util/locale_service.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/services/auth_service.dart';
 
@@ -11,21 +13,22 @@ class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   Future<void> _confirmLogout(BuildContext context) async {
+    final l10n = context.l10n;
     final auth = Get.find<AuthController>();
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Logout'),
-        content: const Text('Are you sure you want to log out?'),
+        title: Text(l10n.profileLogoutConfirmTitle),
+        content: Text(l10n.profileLogoutConfirmBody),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.commonCancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Logout'),
+            child: Text(l10n.profileLogout),
           ),
         ],
       ),
@@ -34,7 +37,7 @@ class ProfileScreen extends StatelessWidget {
       try {
         await auth.logout();
       } catch (e) {
-        showApiError(e, title: 'Logout failed');
+        showApiError(e, title: l10n.profileLogoutFailed);
       }
     }
   }
@@ -43,7 +46,7 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = Get.find<AuthController>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: Text(context.l10n.profileTitle)),
       body: Obx(() {
         final user = auth.user;
         if (user == null) return const SizedBox.shrink();
@@ -105,14 +108,14 @@ class ProfileScreen extends StatelessWidget {
                   ListTile(
                     leading: const Icon(Icons.email_outlined,
                         color: AppColors.primary),
-                    title: const Text('Email'),
+                    title: Text(context.l10n.profileEmail),
                     subtitle: Text(user.email),
                   ),
                   const Divider(height: 1),
                   ListTile(
                     leading: const Icon(Icons.business_outlined,
                         color: AppColors.primary),
-                    title: const Text('Organization'),
+                    title: Text(context.l10n.profileOrganization),
                     subtitle: Text(user.organizationName.isEmpty
                         ? '—'
                         : user.organizationName),
@@ -128,30 +131,48 @@ class ProfileScreen extends StatelessWidget {
                   ListTile(
                     leading:
                         const Icon(Icons.lock_outline, color: AppColors.primary),
-                    title: const Text('Change Password'),
-                    subtitle: const Text('We\'ll email a code to your address'),
+                    title: Text(context.l10n.profileChangePassword),
+                    subtitle: Text(context.l10n.profileChangePasswordHint),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () async {
                       // Code-based change (P3 UX): the account is known, so
                       // the code goes straight to its email — nothing to type.
+                      final l10n = context.l10n;
                       final email = auth.user?.email;
                       if (email == null) return;
                       try {
                         await Get.find<AuthService>().forgotPassword(email);
-                        showSuccess('Code sent to $email');
+                        showSuccess(l10n.profileCodeSent(email));
                         Get.toNamed('/reset-code',
                             arguments: {'email': email});
                       } catch (e) {
-                        showApiError(e, title: 'Could not send the code');
+                        showApiError(e, title: l10n.profileCodeSendFailed);
                       }
                     },
                   ),
                   const Divider(height: 1),
                   ListTile(
+                    leading: const Icon(Icons.language, color: AppColors.primary),
+                    title: Text(context.l10n.profileLanguage),
+                    subtitle: Text(
+                        Get.locale?.languageCode == 'ar'
+                            ? context.l10n.profileLanguageArabic
+                            : context.l10n.profileLanguageEnglish),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () {
+                      // P3-7 (D28): flip en↔ar; RTL mirroring is automatic.
+                      final next = Get.locale?.languageCode == 'ar'
+                          ? const Locale('en')
+                          : const Locale('ar');
+                      Get.find<LocaleService>().setLocale(next);
+                    },
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
                     leading: const Icon(Icons.logout, color: AppColors.error),
-                    title: const Text(
-                      'Logout',
-                      style: TextStyle(color: AppColors.error),
+                    title: Text(
+                      context.l10n.profileLogout,
+                      style: const TextStyle(color: AppColors.error),
                     ),
                     onTap: () => _confirmLogout(context),
                   ),

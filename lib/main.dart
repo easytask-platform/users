@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
@@ -14,7 +15,9 @@ import 'package:users/core/push/push_service.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/theme/app_text_theme.dart';
 import 'package:users/core/theme/dimens.dart';
+import 'package:users/core/util/locale_service.dart';
 import 'package:users/core/util/ui.dart';
+import 'package:users/l10n/app_localizations.dart';
 import 'package:users/models/project.dart';
 import 'package:users/models/task.dart';
 import 'package:users/screens/auth/reset_code_screen.dart';
@@ -75,18 +78,33 @@ void main() {
       return true;
     };
 
-    runApp(const EasyTaskApp());
+    // P3-7 (D28): restore the persisted language before first frame.
+    final localeService = Get.put(LocaleService());
+    final initialLocale = await localeService.readLocale();
+
+    runApp(EasyTaskApp(initialLocale: initialLocale));
   }, (error, stack) => showUnexpectedError(error));
 }
 
 class EasyTaskApp extends StatelessWidget {
-  const EasyTaskApp({super.key});
+  const EasyTaskApp({super.key, required this.initialLocale});
+
+  final Locale initialLocale;
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'EasyTask',
       debugShowCheckedModeBanner: false,
+      locale: initialLocale,
+      fallbackLocale: const Locale('en'),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: _buildTheme(),
       initialBinding: AppBinding(),
       initialRoute: '/',

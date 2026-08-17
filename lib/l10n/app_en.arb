@@ -1,0 +1,99 @@
+{
+  "@@locale": "en",
+  "appName": "EasyTask",
+  "commonCancel": "Cancel",
+  "commonConfirm": "Confirm",
+  "commonSave": "Save",
+  "commonRetry": "Retry",
+  "commonLoading": "Loading…",
+  "commonError": "Something went wrong",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in to your workspace",
+  "loginEmail": "Email",
+  "loginPassword": "Password",
+  "loginButton": "Sign in",
+  "loginFailed": "Login failed",
+  "loginForgotPassword": "Forgot password?",
+  "forgotTitle": "Reset Password",
+  "forgotSubtitle": "Enter your account email and we will send you a code.",
+  "forgotEmailHint": "Email Address",
+  "forgotSendCode": "Send Code",
+  "forgotNoAccount": "There is no account for this email",
+  "forgotEnterEmail": "Enter your email",
+  "forgotInvalidEmail": "Enter a valid email address",
+  "forgotSendFailed": "Could not send the code",
+  "codeTitle": "Enter the Code",
+  "codeSentToEmail": "We sent a code to {email}.",
+  "@codeSentToEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "codeSentGeneric": "We sent a code to your email.",
+  "codeHint": "000000",
+  "codeContinue": "Continue",
+  "codeInvalid": "That code is invalid or expired",
+  "codeEnterDigits": "Enter the 6-digit code from the email",
+  "codeSixDigits": "The code is 6 digits",
+  "codeVerifyFailed": "Could not verify the code",
+  "codeResend": "Didn't get it? Send a new code",
+  "codeResent": "A new code is on its way.",
+  "codeResendFailed": "Could not resend the code",
+  "newPasswordTitle": "New Password",
+  "newPasswordSubtitle": "Code verified — choose your new password.",
+  "newPasswordHint": "New Password",
+  "newPasswordConfirmHint": "Confirm New Password",
+  "newPasswordButton": "Set New Password",
+  "newPasswordEnter": "Enter a new password",
+  "newPasswordMinLength": "Password must be at least 8 characters",
+  "newPasswordMismatch": "Passwords do not match",
+  "newPasswordDone": "Password set. Log in with your new password.",
+  "newPasswordFailed": "Could not set the password",
+  "forceTitle": "Choose your own password",
+  "forceSubtitle": "Your password was set by an administrator. We'll email a code to {email} — enter it and pick your own.",
+  "@forceSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "forceEmailMeCode": "Email me a code",
+  "forceLogout": "Log out",
+  "splashUnreachable": "Could not reach the server",
+  "splashRetry": "Retry",
+  "navHome": "Home",
+  "navProjects": "Projects",
+  "navTasks": "Tasks",
+  "navNotifications": "Notifications",
+  "navProfile": "Profile",
+  "profileTitle": "Profile",
+  "profileChangePassword": "Change Password",
+  "profileChangePasswordHint": "We'll email a code to your address",
+  "profileCodeSent": "Code sent to {email}",
+  "@profileCodeSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "profileCodeSendFailed": "Could not send the code",
+  "profileLanguage": "Language",
+  "profileLogout": "Logout",
+  "profileLogoutConfirmTitle": "Log out?",
+  "profileLogoutConfirmBody": "You will need to sign in again.",
+  "profileOrganization": "Organization",
+  "profileRole": "Role",
+  "loginEmailHint": "you@company.com",
+  "loginPasswordHint": "Your password",
+  "loginEnterEmail": "Please enter your email",
+  "loginEnterPassword": "Please enter your password",
+  "commonInvalidEmail": "Enter a valid email address",
+  "profileEmail": "Email",
+  "profileLogoutFailed": "Logout failed",
+  "profileLanguageEnglish": "English",
+  "profileLanguageArabic": "العربية"
+}

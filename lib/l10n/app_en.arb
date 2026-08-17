@@ -476,5 +476,38 @@
   "timerPaused": "Paused",
   "timerNoteHint": "What are you working on?",
   "timerStopSave": "Stop & Save",
-  "timerDiscard": "Discard"
+  "timerDiscard": "Discard",
+  "notifTitleCount": "Notifications ({count})",
+  "@notifTitleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifFilterTooltip": "Filter",
+  "notifFilterRead": "Read",
+  "notifMarkAllTooltip": "Mark all as read",
+  "notifMarkAllDone": "All notifications marked as read.",
+  "notifMarkReadTooltip": "Mark as read",
+  "notifMarkReadFailed": "Could not mark as read",
+  "notifEmpty": "Nothing here — you are all caught up!",
+  "stateServerUnreachable": "Can't reach the server",
+  "stateTryAgain": "Try again",
+  "stateLoadMoreRetry": "Couldn’t load more — retry",
+  "spineCancelledSub": "This task was stopped before completion.",
+  "spineReopened": "Reopened — back in progress",
+  "badgeOverdue": "Overdue",
+  "pickerDoneCount": "Done ({count})",
+  "@pickerDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pickerSearchHint": "Search by name or email…",
+  "pickerNoUsers": "No users found.",
+  "pickerLoadMoreFailed": "Could not load more",
+  "pageNotFound": "Page not found"
 }

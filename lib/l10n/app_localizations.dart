@@ -1897,6 +1897,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discard'**
   String get timerDiscard;
+
+  /// No description provided for @notifTitleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications ({count})'**
+  String notifTitleCount(int count);
+
+  /// No description provided for @notifFilterTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter'**
+  String get notifFilterTooltip;
+
+  /// No description provided for @notifFilterRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get notifFilterRead;
+
+  /// No description provided for @notifMarkAllTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notifMarkAllTooltip;
+
+  /// No description provided for @notifMarkAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All notifications marked as read.'**
+  String get notifMarkAllDone;
+
+  /// No description provided for @notifMarkReadTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get notifMarkReadTooltip;
+
+  /// No description provided for @notifMarkReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not mark as read'**
+  String get notifMarkReadFailed;
+
+  /// No description provided for @notifEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here — you are all caught up!'**
+  String get notifEmpty;
+
+  /// No description provided for @stateServerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server'**
+  String get stateServerUnreachable;
+
+  /// No description provided for @stateTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get stateTryAgain;
+
+  /// No description provided for @stateLoadMoreRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load more — retry'**
+  String get stateLoadMoreRetry;
+
+  /// No description provided for @spineCancelledSub.
+  ///
+  /// In en, this message translates to:
+  /// **'This task was stopped before completion.'**
+  String get spineCancelledSub;
+
+  /// No description provided for @spineReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened — back in progress'**
+  String get spineReopened;
+
+  /// No description provided for @badgeOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get badgeOverdue;
+
+  /// No description provided for @pickerDoneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String pickerDoneCount(int count);
+
+  /// No description provided for @pickerSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or email…'**
+  String get pickerSearchHint;
+
+  /// No description provided for @pickerNoUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found.'**
+  String get pickerNoUsers;
+
+  /// No description provided for @pickerLoadMoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more'**
+  String get pickerLoadMoreFailed;
+
+  /// No description provided for @pageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get pageNotFound;
 }
 
 class _AppLocalizationsDelegate

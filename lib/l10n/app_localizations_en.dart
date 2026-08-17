@@ -958,4 +958,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timerDiscard => 'Discard';
+
+  @override
+  String notifTitleCount(int count) {
+    return 'Notifications ($count)';
+  }
+
+  @override
+  String get notifFilterTooltip => 'Filter';
+
+  @override
+  String get notifFilterRead => 'Read';
+
+  @override
+  String get notifMarkAllTooltip => 'Mark all as read';
+
+  @override
+  String get notifMarkAllDone => 'All notifications marked as read.';
+
+  @override
+  String get notifMarkReadTooltip => 'Mark as read';
+
+  @override
+  String get notifMarkReadFailed => 'Could not mark as read';
+
+  @override
+  String get notifEmpty => 'Nothing here — you are all caught up!';
+
+  @override
+  String get stateServerUnreachable => 'Can\'t reach the server';
+
+  @override
+  String get stateTryAgain => 'Try again';
+
+  @override
+  String get stateLoadMoreRetry => 'Couldn’t load more — retry';
+
+  @override
+  String get spineCancelledSub => 'This task was stopped before completion.';
+
+  @override
+  String get spineReopened => 'Reopened — back in progress';
+
+  @override
+  String get badgeOverdue => 'Overdue';
+
+  @override
+  String pickerDoneCount(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get pickerSearchHint => 'Search by name or email…';
+
+  @override
+  String get pickerNoUsers => 'No users found.';
+
+  @override
+  String get pickerLoadMoreFailed => 'Could not load more';
+
+  @override
+  String get pageNotFound => 'Page not found';
 }

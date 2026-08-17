@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 
 /// The signature element: a task's position along its lifecycle, shown as a
@@ -19,8 +20,8 @@ class StatusSpine extends StatelessWidget {
       return _banner(
         icon: Icons.block_rounded,
         color: AppColors.statusCancelled,
-        label: 'Cancelled',
-        sub: 'This task was stopped before completion.',
+        label: context.l10n.statusCancelled,
+        sub: context.l10n.spineCancelledSub,
       );
     }
 
@@ -40,7 +41,7 @@ class StatusSpine extends StatelessWidget {
                 Icon(Icons.replay_rounded, size: 15, color: color),
                 const SizedBox(width: 6),
                 Text(
-                  'Reopened — back in progress',
+                  context.l10n.spineReopened,
                   style: TextStyle(
                     color: color,
                     fontSize: 12.5,

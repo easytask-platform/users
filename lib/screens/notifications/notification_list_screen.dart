@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'package:users/controllers/notifications_controller.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/notification.dart' as model;
@@ -42,13 +43,14 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
   }
 
   Future<void> _open(model.Notification n) async {
+    final l10n = context.l10n;
     final hasTask = n.relatedTaskId != null && n.relatedTaskId!.isNotEmpty;
     try {
       await _controller.markRead(n);
     } catch (e) {
       // If there's a task to open, we still navigate; only surface the
       // mark-read failure when it's the sole action the tap performs.
-      if (!hasTask) showApiError(e, title: 'Could not mark as read');
+      if (!hasTask) showApiError(e, title: l10n.notifMarkReadFailed);
     }
     if (hasTask) {
       Get.toNamed('/task-details', arguments: {'taskId': n.relatedTaskId});
@@ -62,14 +64,15 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
       appBar: AppBar(
         title: Obx(() {
           final unread = _controller.unreadCount.value;
-          return Text(
-              unread > 0 ? 'Notifications ($unread)' : 'Notifications');
+          return Text(unread > 0
+              ? context.l10n.notifTitleCount(unread)
+              : context.l10n.navNotifications);
         }),
         automaticallyImplyLeading: widget.standalone,
         actions: [
           PopupMenuButton<String>(
             icon: const Icon(Icons.filter_list),
-            tooltip: 'Filter',
+            tooltip: context.l10n.notifFilterTooltip,
             initialValue: switch (_controller.readFilter) {
               null => 'all',
               false => 'unread',
@@ -82,19 +85,23 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                 _ => null,
               },
             ),
-            itemBuilder: (context) => const [
-              PopupMenuItem(value: 'all', child: Text('All')),
-              PopupMenuItem(value: 'unread', child: Text('Unread')),
-              PopupMenuItem(value: 'read', child: Text('Read')),
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                  value: 'all', child: Text(context.l10n.commonAll)),
+              PopupMenuItem(
+                  value: 'unread', child: Text(context.l10n.homeStatUnread)),
+              PopupMenuItem(
+                  value: 'read', child: Text(context.l10n.notifFilterRead)),
             ],
           ),
           IconButton(
             icon: const Icon(Icons.done_all),
-            tooltip: 'Mark all as read',
+            tooltip: context.l10n.notifMarkAllTooltip,
             onPressed: () async {
+              final l10n = context.l10n;
               try {
                 await _controller.markAllRead();
-                showSuccess('All notifications marked as read.');
+                showSuccess(l10n.notifMarkAllDone);
               } catch (e) {
                 showApiError(e);
               }
@@ -112,9 +119,9 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
         }
         final items = _controller.items;
         if (items.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.notifications_none,
-            message: 'Nothing here — you are all caught up!',
+            message: context.l10n.notifEmpty,
           );
         }
         return RefreshIndicator(
@@ -170,7 +177,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                   trailing: !n.read
                       ? IconButton(
                           icon: const Icon(Icons.check, size: 18),
-                          tooltip: 'Mark as read',
+                          tooltip: context.l10n.notifMarkReadTooltip,
                           onPressed: () async {
                             try {
                               await _controller.markRead(n);

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 
 /// Filled status pill — the app's most-repeated element, so it stays crisp:
@@ -89,8 +90,8 @@ class OverdueBadge extends StatelessWidget {
               size: 13, color: AppColors.error),
           const SizedBox(width: 3),
           Text(
-            'Overdue',
-            style: TextStyle(
+            context.l10n.badgeOverdue,
+            style: const TextStyle(
               color: AppColors.error,
               fontSize: 11,
               fontWeight: FontWeight.w700,

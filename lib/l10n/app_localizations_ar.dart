@@ -957,4 +957,65 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get timerDiscard => 'تجاهل';
+
+  @override
+  String notifTitleCount(int count) {
+    return 'الإشعارات ($count)';
+  }
+
+  @override
+  String get notifFilterTooltip => 'تصفية';
+
+  @override
+  String get notifFilterRead => 'المقروءة';
+
+  @override
+  String get notifMarkAllTooltip => 'تحديد الكل كمقروء';
+
+  @override
+  String get notifMarkAllDone => 'تم تحديد جميع الإشعارات كمقروءة.';
+
+  @override
+  String get notifMarkReadTooltip => 'تحديد كمقروء';
+
+  @override
+  String get notifMarkReadFailed => 'تعذّر التحديد كمقروء';
+
+  @override
+  String get notifEmpty => 'لا يوجد شيء هنا — أنت على اطّلاع بكل جديد!';
+
+  @override
+  String get stateServerUnreachable => 'تعذّر الوصول إلى الخادم';
+
+  @override
+  String get stateTryAgain => 'حاول مجددًا';
+
+  @override
+  String get stateLoadMoreRetry => 'تعذّر تحميل المزيد — أعد المحاولة';
+
+  @override
+  String get spineCancelledSub => 'أُوقفت هذه المهمة قبل اكتمالها.';
+
+  @override
+  String get spineReopened => 'أُعيد فتحها — قيد التنفيذ من جديد';
+
+  @override
+  String get badgeOverdue => 'متأخرة';
+
+  @override
+  String pickerDoneCount(int count) {
+    return 'تم ($count)';
+  }
+
+  @override
+  String get pickerSearchHint => 'ابحث بالاسم أو البريد الإلكتروني…';
+
+  @override
+  String get pickerNoUsers => 'لا يوجد مستخدمون.';
+
+  @override
+  String get pickerLoadMoreFailed => 'تعذّر تحميل المزيد';
+
+  @override
+  String get pageNotFound => 'الصفحة غير موجودة';
 }

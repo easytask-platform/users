@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 
 class EmptyState extends StatelessWidget {
   final IconData icon;
@@ -81,7 +82,9 @@ class ErrorState extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              isNetwork ? "Can't reach the server" : 'Something went wrong',
+              isNetwork
+                  ? context.l10n.stateServerUnreachable
+                  : context.l10n.commonError,
               style: const TextStyle(
                 color: AppColors.ink,
                 fontSize: 16,
@@ -98,7 +101,7 @@ class ErrorState extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_rounded, size: 18),
-              label: const Text('Try again'),
+              label: Text(context.l10n.stateTryAgain),
             ),
           ],
         ),
@@ -141,7 +144,7 @@ class PaginationError extends StatelessWidget {
         child: TextButton.icon(
           onPressed: onRetry,
           icon: const Icon(Icons.refresh_rounded, size: 18),
-          label: const Text('Couldn’t load more — retry'),
+          label: Text(context.l10n.stateLoadMoreRetry),
         ),
       ),
     );

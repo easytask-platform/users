@@ -15,6 +15,7 @@ import 'package:users/core/push/push_service.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/theme/app_text_theme.dart';
 import 'package:users/core/theme/dimens.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/locale_service.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/l10n/app_localizations.dart';
@@ -111,8 +112,12 @@ class EasyTaskApp extends StatelessWidget {
       getPages: _pages(),
       unknownRoute: GetPage(
         name: '/not-found',
-        page: () => const Scaffold(
-          body: Center(child: Text('Page not found')),
+        page: () => Scaffold(
+          body: Center(
+            child: Builder(
+              builder: (context) => Text(context.l10n.pageNotFound),
+            ),
+          ),
         ),
       ),
     );

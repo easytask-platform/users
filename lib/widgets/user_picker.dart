@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/core/theme/app_colors.dart';
+import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/user.dart';
 import 'package:users/services/user_service.dart';
@@ -87,6 +88,7 @@ class _UserPickerState extends State<UserPicker> {
   }
 
   Future<void> _load({bool append = false}) async {
+    final l10n = context.l10n;
     if (!append) {
       setState(() {
         _loading = true;
@@ -128,7 +130,7 @@ class _UserPickerState extends State<UserPicker> {
         // load surfaces the full-screen error.
         if (!append) _error = e;
       });
-      if (append) showApiError(e, title: 'Could not load more');
+      if (append) showApiError(e, title: l10n.pickerLoadMoreFailed);
     }
   }
 
@@ -177,7 +179,8 @@ class _UserPickerState extends State<UserPicker> {
                   TextButton(
                     onPressed: () =>
                         Navigator.of(context).pop(_selected.values.toList()),
-                    child: Text('Done (${_selected.length})'),
+                    child: Text(
+                        context.l10n.pickerDoneCount(_selected.length)),
                   ),
               ],
             ),
@@ -191,9 +194,9 @@ class _UserPickerState extends State<UserPicker> {
                 _debounce =
                     Timer(const Duration(milliseconds: 400), () => _load());
               },
-              decoration: const InputDecoration(
-                hintText: 'Search by name or email…',
-                prefixIcon: Icon(Icons.search),
+              decoration: InputDecoration(
+                hintText: context.l10n.pickerSearchHint,
+                prefixIcon: const Icon(Icons.search),
               ),
             ),
           ),
@@ -204,9 +207,9 @@ class _UserPickerState extends State<UserPicker> {
                 : _error != null
                     ? ErrorState(error: _error!, onRetry: _load)
                     : visible.isEmpty
-                        ? const EmptyState(
+                        ? EmptyState(
                             icon: Icons.person_search,
-                            message: 'No users found.',
+                            message: context.l10n.pickerNoUsers,
                           )
                         : NotificationListener<ScrollNotification>(
                             onNotification: (n) {

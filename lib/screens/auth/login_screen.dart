@@ -40,7 +40,7 @@ class _LoginScreenState extends State<LoginScreen> {
         _emailController.text.trim(),
         _passwordController.text,
       );
-      Get.offAllNamed('/home');
+      Get.offAllNamed(authController.postAuthRoute);
     } on ApiException catch (e) {
       if (e.isValidation) {
         setState(() => _serverErrors = e.fields);
@@ -176,21 +176,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         : const Text('Sign in',
                             style: TextStyle(fontSize: 16)),
                   ),
-                ),
-                const SizedBox(height: 24),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'New organization? ',
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    TextButton(
-                      onPressed: () => Get.toNamed('/signup'),
-                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                      child: const Text('Register'),
-                    ),
-                  ],
                 ),
                 const SizedBox(height: 24),
               ],

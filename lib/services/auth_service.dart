@@ -28,32 +28,6 @@ class AuthService {
     );
   }
 
-  Future<LoginResult> registerOrganization({
-    required String organizationName,
-    required String adminFullName,
-    required String email,
-    required String password,
-  }) async {
-    final json = await _api.post('/auth/register-organization',
-        body: {
-          'organizationName': organizationName,
-          'adminFullName': adminFullName,
-          'email': email,
-          'password': password,
-        },
-        auth: false);
-    // Response user object lacks organizationName; it is top-level here.
-    final user = User.fromJson({
-      ...json['user'] as Map<String, dynamic>,
-      'organizationName': json['organization']?['name'] ?? organizationName,
-    });
-    return LoginResult(
-      user: user,
-      accessToken: json['accessToken'],
-      refreshToken: json['refreshToken'],
-    );
-  }
-
   Future<User> me() async => User.fromJson(await _api.get('/me'));
 
   Future<void> logout(String refreshToken) =>

@@ -8,6 +8,10 @@ class User {
   final Set<String> permissions; // permission codes (on /me and login)
   final String organizationName;
   final bool active;
+
+  /// P3-2 (D24): the current password was chosen by an admin — the app must
+  /// force a password change before anything else.
+  final bool mustChangePassword;
   final DateTime? createdAt;
 
   User({
@@ -20,6 +24,7 @@ class User {
     this.permissions = const {},
     required this.organizationName,
     required this.active,
+    this.mustChangePassword = false,
     this.createdAt,
   });
 
@@ -36,6 +41,7 @@ class User {
           .toSet(),
       organizationName: json['organizationName'] ?? '',
       active: json['active'] ?? true,
+      mustChangePassword: json['mustChangePassword'] ?? false,
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'].toString())
           : null,

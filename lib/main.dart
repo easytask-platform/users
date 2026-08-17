@@ -20,7 +20,7 @@ import 'package:users/models/task.dart';
 import 'package:users/screens/auth/change_password_screen.dart';
 import 'package:users/screens/auth/forgot_password_screen.dart';
 import 'package:users/screens/auth/login_screen.dart';
-import 'package:users/screens/auth/signup_screen.dart';
+import 'package:users/screens/auth/force_password_screen.dart';
 import 'package:users/screens/auth/splash_screen.dart';
 import 'package:users/screens/notifications/notification_list_screen.dart';
 import 'package:users/screens/projects/edit_project_screen.dart';
@@ -110,7 +110,8 @@ class EasyTaskApp extends StatelessWidget {
         page: () => const LoginScreen(),
         transition: Transition.fadeIn,
       ),
-      GetPage(name: '/signup', page: () => const SignUpScreen()),
+      GetPage(
+          name: '/force-password', page: () => const ForcePasswordScreen()),
       GetPage(
           name: '/forgot-password', page: () => const ForgotPasswordScreen()),
       GetPage(

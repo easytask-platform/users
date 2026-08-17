@@ -28,7 +28,8 @@ class _SplashScreenState extends State<SplashScreen> {
     setState(() => _unreachable = false);
     try {
       final loggedIn = await Get.find<AuthController>().bootstrap();
-      Get.offAllNamed(loggedIn ? '/home' : '/login');
+      Get.offAllNamed(
+          loggedIn ? Get.find<AuthController>().postAuthRoute : '/login');
       // App opened by tapping a push notification: go to the task.
       final taskId = PushMessages.takePendingTaskId();
       if (loggedIn && taskId != null) {

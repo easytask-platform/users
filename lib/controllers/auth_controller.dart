@@ -69,24 +69,23 @@ class AuthController extends GetxController {
     unawaited(_push.onLoggedIn());
   }
 
-  Future<void> registerOrganization({
-    required String organizationName,
-    required String adminFullName,
-    required String email,
-    required String password,
+  /// Where to land after a successful login/bootstrap: admin-set passwords
+  /// (P3-2/D24) force the change screen before anything else.
+  String get postAuthRoute =>
+      (user?.mustChangePassword ?? false) ? '/force-password' : '/home';
+
+  /// Forced first-login change: replaces the admin-set password, then logs
+  /// back in (the change revokes every session) so the flag clears.
+  Future<void> completeForcedChange({
+    required String currentPassword,
+    required String newPassword,
   }) async {
-    final result = await _auth.registerOrganization(
-      organizationName: organizationName,
-      adminFullName: adminFullName,
-      email: email,
-      password: password,
+    final email = user?.email;
+    await _auth.changePassword(
+      currentPassword: currentPassword,
+      newPassword: newPassword,
     );
-    await _api.tokens.save(
-      accessToken: result.accessToken,
-      refreshToken: result.refreshToken,
-    );
-    currentUser.value = result.user;
-    unawaited(_push.onLoggedIn());
+    await login(email!, newPassword);
   }
 
   Future<void> changePassword({

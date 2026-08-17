@@ -104,14 +104,25 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                 TextFormField(
                   controller: _codeController,
                   autofocus: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: 12),
                   validator: (v) {
                     if (_codeError != null) return _codeError;
-                    return v == null || v.trim().isEmpty
-                        ? 'Enter the code from the email'
-                        : null;
+                    if (v == null || v.trim().isEmpty) {
+                      return 'Enter the 6-digit code from the email';
+                    }
+                    if (!RegExp(r'^\d{6}$').hasMatch(v.trim())) {
+                      return 'The code is 6 digits';
+                    }
+                    return null;
                   },
-                  decoration:
-                      const InputDecoration(hintText: 'Code from the email'),
+                  decoration: const InputDecoration(
+                      hintText: '000000', counterText: ''),
                 ),
                 const SizedBox(height: 32),
                 SizedBox(

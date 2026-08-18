@@ -60,7 +60,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: Obx(() {
           final unread = _controller.unreadCount.value;
@@ -139,13 +139,13 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   color: n.read
-                      ? Colors.white
-                      : AppColors.primary.withValues(alpha: 0.06),
+                      ? context.appColors.surface
+                      : context.appColors.primary.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(12),
                   border: n.read
                       ? null
                       : Border.all(
-                          color: AppColors.primary.withValues(alpha: 0.25)),
+                          color: context.appColors.primary.withValues(alpha: 0.25)),
                 ),
                 child: ListTile(
                   onTap: () => _open(n),
@@ -153,7 +153,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                     n.read
                         ? Icons.notifications_none
                         : Icons.notifications_active,
-                    color: n.read ? Colors.grey.shade500 : AppColors.primary,
+                    color: n.read ? context.appColors.faint : context.appColors.primary,
                   ),
                   title: Text(
                     n.title,
@@ -170,7 +170,7 @@ class _NotificationListScreenState extends State<NotificationListScreen> {
                       Text(
                         Labels.dateTime(n.createdAt),
                         style: TextStyle(
-                            fontSize: 11, color: Colors.grey.shade500),
+                            fontSize: 11, color: context.appColors.faint),
                       ),
                     ],
                   ),

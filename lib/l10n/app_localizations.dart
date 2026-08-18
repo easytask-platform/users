@@ -536,6 +536,66 @@ abstract class AppLocalizations {
   /// **'Logout failed'**
   String get profileLogoutFailed;
 
+  /// No description provided for @profileChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profileChangePhoto;
+
+  /// No description provided for @profileRemovePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profileRemovePhoto;
+
+  /// No description provided for @profilePhotoUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo updated'**
+  String get profilePhotoUpdated;
+
+  /// No description provided for @profilePhotoRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile photo removed'**
+  String get profilePhotoRemoved;
+
+  /// No description provided for @profilePhotoUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo update failed'**
+  String get profilePhotoUpdateFailed;
+
+  /// No description provided for @profilePhotoTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'Image must be 2 MB or smaller'**
+  String get profilePhotoTooLarge;
+
+  /// No description provided for @profileTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get profileTheme;
+
+  /// No description provided for @profileThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get profileThemeSystem;
+
+  /// No description provided for @profileThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profileThemeLight;
+
+  /// No description provided for @profileThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profileThemeDark;
+
   /// No description provided for @profileLanguageEnglish.
   ///
   /// In en, this message translates to:
@@ -1178,6 +1238,18 @@ abstract class AppLocalizations {
   /// **'Any project'**
   String get tasksAnyProject;
 
+  /// No description provided for @tasksTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag'**
+  String get tasksTag;
+
+  /// No description provided for @tasksAllTags.
+  ///
+  /// In en, this message translates to:
+  /// **'All tags'**
+  String get tasksAllTags;
+
   /// No description provided for @tasksAssignee.
   ///
   /// In en, this message translates to:
@@ -1309,6 +1381,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assignees'**
   String get taskAssignees;
+
+  /// No description provided for @taskChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist'**
+  String get taskChecklist;
+
+  /// No description provided for @checklistProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total}'**
+  String checklistProgress(int done, int total);
+
+  /// No description provided for @checklistProgressSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist: {done} of {total} items done'**
+  String checklistProgressSemantics(int done, int total);
+
+  /// No description provided for @checklistAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add checklist item…'**
+  String get checklistAddHint;
+
+  /// No description provided for @checklistEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No checklist items yet.'**
+  String get checklistEmpty;
+
+  /// No description provided for @checklistRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get checklistRename;
+
+  /// No description provided for @checklistRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename item'**
+  String get checklistRenameTitle;
+
+  /// No description provided for @checklistMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get checklistMoveUp;
+
+  /// No description provided for @checklistMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get checklistMoveDown;
+
+  /// No description provided for @checklistDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete checklist item?'**
+  String get checklistDeleteTitle;
+
+  /// No description provided for @checklistDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" will be removed from this task\'s checklist.'**
+  String checklistDeleteMessage(String title);
+
+  /// No description provided for @checklistUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checklist update failed'**
+  String get checklistUpdateFailed;
+
+  /// No description provided for @taskBlockedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get taskBlockedBadge;
+
+  /// No description provided for @taskBlockTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as blocked'**
+  String get taskBlockTooltip;
+
+  /// No description provided for @taskUnblockTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get taskUnblockTooltip;
+
+  /// No description provided for @blockSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this task'**
+  String get blockSheetTitle;
+
+  /// No description provided for @blockSheetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s blocking this task?'**
+  String get blockSheetHint;
+
+  /// No description provided for @blockReasonRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'A reason is required to block a task.'**
+  String get blockReasonRequired;
+
+  /// No description provided for @blockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockConfirm;
+
+  /// No description provided for @unblockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock this task?'**
+  String get unblockTitle;
+
+  /// No description provided for @unblockMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The blocker will be cleared and the task marked as workable again.'**
+  String get unblockMessage;
+
+  /// No description provided for @taskBlockedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Task marked as blocked.'**
+  String get taskBlockedNow;
+
+  /// No description provided for @taskUnblockedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Task unblocked.'**
+  String get taskUnblockedNow;
+
+  /// No description provided for @taskBlockFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update the blocked flag'**
+  String get taskBlockFailed;
+
+  /// No description provided for @homeDailyFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily focus'**
+  String get homeDailyFocus;
+
+  /// No description provided for @focusPinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin to daily focus'**
+  String get focusPinTooltip;
+
+  /// No description provided for @focusUnpinTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin from daily focus'**
+  String get focusUnpinTooltip;
+
+  /// No description provided for @focusPinFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update pin'**
+  String get focusPinFailed;
 
   /// No description provided for @actionStartTask.
   ///
@@ -1466,6 +1706,12 @@ abstract class AppLocalizations {
   /// **'This comment will be permanently deleted.'**
   String get commentsDeleteBody;
 
+  /// No description provided for @commentsDeleteBodyWithReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'This comment and its replies will be permanently deleted.'**
+  String get commentsDeleteBodyWithReplies;
+
   /// No description provided for @commentsEmpty.
   ///
   /// In en, this message translates to:
@@ -1483,6 +1729,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'edited'**
   String get commentsEdited;
+
+  /// No description provided for @commentsReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get commentsReply;
+
+  /// No description provided for @commentsReplyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String commentsReplyingTo(String name);
+
+  /// No description provided for @commentsCancelReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reply'**
+  String get commentsCancelReply;
+
+  /// No description provided for @commentsMentionSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention a member'**
+  String get commentsMentionSuggestions;
 
   /// No description provided for @attachPickerFailed.
   ///
@@ -1820,6 +2090,12 @@ abstract class AppLocalizations {
   /// **'Tap to assign people'**
   String get editTaskTapAssign;
 
+  /// No description provided for @editTaskTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get editTaskTags;
+
   /// No description provided for @editTaskCreate.
   ///
   /// In en, this message translates to:
@@ -2011,6 +2287,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page not found'**
   String get pageNotFound;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My week'**
+  String get summaryTitle;
+
+  /// No description provided for @summaryPreviousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get summaryPreviousWeek;
+
+  /// No description provided for @summaryNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get summaryNextWeek;
+
+  /// No description provided for @summaryCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get summaryCompleted;
+
+  /// No description provided for @summaryOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get summaryOverdue;
+
+  /// No description provided for @summaryUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get summaryUpcoming;
+
+  /// No description provided for @summaryNoCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing completed this week yet.'**
+  String get summaryNoCompleted;
+
+  /// No description provided for @summaryNoOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No overdue tasks — nicely done.'**
+  String get summaryNoOverdue;
+
+  /// No description provided for @summaryNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing due this week.'**
+  String get summaryNoUpcoming;
+
+  /// No description provided for @homeLinkMyWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'My week'**
+  String get homeLinkMyWeek;
+
+  /// No description provided for @savedFiltersSaveCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Save current filters'**
+  String get savedFiltersSaveCurrent;
+
+  /// No description provided for @savedFiltersName.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter name'**
+  String get savedFiltersName;
+
+  /// No description provided for @savedFiltersNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. High priority in review'**
+  String get savedFiltersNameHint;
+
+  /// No description provided for @savedFiltersSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter saved'**
+  String get savedFiltersSaved;
+
+  /// No description provided for @savedFiltersSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the filter'**
+  String get savedFiltersSaveFailed;
+
+  /// No description provided for @savedFiltersDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete filter'**
+  String get savedFiltersDeleteTitle;
+
+  /// No description provided for @savedFiltersDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the saved filter \"{name}\"?'**
+  String savedFiltersDeleteConfirm(String name);
+
+  /// No description provided for @savedFiltersDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter deleted'**
+  String get savedFiltersDeleted;
+
+  /// No description provided for @savedFiltersEmptyName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name for this filter'**
+  String get savedFiltersEmptyName;
 }
 
 class _AppLocalizationsDelegate

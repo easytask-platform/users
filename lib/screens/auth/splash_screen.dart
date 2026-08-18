@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -53,21 +53,21 @@ class _SplashScreenState extends State<SplashScreen> {
             Image.asset(
               'assets/images/Asset 3easytask.png',
               height: 132,
-              errorBuilder: (context, error, stackTrace) => const Icon(
+              errorBuilder: (context, error, stackTrace) => Icon(
                 Icons.check_circle_outline_rounded,
                 size: 92,
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
             ),
             const SizedBox(height: 36),
             if (_unreachable) ...[
-              const Icon(Icons.wifi_off_rounded,
-                  color: AppColors.muted, size: 26),
+              Icon(Icons.wifi_off_rounded,
+                  color: context.appColors.muted, size: 26),
               const SizedBox(height: 12),
               Text(
                 context.l10n.splashUnreachable,
-                style: const TextStyle(
-                  color: AppColors.ink,
+                style: TextStyle(
+                  color: context.appColors.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
                 ),
@@ -75,7 +75,7 @@ class _SplashScreenState extends State<SplashScreen> {
               const SizedBox(height: 4),
               Text(
                 context.l10n.splashCheckConnection,
-                style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
+                style: TextStyle(color: context.appColors.muted, fontSize: 13.5),
               ),
               const SizedBox(height: 20),
               OutlinedButton.icon(

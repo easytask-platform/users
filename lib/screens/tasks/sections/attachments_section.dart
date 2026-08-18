@@ -155,7 +155,7 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
             child: Text(l10n.commonCancel),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+            style: ElevatedButton.styleFrom(backgroundColor: context.appColors.error),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(l10n.commonDelete),
           ),
@@ -215,7 +215,7 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-            color: Colors.white,
+            color: context.appColors.surface,
             child: ElevatedButton.icon(
               onPressed: _uploading ? null : _pickAndUpload,
               icon: _uploading
@@ -240,12 +240,12 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.appColors.surface,
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
         leading: Icon(_iconFor(attachment.contentType),
-            color: AppColors.primary, size: 28),
+            color: context.appColors.primary, size: 28),
         title: Text(
           attachment.originalFilename,
           maxLines: 1,
@@ -277,7 +277,7 @@ class _AttachmentsSectionState extends State<AttachmentsSection>
                   ),
             if (_canDelete(attachment))
               IconButton(
-                icon: Icon(Icons.delete_outline, color: Colors.red.shade300),
+                icon: Icon(Icons.delete_outline, color: context.appColors.error),
                 tooltip: context.l10n.attachDeleteTooltip,
                 onPressed: () => _delete(attachment),
               ),

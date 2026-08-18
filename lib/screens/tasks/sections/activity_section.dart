@@ -7,6 +7,7 @@ import 'package:users/core/util/labels.dart';
 import 'package:users/models/activity.dart';
 import 'package:users/services/activity_service.dart';
 import 'package:users/widgets/states.dart';
+import 'package:users/widgets/user_avatar.dart';
 
 class ActivitySection extends StatefulWidget {
   final String taskId;
@@ -76,23 +77,17 @@ class _ActivitySectionState extends State<ActivitySection>
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.appColors.surface,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.08),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(
-                    Labels.eventIcon(a.eventType),
-                    size: 18,
-                    color: AppColors.primary,
-                  ),
+                // FR-41: each entry leads with the actor's avatar + name.
+                UserAvatar(
+                  name: a.actor.fullName,
+                  avatarUrl: a.actor.avatarUrl,
+                  size: 34,
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -111,7 +106,7 @@ class _ActivitySectionState extends State<ActivitySection>
                               text:
                                   '  ${Labels.eventType(a.eventType)}',
                               style:
-                                  TextStyle(color: Colors.grey.shade700),
+                                  TextStyle(color: context.appColors.inkSoft),
                             ),
                           ],
                         ),
@@ -123,7 +118,7 @@ class _ActivitySectionState extends State<ActivitySection>
                           '${_pretty(a.oldValue!)} → ${_pretty(a.newValue!)}',
                           style: TextStyle(
                             fontSize: 12.5,
-                            color: Colors.grey.shade600,
+                            color: context.appColors.muted,
                           ),
                         ),
                       ] else if (a.newValue != null &&
@@ -135,7 +130,7 @@ class _ActivitySectionState extends State<ActivitySection>
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 12.5,
-                            color: Colors.grey.shade600,
+                            color: context.appColors.muted,
                           ),
                         ),
                       ],
@@ -143,7 +138,7 @@ class _ActivitySectionState extends State<ActivitySection>
                       Text(
                         Labels.dateTime(a.createdAt),
                         style: TextStyle(
-                            fontSize: 11, color: Colors.grey.shade500),
+                            fontSize: 11, color: context.appColors.faint),
                       ),
                     ],
                   ),

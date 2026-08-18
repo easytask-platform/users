@@ -230,7 +230,7 @@ class _UserPickerState extends State<UserPicker> {
                                 return ListTile(
                                   onTap: () => _toggle(user),
                                   leading: CircleAvatar(
-                                    backgroundColor: AppColors.primaryLight,
+                                    backgroundColor: context.appColors.primaryLight,
                                     child: Text(
                                       user.fullName.isEmpty
                                           ? '?'

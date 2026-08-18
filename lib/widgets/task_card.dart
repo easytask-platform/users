@@ -6,6 +6,8 @@ import 'package:users/core/theme/dimens.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/task.dart';
 import 'package:users/widgets/badges.dart';
+import 'package:users/widgets/tag_chip.dart';
+import 'package:users/widgets/user_avatar.dart';
 
 /// Task card with a status-colored spine down its left edge — a small,
 /// repeated tie to the lifecycle. Metadata wraps so it never overflows in
@@ -27,12 +29,18 @@ class TaskCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final statusColor = Labels.statusColor(task.status);
+    // P4-6 (AF-06): blocked tasks stay in their status column but read
+    // differently at a glance — amber border here + BlockedBadge below.
+    final blockedAccent =
+        context.appColors.warning.withValues(alpha: 0.65);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
-        color: AppColors.surface,
+        color: context.appColors.surface,
         borderRadius: Dimens.cardRadius,
-        border: Dimens.hairline,
+        border: task.blocked
+            ? Border.all(color: blockedAccent, width: 1.3)
+            : Dimens.hairline,
         boxShadow: Dimens.cardShadow,
       ),
       clipBehavior: Clip.antiAlias,
@@ -61,14 +69,20 @@ class TaskCard extends StatelessWidget {
                               task.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 15,
                                 height: 1.25,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.ink,
+                                color: context.appColors.ink,
                               ),
                             ),
                           ),
+                          // P4-7: personal daily-focus pin marker.
+                          if (task.pinned) ...[
+                            const SizedBox(width: 6),
+                            Icon(Icons.star_rounded,
+                                size: 16, color: context.appColors.warning),
+                          ],
                           const SizedBox(width: 8),
                           StatusBadge(task.status, fontSize: 11),
                         ],
@@ -77,20 +91,30 @@ class TaskCard extends StatelessWidget {
                         const SizedBox(height: 5),
                         Row(
                           children: [
-                            const Icon(Icons.folder_outlined,
-                                size: 13, color: AppColors.faint),
+                            Icon(Icons.folder_outlined,
+                                size: 13, color: context.appColors.faint),
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 task.projectName,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
-                                  color: AppColors.muted,
+                                  color: context.appColors.muted,
                                 ),
                               ),
                             ),
+                          ],
+                        ),
+                      ],
+                      if (task.tags.isNotEmpty) ...[
+                        const SizedBox(height: 7),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 5,
+                          children: [
+                            for (final tag in task.tags) TagChip(tag),
                           ],
                         ),
                       ],
@@ -111,16 +135,16 @@ class TaskCard extends StatelessWidget {
                                     Icon(Icons.event_outlined,
                                         size: 13,
                                         color: task.overdue
-                                            ? AppColors.error
-                                            : AppColors.faint),
+                                            ? context.appColors.error
+                                            : context.appColors.faint),
                                     const SizedBox(width: 3),
                                     Text(
                                       Labels.date(task.dueDate),
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: task.overdue
-                                            ? AppColors.error
-                                            : AppColors.muted,
+                                            ? context.appColors.error
+                                            : context.appColors.muted,
                                         fontWeight: task.overdue
                                             ? FontWeight.w700
                                             : FontWeight.w500,
@@ -129,12 +153,18 @@ class TaskCard extends StatelessWidget {
                                   ],
                                 ),
                                 if (task.overdue) const OverdueBadge(),
+                                if (task.blocked) const BlockedBadge(),
+                                if (task.checklistTotal > 0)
+                                  ChecklistBadge(
+                                    done: task.checklistDone,
+                                    total: task.checklistTotal,
+                                  ),
                               ],
                             ),
                           ),
                           if (task.assignees.isNotEmpty) ...[
                             const SizedBox(width: 8),
-                            _assigneeAvatars(),
+                            _assigneeAvatars(context),
                           ],
                         ],
                       ),
@@ -149,7 +179,7 @@ class TaskCard extends StatelessWidget {
     );
   }
 
-  Widget _assigneeAvatars() {
+  Widget _assigneeAvatars(BuildContext context) {
     const maxShown = 3;
     final shown = task.assignees.take(maxShown).toList();
     final extra = task.assignees.length - shown.length;
@@ -161,7 +191,12 @@ class TaskCard extends StatelessWidget {
           for (int i = 0; i < shown.length; i++)
             Padding(
               padding: EdgeInsets.only(right: i * 16.0),
-              child: _Avatar(name: shown[shown.length - 1 - i].fullName),
+              child: UserAvatar(
+                name: shown[shown.length - 1 - i].fullName,
+                avatarUrl: shown[shown.length - 1 - i].avatarUrl,
+                size: 24,
+                borderColor: context.appColors.surface,
+              ),
             ),
           if (extra > 0)
             Padding(
@@ -171,16 +206,16 @@ class TaskCard extends StatelessWidget {
                 height: 24,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
-                  color: AppColors.indigoSoft,
+                  color: context.appColors.indigoSoft,
                   shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.surface, width: 1.5),
+                  border: Border.all(color: context.appColors.surface, width: 1.5),
                 ),
                 child: Text(
                   '+$extra',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 9.5,
                     fontWeight: FontWeight.w700,
-                    color: AppColors.primary,
+                    color: context.appColors.primary,
                   ),
                 ),
               ),
@@ -191,40 +226,3 @@ class TaskCard extends StatelessWidget {
   }
 }
 
-class _Avatar extends StatelessWidget {
-  final String name;
-
-  const _Avatar({required this.name});
-
-  static const _palette = [
-    Color(0xFF4C5BD4),
-    Color(0xFF12B886),
-    Color(0xFFF6A733),
-    Color(0xFFF97362),
-    Color(0xFF7A84E8),
-    Color(0xFF3AA6B9),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final color = _palette[name.hashCode.abs() % _palette.length];
-    return Container(
-      width: 24,
-      height: 24,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: color,
-        shape: BoxShape.circle,
-        border: Border.all(color: AppColors.surface, width: 1.5),
-      ),
-      child: Text(
-        name.isEmpty ? '?' : name[0].toUpperCase(),
-        style: const TextStyle(
-          fontSize: 11,
-          color: Colors.white,
-          fontWeight: FontWeight.w700,
-        ),
-      ),
-    );
-  }
-}

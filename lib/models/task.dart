@@ -1,3 +1,4 @@
+import 'tag.dart';
 import 'user.dart';
 
 class Task {
@@ -13,7 +14,20 @@ class Task {
   final double? estimatedHours;
   final double totalLoggedHours;
   final bool overdue;
+
+  /// P4-6 (D37): blocked/waiting flag — orthogonal to [status].
+  final bool blocked;
+  final String? blockedReason;
+
+  /// P4-5 (D36): checklist progress, denormalized onto list + detail
+  /// payloads so cards can show `2/5` without an extra request.
+  final int checklistDone;
+  final int checklistTotal;
+
+  /// P4-7 (D33): whether the CALLER pinned this task to their daily focus.
+  final bool pinned;
   final List<User> assignees;
+  final List<Tag> tags;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -30,7 +44,13 @@ class Task {
     this.estimatedHours,
     this.totalLoggedHours = 0,
     this.overdue = false,
+    this.blocked = false,
+    this.blockedReason,
+    this.checklistDone = 0,
+    this.checklistTotal = 0,
+    this.pinned = false,
     this.assignees = const [],
+    this.tags = const [],
     this.createdAt,
     this.updatedAt,
   });
@@ -51,8 +71,16 @@ class Task {
       estimatedHours: (json['estimatedHours'] as num?)?.toDouble(),
       totalLoggedHours: ((json['totalLoggedHours'] ?? 0) as num).toDouble(),
       overdue: json['overdue'] ?? false,
+      blocked: json['blocked'] ?? false,
+      blockedReason: json['blockedReason'] as String?,
+      checklistDone: ((json['checklistDone'] ?? 0) as num).toInt(),
+      checklistTotal: ((json['checklistTotal'] ?? 0) as num).toInt(),
+      pinned: json['pinned'] ?? false,
       assignees: ((json['assignees'] as List?) ?? const [])
           .map((e) => User.simpleFromJson(e))
+          .toList(),
+      tags: ((json['tags'] as List?) ?? const [])
+          .map((e) => Tag.fromJson(e as Map<String, dynamic>))
           .toList(),
       createdAt: _date(json['createdAt']),
       updatedAt: _date(json['updatedAt']),

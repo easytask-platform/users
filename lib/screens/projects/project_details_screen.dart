@@ -89,7 +89,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             child: Text(context.l10n.commonCancel),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+            style: ElevatedButton.styleFrom(backgroundColor: context.appColors.error),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(context.l10n.commonRemove),
           ),
@@ -108,7 +108,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: Text(_project?.name ?? context.l10n.projDetailTitle),
         actions: [
@@ -167,13 +167,13 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.1),
+                  color: context.appColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   Labels.projectStatus(p.status),
-                  style: const TextStyle(
-                    color: AppColors.primary,
+                  style: TextStyle(
+                    color: context.appColors.primary,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
                   ),
@@ -185,7 +185,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             const SizedBox(height: 8),
             Text(
               p.description,
-              style: TextStyle(color: Colors.grey.shade700),
+              style: TextStyle(color: context.appColors.inkSoft),
             ),
           ],
           const SizedBox(height: 12),
@@ -205,7 +205,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                   child: LinearProgressIndicator(
                     value: p.progressPercent / 100.0,
                     minHeight: 8,
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: context.appColors.border,
                   ),
                 ),
               ),
@@ -226,14 +226,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
       child: Container(
         padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
-          color: AppColors.background,
+          color: context.appColors.background,
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(label,
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
+                style: TextStyle(fontSize: 11, color: context.appColors.muted)),
             const SizedBox(height: 2),
             Text(
               Labels.date(date),
@@ -321,7 +321,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(context.l10n.projDetailNoMembers,
-                  style: TextStyle(color: Colors.grey.shade600)),
+                  style: TextStyle(color: context.appColors.muted)),
             )
           else
             ..._members.map(
@@ -330,7 +330,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                 dense: true,
                 leading: CircleAvatar(
                   radius: 16,
-                  backgroundColor: AppColors.primaryLight,
+                  backgroundColor: context.appColors.primaryLight,
                   child: Text(
                     m.fullName.isEmpty ? '?' : m.fullName[0].toUpperCase(),
                     style: const TextStyle(fontSize: 13, color: Colors.white),
@@ -342,7 +342,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
                 trailing: _auth.can(Permissions.projectManage)
                     ? IconButton(
                         icon: Icon(Icons.remove_circle_outline,
-                            color: Colors.red.shade300, size: 20),
+                            color: context.appColors.error, size: 20),
                         onPressed: () => _removeMember(m),
                       )
                     : null,
@@ -382,7 +382,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen> {
   Widget _card({required Widget child}) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: context.appColors.surface,
           borderRadius: BorderRadius.circular(14),
           boxShadow: [
             BoxShadow(

@@ -50,16 +50,17 @@ class ApiClient {
   Future<dynamic> delete(String path, {Object? body}) =>
       _send('DELETE', path, body: body);
 
-  /// Multipart upload (attachments). [onProgress] gets 0.0–1.0.
+  /// Multipart upload (attachments, avatar). [onProgress] gets 0.0–1.0.
   Future<dynamic> uploadFile(
     String path, {
     required String field,
     required String filename,
     required List<int> bytes,
+    String method = 'POST',
     void Function(double)? onProgress,
   }) async {
     Future<http.StreamedResponse> doSend() async {
-      final request = http.MultipartRequest('POST', _uri(path));
+      final request = http.MultipartRequest(method, _uri(path));
       final access = await tokens.readAccessToken();
       if (access != null) request.headers['Authorization'] = 'Bearer $access';
       request.files.add(

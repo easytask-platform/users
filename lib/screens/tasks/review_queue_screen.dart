@@ -138,7 +138,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(title: Text(context.l10n.reviewTitle)),
       body: Column(
         children: [
@@ -255,7 +255,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
 
   Widget _queueCard(Task task) {
     return Card(
-      color: Colors.white,
+      color: context.appColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       elevation: 0.5,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -278,19 +278,19 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
               const SizedBox(height: 4),
               Text(
                 task.projectName,
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                style: TextStyle(fontSize: 12, color: context.appColors.muted),
               ),
               const SizedBox(height: 8),
               Row(
                 children: [
                   PriorityBadge(task.priority),
                   const SizedBox(width: 8),
-                  Icon(Icons.event, size: 14, color: Colors.grey.shade500),
+                  Icon(Icons.event, size: 14, color: context.appColors.faint),
                   const SizedBox(width: 3),
                   Text(
                     context.l10n.projectsDue(Labels.date(task.dueDate)),
                     style:
-                        TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        TextStyle(fontSize: 12, color: context.appColors.muted),
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -298,7 +298,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                       task.assignees.map((a) => a.fullName).join(', '),
                       textAlign: TextAlign.end,
                       style:
-                          TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                          TextStyle(fontSize: 12, color: context.appColors.muted),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
@@ -309,7 +309,7 @@ class _ReviewQueueScreenState extends State<ReviewQueueScreen> {
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.statusInReview,
+                    backgroundColor: context.appColors.statusInReview,
                     padding: const EdgeInsets.symmetric(vertical: 10),
                   ),
                   onPressed: () => _review(task),
@@ -381,7 +381,7 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
           const SizedBox(height: 6),
           Text(
             '${task.projectName} · ${task.assignees.map((a) => a.fullName).join(', ')}',
-            style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+            style: TextStyle(fontSize: 13, color: context.appColors.muted),
           ),
           const SizedBox(height: 6),
           Row(
@@ -391,7 +391,7 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
               Text(
                 context.l10n
                     .reviewHoursLogged(Labels.hours(task.totalLoggedHours)),
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                style: TextStyle(fontSize: 12, color: context.appColors.muted),
               ),
             ],
           ),
@@ -414,8 +414,8 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
               Expanded(
                 child: OutlinedButton.icon(
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.statusReopened,
-                    side: const BorderSide(color: AppColors.statusReopened),
+                    foregroundColor: context.appColors.statusReopened,
+                    side: BorderSide(color: context.appColors.statusReopened),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () {
@@ -435,7 +435,7 @@ class _ReviewActionSheetState extends State<_ReviewActionSheet> {
               Expanded(
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.statusApproved,
+                    backgroundColor: context.appColors.statusApproved,
                     padding: const EdgeInsets.symmetric(vertical: 12),
                   ),
                   onPressed: () => Navigator.of(context).pop(_ReviewAction(

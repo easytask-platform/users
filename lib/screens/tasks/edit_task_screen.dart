@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/models/project.dart';
+import 'package:users/models/tag.dart';
 import 'package:users/models/task.dart';
 import 'package:users/models/user.dart';
 import 'package:users/services/project_service.dart';
+import 'package:users/services/tag_service.dart';
 import 'package:users/services/task_service.dart';
 import 'package:users/widgets/user_picker.dart';
 
@@ -27,6 +30,7 @@ class EditTaskScreen extends StatefulWidget {
 class _EditTaskScreenState extends State<EditTaskScreen> {
   final _tasks = Get.find<TaskService>();
   final _projects = Get.find<ProjectService>();
+  final _tagService = Get.find<TagService>();
   final _formKey = GlobalKey<FormState>();
 
   late final TextEditingController _titleController;
@@ -38,6 +42,8 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
   String? _projectId;
   List<User> _assignees = [];
   List<Project> _projectOptions = [];
+  List<Tag> _tagOptions = [];
+  Set<String> _selectedTagIds = {};
   bool _isLoading = false;
   Map<String, String> _serverErrors = {};
 
@@ -56,7 +62,9 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
     _dueDate = t?.dueDate;
     _projectId = t?.projectId ?? widget.projectId;
     _assignees = List.of(t?.assignees ?? const []);
+    _selectedTagIds = (t?.tags ?? const []).map((tag) => tag.id).toSet();
     if (!isEdit) _loadProjects();
+    if (_projectId != null) _loadTags(_projectId!);
   }
 
   Future<void> _loadProjects() async {
@@ -67,6 +75,18 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
       if (mounted) {
         showApiError(e, title: context.l10n.editTaskLoadProjectsFailed);
       }
+    }
+  }
+
+  Future<void> _loadTags(String projectId) async {
+    try {
+      final tags = await _tagService.listForProject(projectId);
+      // Ignore stale responses after the project selection changed again.
+      if (mounted && _projectId == projectId) {
+        setState(() => _tagOptions = tags);
+      }
+    } catch (_) {
+      // The tag chips just stay hidden; the rest of the form still works.
     }
   }
 
@@ -126,6 +146,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
           dueDate: _dueDate == null ? null : _d(_dueDate!),
           estimatedHours: estimatedHours,
           assigneeIds: _assignees.map((a) => a.id).toList(),
+          tagIds: _selectedTagIds.toList(),
         );
         showSuccess(l10n.editTaskUpdated);
       } else {
@@ -138,6 +159,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
           dueDate: _dueDate == null ? null : _d(_dueDate!),
           estimatedHours: estimatedHours,
           assigneeIds: _assignees.map((a) => a.id).toList(),
+          tagIds: _selectedTagIds.toList(),
         );
         showSuccess(l10n.editTaskCreated);
       }
@@ -187,7 +209,13 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                       for (final p in _projectOptions)
                         DropdownMenuItem(value: p.id, child: Text(p.name)),
                     ],
-                    onChanged: (v) => setState(() => _projectId = v),
+                    onChanged: (v) => setState(() {
+                      _projectId = v;
+                      // Tags are project-scoped: previous picks are invalid.
+                      _selectedTagIds = {};
+                      _tagOptions = [];
+                      if (v != null) _loadTags(v);
+                    }),
                   ),
                   const SizedBox(height: 18),
                 ],
@@ -271,7 +299,7 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                         labelText: context.l10n.taskAssignees),
                     child: _assignees.isEmpty
                         ? Text(context.l10n.editTaskTapAssign,
-                            style: TextStyle(color: Colors.grey.shade500))
+                            style: TextStyle(color: context.appColors.faint))
                         : Wrap(
                             spacing: 6,
                             runSpacing: 6,
@@ -288,6 +316,35 @@ class _EditTaskScreenState extends State<EditTaskScreen> {
                           ),
                   ),
                 ),
+                if (_tagOptions.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  InputDecorator(
+                    decoration:
+                        InputDecoration(labelText: context.l10n.editTaskTags),
+                    child: Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final tag in _tagOptions)
+                          FilterChip(
+                            label: Text(tag.name,
+                                style: TextStyle(
+                                    fontSize: 12,
+                                    color: tag.toColor(),
+                                    fontWeight: FontWeight.w600)),
+                            selected: _selectedTagIds.contains(tag.id),
+                            selectedColor:
+                                tag.toColor().withValues(alpha: 0.18),
+                            checkmarkColor: tag.toColor(),
+                            visualDensity: VisualDensity.compact,
+                            onSelected: (sel) => setState(() => sel
+                                ? _selectedTagIds.add(tag.id)
+                                : _selectedTagIds.remove(tag.id)),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 32),
                 SizedBox(
                   height: 52,

@@ -119,7 +119,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(
         title: Text(context.l10n.navProjects),
         automaticallyImplyLeading: widget.standalone,
@@ -150,7 +150,7 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
       floatingActionButton: _auth.can(Permissions.projectManage)
           ? FloatingActionButton(
               heroTag: 'fab_projects',
-              backgroundColor: AppColors.primary,
+              backgroundColor: context.appColors.primary,
               onPressed: () async {
                 await Get.toNamed('/add-project');
                 _load();
@@ -237,9 +237,9 @@ class _ProjectsListScreenState extends State<ProjectsListScreen> {
           setState(() => _statusFilter = value);
           _load();
         },
-        selectedColor: AppColors.primary.withValues(alpha: 0.15),
+        selectedColor: context.appColors.primary.withValues(alpha: 0.15),
         labelStyle: TextStyle(
-          color: selected ? AppColors.primary : Colors.grey.shade700,
+          color: selected ? context.appColors.primary : context.appColors.inkSoft,
           fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
         ),
       ),
@@ -256,7 +256,7 @@ class _ProjectCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
+      color: context.appColors.surface,
       margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       elevation: 0.5,
@@ -287,13 +287,13 @@ class _ProjectCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 10, vertical: 4),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.1),
+                      color: context.appColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       Labels.projectStatus(project.status),
-                      style: const TextStyle(
-                        color: AppColors.primary,
+                      style: TextStyle(
+                        color: context.appColors.primary,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -304,21 +304,21 @@ class _ProjectCard extends StatelessWidget {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Icon(Icons.event, size: 14, color: Colors.grey.shade500),
+                  Icon(Icons.event, size: 14, color: context.appColors.faint),
                   const SizedBox(width: 4),
                   Text(
                     context.l10n.projectsDue(Labels.date(project.dueDate)),
                     style:
-                        TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        TextStyle(fontSize: 12, color: context.appColors.muted),
                   ),
                   const SizedBox(width: 14),
                   Icon(Icons.group_outlined,
-                      size: 14, color: Colors.grey.shade500),
+                      size: 14, color: context.appColors.faint),
                   const SizedBox(width: 4),
                   Text(
                     context.l10n.projectsMembersCount(project.memberCount),
                     style:
-                        TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        TextStyle(fontSize: 12, color: context.appColors.muted),
                   ),
                 ],
               ),
@@ -331,7 +331,7 @@ class _ProjectCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: project.progressPercent / 100.0,
                         minHeight: 6,
-                        backgroundColor: Colors.grey.shade200,
+                        backgroundColor: context.appColors.border,
                       ),
                     ),
                   ),

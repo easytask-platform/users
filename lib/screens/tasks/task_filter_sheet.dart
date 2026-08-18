@@ -7,7 +7,9 @@ import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/project.dart';
+import 'package:users/models/tag.dart';
 import 'package:users/services/project_service.dart';
+import 'package:users/services/tag_service.dart';
 import 'package:users/services/task_service.dart';
 import 'package:users/widgets/user_picker.dart';
 
@@ -49,8 +51,10 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
   late TaskFilters _filters;
   final _auth = Get.find<AuthController>();
   final _projects = Get.find<ProjectService>();
+  final _tags = Get.find<TagService>();
 
   List<Project> _projectOptions = [];
+  List<Tag> _tagOptions = [];
   String? _assigneeName;
 
   @override
@@ -58,6 +62,8 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
     super.initState();
     _filters = widget.filters;
     if (widget.showProjectField) _loadProjects();
+    // Tags are project-scoped (D32): only load once a project is chosen.
+    if (_filters.projectId != null) _loadTags(_filters.projectId!);
   }
 
   Future<void> _loadProjects() async {
@@ -66,6 +72,18 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
       if (mounted) setState(() => _projectOptions = page.items);
     } catch (_) {
       // The dropdown just stays empty; other filters still work.
+    }
+  }
+
+  Future<void> _loadTags(String projectId) async {
+    try {
+      final tags = await _tags.listForProject(projectId);
+      // Ignore stale responses after the project selection changed again.
+      if (mounted && _filters.projectId == projectId) {
+        setState(() => _tagOptions = tags);
+      }
+    } catch (_) {
+      // The tag section just stays empty; other filters still work.
     }
   }
 
@@ -146,7 +164,37 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                   for (final p in _projectOptions)
                     DropdownMenuItem(value: p.id, child: Text(p.name)),
                 ],
-                onChanged: (v) => setState(() => _filters.projectId = v),
+                onChanged: (v) => setState(() {
+                  _filters.projectId = v;
+                  // Tag choices belong to the previous project — reset them.
+                  _filters.tagId = null;
+                  _tagOptions = [];
+                  if (v != null) _loadTags(v);
+                }),
+              ),
+            ],
+            if (_filters.projectId != null && _tagOptions.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              _label(context.l10n.tasksTag),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  ChoiceChip(
+                    label: Text(context.l10n.tasksAllTags),
+                    selected: _filters.tagId == null,
+                    onSelected: (_) =>
+                        setState(() => _filters.tagId = null),
+                  ),
+                  for (final tag in _tagOptions)
+                    ChoiceChip(
+                      label: Text(tag.name),
+                      selected: _filters.tagId == tag.id,
+                      selectedColor: tag.toColor().withValues(alpha: 0.2),
+                      onSelected: (sel) => setState(
+                          () => _filters.tagId = sel ? tag.id : null),
+                    ),
+                ],
               ),
             ],
             if (_auth.can(Permissions.userRead)) ...[
@@ -212,7 +260,7 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
               contentPadding: EdgeInsets.zero,
               title: Text(context.l10n.tasksOverdueOnly),
               value: _filters.overdue == true,
-              activeThumbColor: AppColors.primary,
+              activeThumbColor: context.appColors.primary,
               onChanged: (v) =>
                   setState(() => _filters.overdue = v ? true : null),
             ),
@@ -237,7 +285,7 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
         padding: const EdgeInsets.only(bottom: 6),
         child: Text(text,
             style: TextStyle(
-                fontWeight: FontWeight.w600, color: Colors.grey.shade700)),
+                fontWeight: FontWeight.w600, color: context.appColors.inkSoft)),
       );
 
   Widget _dateField(

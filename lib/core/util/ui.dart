@@ -37,7 +37,7 @@ void showApiError(Object error, {String? title}) {
       icon: _iconFor(error),
       title: title ?? _l10n?.commonError ?? 'Something went wrong',
       message: _messageOf(error),
-      color: AppColors.error,
+      color: AppPalette.current.error,
     ),
     snackPosition: SnackPosition.BOTTOM,
     backgroundColor: Colors.transparent,
@@ -54,7 +54,7 @@ void showSuccess(String message, {String? title}) {
       icon: Icons.check_circle_outline_rounded,
       title: title ?? _l10n?.commonDone ?? 'Done',
       message: message,
-      color: AppColors.success,
+      color: AppPalette.current.success,
     ),
     snackPosition: SnackPosition.BOTTOM,
     backgroundColor: Colors.transparent,
@@ -79,14 +79,14 @@ Future<void> showApiErrorDialog(
   final message = _messageOf(error);
   return Get.dialog(
     AlertDialog(
-      icon: Icon(_iconFor(error), color: AppColors.error, size: 32),
+      icon: Icon(_iconFor(error), color: AppPalette.current.error, size: 32),
       title: Text(title ?? _l10n?.commonError ?? 'Something went wrong',
           textAlign: TextAlign.center),
       content: Text(message, textAlign: TextAlign.center),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         FilledButton(
-          style: FilledButton.styleFrom(backgroundColor: AppColors.primary),
+          style: FilledButton.styleFrom(backgroundColor: AppPalette.current.primary),
           onPressed: () => Get.back(),
           child: Text(_l10n?.commonOk ?? 'OK'),
         ),
@@ -130,7 +130,8 @@ Future<bool> confirmAction({
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: destructive ? AppColors.error : AppColors.primary,
+            backgroundColor:
+                destructive ? AppPalette.current.error : AppPalette.current.primary,
           ),
           onPressed: () => Get.back(result: true),
           child: Text(confirmLabel ?? _l10n?.commonConfirm ?? 'Confirm'),
@@ -166,8 +167,9 @@ class _Toast extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      // Fixed dark chip in both modes; light ink here would wash out (P4-2).
       decoration: BoxDecoration(
-        color: AppColors.ink,
+        color: const Color(0xFF232838),
         borderRadius: BorderRadius.circular(Dimens.radiusMd),
         boxShadow: Dimens.cardShadow,
       ),

@@ -18,14 +18,22 @@ class Dimens {
   static BorderRadius get cardRadius => BorderRadius.circular(radiusLg);
   static BorderRadius get fieldRadius => BorderRadius.circular(radiusMd);
 
-  /// Soft, low, cool card shadow — present but never heavy.
-  static List<BoxShadow> get cardShadow => [
-        BoxShadow(
-          color: const Color(0xFF1B1F2A).withValues(alpha: 0.05),
-          blurRadius: 16,
-          offset: const Offset(0, 4),
-        ),
-      ];
+  /// Soft, low, cool card shadow — present but never heavy. Deeper in dark
+  /// mode (mirrors the dashboard's dark `--shadow-card`), where a 5% shadow
+  /// would vanish.
+  static List<BoxShadow> get cardShadow {
+    final dark = identical(AppPalette.current, AppPalette.dark);
+    return [
+      BoxShadow(
+        color: dark
+            ? Colors.black.withValues(alpha: 0.35)
+            : const Color(0xFF1B1F2A).withValues(alpha: 0.05),
+        blurRadius: 16,
+        offset: const Offset(0, 4),
+      ),
+    ];
+  }
 
-  static Border get hairline => Border.all(color: AppColors.border);
+  /// Brightness-resolved hairline border (P4-2).
+  static Border get hairline => Border.all(color: AppPalette.current.border);
 }

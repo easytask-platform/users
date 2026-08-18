@@ -235,6 +235,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileLogoutFailed => 'Logout failed';
 
   @override
+  String get profileChangePhoto => 'Change photo';
+
+  @override
+  String get profileRemovePhoto => 'Remove photo';
+
+  @override
+  String get profilePhotoUpdated => 'Profile photo updated';
+
+  @override
+  String get profilePhotoRemoved => 'Profile photo removed';
+
+  @override
+  String get profilePhotoUpdateFailed => 'Photo update failed';
+
+  @override
+  String get profilePhotoTooLarge => 'Image must be 2 MB or smaller';
+
+  @override
+  String get profileTheme => 'Theme';
+
+  @override
+  String get profileThemeSystem => 'System default';
+
+  @override
+  String get profileThemeLight => 'Light';
+
+  @override
+  String get profileThemeDark => 'Dark';
+
+  @override
   String get profileLanguageEnglish => 'English';
 
   @override
@@ -568,6 +598,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksAnyProject => 'Any project';
 
   @override
+  String get tasksTag => 'Tag';
+
+  @override
+  String get tasksAllTags => 'All tags';
+
+  @override
   String get tasksAssignee => 'Assignee';
 
   @override
@@ -636,6 +672,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskAssignees => 'Assignees';
+
+  @override
+  String get taskChecklist => 'Checklist';
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String checklistProgressSemantics(int done, int total) {
+    return 'Checklist: $done of $total items done';
+  }
+
+  @override
+  String get checklistAddHint => 'Add checklist item…';
+
+  @override
+  String get checklistEmpty => 'No checklist items yet.';
+
+  @override
+  String get checklistRename => 'Rename';
+
+  @override
+  String get checklistRenameTitle => 'Rename item';
+
+  @override
+  String get checklistMoveUp => 'Move up';
+
+  @override
+  String get checklistMoveDown => 'Move down';
+
+  @override
+  String get checklistDeleteTitle => 'Delete checklist item?';
+
+  @override
+  String checklistDeleteMessage(String title) {
+    return '\"$title\" will be removed from this task\'s checklist.';
+  }
+
+  @override
+  String get checklistUpdateFailed => 'Checklist update failed';
+
+  @override
+  String get taskBlockedBadge => 'Blocked';
+
+  @override
+  String get taskBlockTooltip => 'Mark as blocked';
+
+  @override
+  String get taskUnblockTooltip => 'Unblock';
+
+  @override
+  String get blockSheetTitle => 'Block this task';
+
+  @override
+  String get blockSheetHint => 'What\'s blocking this task?';
+
+  @override
+  String get blockReasonRequired => 'A reason is required to block a task.';
+
+  @override
+  String get blockConfirm => 'Block';
+
+  @override
+  String get unblockTitle => 'Unblock this task?';
+
+  @override
+  String get unblockMessage =>
+      'The blocker will be cleared and the task marked as workable again.';
+
+  @override
+  String get taskBlockedNow => 'Task marked as blocked.';
+
+  @override
+  String get taskUnblockedNow => 'Task unblocked.';
+
+  @override
+  String get taskBlockFailed => 'Couldn\'t update the blocked flag';
+
+  @override
+  String get homeDailyFocus => 'Daily focus';
+
+  @override
+  String get focusPinTooltip => 'Pin to daily focus';
+
+  @override
+  String get focusUnpinTooltip => 'Unpin from daily focus';
+
+  @override
+  String get focusPinFailed => 'Couldn\'t update pin';
 
   @override
   String get actionStartTask => 'Start Task';
@@ -724,6 +851,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commentsDeleteBody => 'This comment will be permanently deleted.';
 
   @override
+  String get commentsDeleteBodyWithReplies =>
+      'This comment and its replies will be permanently deleted.';
+
+  @override
   String get commentsEmpty => 'No comments yet. Start the conversation!';
 
   @override
@@ -731,6 +862,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsEdited => 'edited';
+
+  @override
+  String get commentsReply => 'Reply';
+
+  @override
+  String commentsReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get commentsCancelReply => 'Cancel reply';
+
+  @override
+  String get commentsMentionSuggestions => 'Mention a member';
 
   @override
   String get attachPickerFailed => 'Could not open the file picker';
@@ -915,6 +1060,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editTaskTapAssign => 'Tap to assign people';
 
   @override
+  String get editTaskTags => 'Tags';
+
+  @override
   String get editTaskCreate => 'Create Task';
 
   @override
@@ -1019,4 +1167,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageNotFound => 'Page not found';
+
+  @override
+  String get summaryTitle => 'My week';
+
+  @override
+  String get summaryPreviousWeek => 'Previous week';
+
+  @override
+  String get summaryNextWeek => 'Next week';
+
+  @override
+  String get summaryCompleted => 'Completed';
+
+  @override
+  String get summaryOverdue => 'Overdue';
+
+  @override
+  String get summaryUpcoming => 'Upcoming';
+
+  @override
+  String get summaryNoCompleted => 'Nothing completed this week yet.';
+
+  @override
+  String get summaryNoOverdue => 'No overdue tasks — nicely done.';
+
+  @override
+  String get summaryNoUpcoming => 'Nothing due this week.';
+
+  @override
+  String get homeLinkMyWeek => 'My week';
+
+  @override
+  String get savedFiltersSaveCurrent => 'Save current filters';
+
+  @override
+  String get savedFiltersName => 'Filter name';
+
+  @override
+  String get savedFiltersNameHint => 'e.g. High priority in review';
+
+  @override
+  String get savedFiltersSaved => 'Filter saved';
+
+  @override
+  String get savedFiltersSaveFailed => 'Could not save the filter';
+
+  @override
+  String get savedFiltersDeleteTitle => 'Delete filter';
+
+  @override
+  String savedFiltersDeleteConfirm(String name) {
+    return 'Delete the saved filter \"$name\"?';
+  }
+
+  @override
+  String get savedFiltersDeleted => 'Filter deleted';
+
+  @override
+  String get savedFiltersEmptyName => 'Enter a name for this filter';
 }

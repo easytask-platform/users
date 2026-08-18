@@ -25,18 +25,18 @@ class EmptyState extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
-                color: AppColors.indigoSoft,
+              decoration: BoxDecoration(
+                color: context.appColors.indigoSoft,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 32, color: AppColors.primaryLight),
+              child: Icon(icon, size: 32, color: context.appColors.primaryLight),
             ),
             const SizedBox(height: 16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: AppColors.muted,
+              style: TextStyle(
+                color: context.appColors.muted,
                 fontSize: 14.5,
                 height: 1.4,
               ),
@@ -68,8 +68,8 @@ class ErrorState extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
-                color: AppColors.errorSoft,
+              decoration: BoxDecoration(
+                color: context.appColors.errorSoft,
                 shape: BoxShape.circle,
               ),
               child: Icon(
@@ -77,7 +77,7 @@ class ErrorState extends StatelessWidget {
                     ? Icons.wifi_off_rounded
                     : Icons.error_outline_rounded,
                 size: 32,
-                color: AppColors.error,
+                color: context.appColors.error,
               ),
             ),
             const SizedBox(height: 16),
@@ -85,8 +85,8 @@ class ErrorState extends StatelessWidget {
               isNetwork
                   ? context.l10n.stateServerUnreachable
                   : context.l10n.commonError,
-              style: const TextStyle(
-                color: AppColors.ink,
+              style: TextStyle(
+                color: context.appColors.ink,
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
               ),
@@ -95,7 +95,7 @@ class ErrorState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.muted, fontSize: 13.5),
+              style: TextStyle(color: context.appColors.muted, fontSize: 13.5),
             ),
             const SizedBox(height: 18),
             OutlinedButton.icon(

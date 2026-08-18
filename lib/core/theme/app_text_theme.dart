@@ -6,14 +6,16 @@ import 'app_colors.dart';
 class AppTextTheme {
   static const String fontFamily = 'Quicksand';
 
-  static TextTheme get lightTextTheme => const TextTheme(
+  /// P4-2 (D31): the same type scale in both brightnesses — only the ink
+  /// colors change, resolved from the palette.
+  static TextTheme themeFor(AppPalette p) => TextTheme(
         displayLarge: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w700,
           fontSize: 30,
           height: 1.1,
           letterSpacing: -0.5,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         displayMedium: TextStyle(
           fontFamily: fontFamily,
@@ -21,54 +23,54 @@ class AppTextTheme {
           fontSize: 25,
           height: 1.15,
           letterSpacing: -0.4,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         displaySmall: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w700,
           fontSize: 21,
           letterSpacing: -0.3,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         headlineMedium: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w700,
           fontSize: 20,
           letterSpacing: -0.2,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         titleLarge: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w600,
           fontSize: 17,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         titleMedium: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w600,
           fontSize: 15,
-          color: AppColors.ink,
+          color: p.ink,
         ),
         bodyLarge: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w500,
           fontSize: 15,
           height: 1.45,
-          color: AppColors.inkSoft,
+          color: p.inkSoft,
         ),
         bodyMedium: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w500,
           fontSize: 13.5,
           height: 1.45,
-          color: AppColors.muted,
+          color: p.muted,
         ),
         labelLarge: TextStyle(
           fontFamily: fontFamily,
           fontWeight: FontWeight.w700,
           fontSize: 14,
           letterSpacing: 0.2,
-          color: AppColors.primary,
+          color: p.primary,
         ),
         // Eyebrow / utility: tiny, uppercase, tracked — a structural label.
         labelSmall: TextStyle(
@@ -76,7 +78,9 @@ class AppTextTheme {
           fontWeight: FontWeight.w700,
           fontSize: 11,
           letterSpacing: 1.0,
-          color: AppColors.faint,
+          color: p.faint,
         ),
       );
+
+  static TextTheme get lightTextTheme => themeFor(AppPalette.light);
 }

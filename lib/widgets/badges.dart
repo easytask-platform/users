@@ -72,6 +72,81 @@ class PriorityBadge extends StatelessWidget {
   }
 }
 
+/// P4-6 (D37, AF-06): amber "blocked" pill — the flag is orthogonal to
+/// status, so it mirrors [OverdueBadge]'s shape in the warning hue instead
+/// of touching the status colors.
+class BlockedBadge extends StatelessWidget {
+  const BlockedBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final warning = context.appColors.warning;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: warning.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(Icons.front_hand_rounded, size: 12, color: warning),
+          const SizedBox(width: 3),
+          Text(
+            context.l10n.taskBlockedBadge,
+            style: TextStyle(
+              color: warning,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// P4-5 (D36, AF-02): checklist progress pill on task cards — `✓ n/m`,
+/// green once every item is done.
+class ChecklistBadge extends StatelessWidget {
+  final int done;
+  final int total;
+
+  const ChecklistBadge({super.key, required this.done, required this.total});
+
+  @override
+  Widget build(BuildContext context) {
+    final complete = total > 0 && done >= total;
+    final color =
+        complete ? context.appColors.success : context.appColors.muted;
+    return Semantics(
+      label: context.l10n.checklistProgressSemantics(done, total),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.12),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.check_rounded, size: 12, color: color),
+            const SizedBox(width: 3),
+            Text(
+              context.l10n.checklistProgress(done, total),
+              style: TextStyle(
+                color: color,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class OverdueBadge extends StatelessWidget {
   const OverdueBadge({super.key});
 
@@ -80,19 +155,19 @@ class OverdueBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        color: AppColors.errorSoft,
+        color: context.appColors.errorSoft,
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.warning_amber_rounded,
-              size: 13, color: AppColors.error),
+          Icon(Icons.warning_amber_rounded,
+              size: 13, color: context.appColors.error),
           const SizedBox(width: 3),
           Text(
             context.l10n.badgeOverdue,
-            style: const TextStyle(
-              color: AppColors.error,
+            style: TextStyle(
+              color: context.appColors.error,
               fontSize: 11,
               fontWeight: FontWeight.w700,
             ),

@@ -17,6 +17,7 @@ import 'package:users/core/theme/app_text_theme.dart';
 import 'package:users/core/theme/dimens.dart';
 import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/locale_service.dart';
+import 'package:users/core/util/theme_service.dart';
 import 'package:users/core/util/ui.dart';
 import 'package:users/l10n/app_localizations.dart';
 import 'package:users/models/project.dart';
@@ -35,16 +36,22 @@ import 'package:users/screens/shell/app_shell.dart';
 import 'package:users/screens/tasks/edit_task_screen.dart';
 import 'package:users/screens/tasks/review_queue_screen.dart';
 import 'package:users/screens/tasks/task_details_screen.dart';
+import 'package:users/screens/summary/weekly_summary_screen.dart';
 import 'package:users/screens/tasks/tasks_browse_screen.dart';
 import 'package:users/screens/team/my_team_screen.dart';
 import 'package:users/services/activity_service.dart';
 import 'package:users/services/attachment_service.dart';
 import 'package:users/services/auth_service.dart';
+import 'package:users/services/checklist_service.dart';
 import 'package:users/services/comment_service.dart';
+import 'package:users/services/focus_service.dart';
 import 'package:users/services/dashboard_service.dart';
 import 'package:users/services/device_service.dart';
 import 'package:users/services/notification_service.dart';
 import 'package:users/services/project_service.dart';
+import 'package:users/services/saved_filter_service.dart';
+import 'package:users/services/summary_service.dart';
+import 'package:users/services/tag_service.dart';
 import 'package:users/services/task_service.dart';
 import 'package:users/services/time_entry_service.dart';
 import 'package:users/services/user_service.dart';
@@ -83,14 +90,27 @@ void main() {
     final localeService = Get.put(LocaleService());
     final initialLocale = await localeService.readLocale();
 
-    runApp(EasyTaskApp(initialLocale: initialLocale));
+    // P4-2 (D31): restore the persisted theme before first frame — no flash
+    // of the wrong brightness.
+    final themeService = Get.put(ThemeService());
+    final initialThemeMode = await themeService.readThemeMode();
+
+    runApp(EasyTaskApp(
+      initialLocale: initialLocale,
+      initialThemeMode: initialThemeMode,
+    ));
   }, (error, stack) => showUnexpectedError(error));
 }
 
 class EasyTaskApp extends StatelessWidget {
-  const EasyTaskApp({super.key, required this.initialLocale});
+  const EasyTaskApp({
+    super.key,
+    required this.initialLocale,
+    required this.initialThemeMode,
+  });
 
   final Locale initialLocale;
+  final ThemeMode initialThemeMode;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +126,9 @@ class EasyTaskApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      theme: _buildTheme(),
+      theme: _buildTheme(AppPalette.light, Brightness.light),
+      darkTheme: _buildTheme(AppPalette.dark, Brightness.dark),
+      themeMode: initialThemeMode,
       initialBinding: AppBinding(),
       initialRoute: '/',
       getPages: _pages(),
@@ -182,89 +204,97 @@ class EasyTaskApp extends StatelessWidget {
         page: () => EditTaskScreen(task: args()['task'] as Task?),
       ),
       GetPage(name: '/review-queue', page: () => const ReviewQueueScreen()),
+      GetPage(
+          name: '/weekly-summary', page: () => const WeeklySummaryScreen()),
       GetPage(name: '/team', page: () => const MyTeamScreen()),
     ];
   }
 
-  ThemeData _buildTheme() {
+  /// One theme builder for both brightnesses (P4-2, D31): every color comes
+  /// from the [AppPalette], so light and dark can never drift structurally.
+  ThemeData _buildTheme(AppPalette p, Brightness brightness) {
+    final textTheme = AppTextTheme.themeFor(p);
+    final baseScheme = brightness == Brightness.dark
+        ? const ColorScheme.dark()
+        : const ColorScheme.light();
     return ThemeData(
       fontFamily: AppTextTheme.fontFamily,
-      primaryColor: AppColors.primary,
-      scaffoldBackgroundColor: AppColors.background,
-      colorScheme: const ColorScheme.light().copyWith(
-        primary: AppColors.primary,
-        secondary: AppColors.secondary,
-        surface: AppColors.surface,
-        error: AppColors.error,
-        onSurface: AppColors.ink,
+      brightness: brightness,
+      primaryColor: p.primary,
+      scaffoldBackgroundColor: p.background,
+      colorScheme: baseScheme.copyWith(
+        primary: p.primary,
+        secondary: p.secondary,
+        surface: p.surface,
+        error: p.error,
+        onSurface: p.ink,
       ),
-      textTheme: AppTextTheme.lightTextTheme,
-      primaryTextTheme: AppTextTheme.lightTextTheme,
+      textTheme: textTheme,
+      primaryTextTheme: textTheme,
       splashFactory: InkSparkle.splashFactory,
-      // Content-first: a clean white app bar with ink text, not a colored bar.
+      // Content-first: a clean surface-colored app bar with ink text.
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.surface,
+        backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
-        foregroundColor: AppColors.ink,
+        foregroundColor: p.ink,
         elevation: 0,
         scrolledUnderElevation: 0.5,
         centerTitle: false,
-        titleTextStyle: AppTextTheme.lightTextTheme.titleLarge,
-        iconTheme: const IconThemeData(color: AppColors.ink),
+        titleTextStyle: textTheme.titleLarge,
+        iconTheme: IconThemeData(color: p.ink),
       ),
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: p.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(borderRadius: Dimens.cardRadius),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: p.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
+          disabledBackgroundColor: p.primary.withValues(alpha: 0.4),
           disabledForegroundColor: Colors.white,
           elevation: 0,
           shadowColor: Colors.transparent,
           shape: RoundedRectangleBorder(borderRadius: Dimens.fieldRadius),
           padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 24),
-          textStyle: AppTextTheme.lightTextTheme.labelLarge
-              ?.copyWith(color: Colors.white),
+          textStyle: textTheme.labelLarge?.copyWith(color: Colors.white),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.primary,
-          textStyle: AppTextTheme.lightTextTheme.labelLarge,
+          foregroundColor: p.primary,
+          textStyle: textTheme.labelLarge,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.primary,
-          side: const BorderSide(color: AppColors.border),
+          foregroundColor: p.primary,
+          side: BorderSide(color: p.border),
           shape: RoundedRectangleBorder(borderRadius: Dimens.fieldRadius),
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 22),
-          textStyle: AppTextTheme.lightTextTheme.labelLarge,
+          textStyle: textTheme.labelLarge,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.fieldFill,
+        fillColor: p.fieldFill,
         border: OutlineInputBorder(
           borderRadius: Dimens.fieldRadius,
           borderSide: BorderSide.none,
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: Dimens.fieldRadius,
-          borderSide: const BorderSide(color: AppColors.primary, width: 1.8),
+          borderSide: BorderSide(color: p.primary, width: 1.8),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: Dimens.fieldRadius,
-          borderSide: const BorderSide(color: AppColors.error, width: 1.4),
+          borderSide: BorderSide(color: p.error, width: 1.4),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: Dimens.fieldRadius,
-          borderSide: const BorderSide(color: AppColors.error, width: 1.8),
+          borderSide: BorderSide(color: p.error, width: 1.8),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: Dimens.fieldRadius,
@@ -274,51 +304,50 @@ class EasyTaskApp extends StatelessWidget {
           horizontal: 16,
           vertical: 16,
         ),
-        hintStyle: AppTextTheme.lightTextTheme.bodyMedium
-            ?.copyWith(color: AppColors.faint),
-        labelStyle: AppTextTheme.lightTextTheme.bodyMedium,
-        floatingLabelStyle: const TextStyle(color: AppColors.primary),
+        hintStyle: textTheme.bodyMedium?.copyWith(color: p.faint),
+        labelStyle: textTheme.bodyMedium,
+        floatingLabelStyle: TextStyle(color: p.primary),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: AppColors.surface,
-        side: const BorderSide(color: AppColors.border),
+        backgroundColor: p.surface,
+        side: BorderSide(color: p.border),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Dimens.radiusPill),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: Dimens.cardRadius),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surface,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: p.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: AppColors.indigoSoft,
+        indicatorColor: p.indigoSoft,
         elevation: 0,
         labelTextStyle: WidgetStatePropertyAll(
-          AppTextTheme.lightTextTheme.labelSmall?.copyWith(letterSpacing: 0.2),
+          textTheme.labelSmall?.copyWith(letterSpacing: 0.2),
         ),
       ),
-      progressIndicatorTheme: const ProgressIndicatorThemeData(
-        color: AppColors.primary,
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: p.primary,
       ),
-      dividerColor: AppColors.border,
-      dividerTheme: const DividerThemeData(color: AppColors.border, space: 1),
-      disabledColor: AppColors.faint,
-      hintColor: AppColors.faint,
+      dividerColor: p.border,
+      dividerTheme: DividerThemeData(color: p.border, space: 1),
+      disabledColor: p.faint,
+      hintColor: p.faint,
       tabBarTheme: TabBarThemeData(
-        indicatorColor: AppColors.primary,
-        labelColor: AppColors.primary,
-        unselectedLabelColor: AppColors.muted,
-        dividerColor: AppColors.border,
+        indicatorColor: p.primary,
+        labelColor: p.primary,
+        unselectedLabelColor: p.muted,
+        dividerColor: p.border,
       ),
     );
   }
@@ -336,6 +365,11 @@ class AppBinding extends Bindings {
     Get.put<UserService>(UserService(api), permanent: true);
     Get.put<ProjectService>(ProjectService(api), permanent: true);
     Get.put<TaskService>(TaskService(api), permanent: true);
+    Get.put<TagService>(TagService(api), permanent: true);
+    Get.put<ChecklistService>(ChecklistService(api), permanent: true);
+    Get.put<FocusService>(FocusService(api), permanent: true);
+    Get.put<SavedFilterService>(SavedFilterService(api), permanent: true);
+    Get.put<SummaryService>(SummaryService(api), permanent: true);
     Get.put<CommentService>(CommentService(api), permanent: true);
     Get.put<AttachmentService>(AttachmentService(api), permanent: true);
     Get.put<TimeEntryService>(TimeEntryService(api), permanent: true);

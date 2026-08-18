@@ -60,7 +60,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.surface,
+      backgroundColor: context.appColors.surface,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -75,16 +75,16 @@ class _LoginScreenState extends State<LoginScreen> {
                     height: 108,
                     width: 108,
                     decoration: BoxDecoration(
-                      color: AppColors.indigoSoft,
+                      color: context.appColors.indigoSoft,
                       borderRadius: BorderRadius.circular(28),
                     ),
                     padding: const EdgeInsets.all(18),
                     child: Image.asset(
                       'assets/images/Asset 3easytask.png',
-                      errorBuilder: (context, error, stackTrace) => const Icon(
+                      errorBuilder: (context, error, stackTrace) => Icon(
                         Icons.check_circle_outline_rounded,
                         size: 56,
-                        color: AppColors.primary,
+                        color: context.appColors.primary,
                       ),
                     ),
                   ),
@@ -145,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         _isPasswordVisible
                             ? Icons.visibility_outlined
                             : Icons.visibility_off_outlined,
-                        color: AppColors.faint,
+                        color: context.appColors.faint,
                       ),
                       onPressed: () => setState(
                         () => _isPasswordVisible = !_isPasswordVisible,
@@ -192,11 +192,11 @@ class _LoginScreenState extends State<LoginScreen> {
         padding: const EdgeInsets.only(left: 2, bottom: 7),
         child: Text(
           text.toUpperCase(),
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 10.5,
             fontWeight: FontWeight.w700,
             letterSpacing: 1.1,
-            color: AppColors.faint,
+            color: context.appColors.faint,
           ),
         ),
       );

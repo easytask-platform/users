@@ -87,7 +87,7 @@ class _TaskCalendarViewState extends State<TaskCalendarView> {
     return Column(
       children: [
         Card(
-          color: Colors.white,
+          color: context.appColors.surface,
           elevation: 0.5,
           margin: const EdgeInsets.fromLTRB(12, 8, 12, 4),
           shape:
@@ -114,15 +114,15 @@ class _TaskCalendarViewState extends State<TaskCalendarView> {
             },
             calendarStyle: CalendarStyle(
               todayDecoration: BoxDecoration(
-                color: AppColors.primaryLight.withValues(alpha: 0.5),
+                color: context.appColors.primaryLight.withValues(alpha: 0.5),
                 shape: BoxShape.circle,
               ),
-              selectedDecoration: const BoxDecoration(
-                color: AppColors.primary,
+              selectedDecoration: BoxDecoration(
+                color: context.appColors.primary,
                 shape: BoxShape.circle,
               ),
-              markerDecoration: const BoxDecoration(
-                color: AppColors.secondary,
+              markerDecoration: BoxDecoration(
+                color: context.appColors.secondary,
                 shape: BoxShape.circle,
               ),
               markersMaxCount: 3,

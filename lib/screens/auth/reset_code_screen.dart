@@ -70,10 +70,10 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.appColors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.primary,
+        foregroundColor: context.appColors.primary,
         elevation: 0,
       ),
       body: SafeArea(
@@ -85,7 +85,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Icon(Icons.mark_email_read_outlined,
-                    size: 64, color: AppColors.primary),
+                    size: 64, color: context.appColors.primary),
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.codeTitle,
@@ -93,7 +93,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
-                      ?.copyWith(color: AppColors.primary),
+                      ?.copyWith(color: context.appColors.primary),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -101,7 +101,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
                       ? context.l10n.codeSentGeneric
                       : context.l10n.codeSentToEmail(_email),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: context.appColors.muted),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(

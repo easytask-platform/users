@@ -18,8 +18,9 @@ class StatusSpine extends StatelessWidget {
   Widget build(BuildContext context) {
     if (status == 'CANCELLED') {
       return _banner(
+        context: context,
         icon: Icons.block_rounded,
-        color: AppColors.statusCancelled,
+        color: context.appColors.statusCancelled,
         label: context.l10n.statusCancelled,
         sub: context.l10n.spineCancelledSub,
       );
@@ -55,6 +56,7 @@ class StatusSpine extends StatelessWidget {
           children: [
             for (int i = 0; i < _path.length; i++) ...[
               _node(
+                context: context,
                 stage: _path[i],
                 index: i,
                 current: effectiveIndex,
@@ -67,8 +69,8 @@ class StatusSpine extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 4),
                     decoration: BoxDecoration(
                       color: i < effectiveIndex
-                          ? AppColors.primary
-                          : AppColors.border,
+                          ? context.appColors.primary
+                          : context.appColors.border,
                       borderRadius: BorderRadius.circular(2),
                     ),
                   ),
@@ -93,8 +95,8 @@ class StatusSpine extends StatelessWidget {
                     fontWeight:
                         i == effectiveIndex ? FontWeight.w700 : FontWeight.w500,
                     color: i == effectiveIndex
-                        ? AppColors.ink
-                        : AppColors.faint,
+                        ? context.appColors.ink
+                        : context.appColors.faint,
                   ),
                 ),
               ),
@@ -105,6 +107,7 @@ class StatusSpine extends StatelessWidget {
   }
 
   Widget _node({
+    required BuildContext context,
     required String stage,
     required int index,
     required int current,
@@ -125,10 +128,10 @@ class StatusSpine extends StatelessWidget {
         ),
       );
     } else if (done) {
-      fill = AppColors.primary;
+      fill = context.appColors.primary;
       child = const Icon(Icons.check_rounded, size: 14, color: Colors.white);
     } else {
-      fill = AppColors.border;
+      fill = context.appColors.border;
       child = const SizedBox.shrink();
     }
     return Container(
@@ -153,6 +156,7 @@ class StatusSpine extends StatelessWidget {
   }
 
   Widget _banner({
+    required BuildContext context,
     required IconData icon,
     required Color color,
     required String label,
@@ -179,8 +183,8 @@ class StatusSpine extends StatelessWidget {
                         fontSize: 14)),
                 const SizedBox(height: 2),
                 Text(sub,
-                    style: const TextStyle(
-                        color: AppColors.muted, fontSize: 12.5)),
+                    style: TextStyle(
+                        color: context.appColors.muted, fontSize: 12.5)),
               ],
             ),
           ),

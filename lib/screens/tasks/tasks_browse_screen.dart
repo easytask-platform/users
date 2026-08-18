@@ -7,10 +7,13 @@ import 'package:users/controllers/auth_controller.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/l10n.dart';
+import 'package:users/core/util/ui.dart';
+import 'package:users/models/saved_filter.dart';
 import 'package:users/models/task.dart';
 import 'package:users/screens/tasks/task_calendar_view.dart';
 import 'package:users/screens/tasks/task_filter_sheet.dart';
 import 'package:users/screens/tasks/task_kanban_view.dart';
+import 'package:users/services/saved_filter_service.dart';
 import 'package:users/services/task_service.dart';
 import 'package:users/widgets/states.dart';
 import 'package:users/widgets/task_card.dart';
@@ -33,6 +36,7 @@ class TasksBrowseScreen extends StatefulWidget {
 
 class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
   final _service = Get.find<TaskService>();
+  final _savedFilterService = Get.find<SavedFilterService>();
   final _auth = Get.find<AuthController>();
   final _searchController = TextEditingController();
   final _scrollController = ScrollController();
@@ -50,6 +54,9 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
   int _page = 0;
   Object? _error;
 
+  // P4-8 (D42): the caller's saved quick filters.
+  List<SavedFilter> _savedFilters = [];
+
   @override
   void initState() {
     super.initState();
@@ -61,6 +68,95 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
       }
     });
     _load();
+    _loadSavedFilters();
+  }
+
+  Future<void> _loadSavedFilters() async {
+    try {
+      final filters = await _savedFilterService.list();
+      if (mounted) setState(() => _savedFilters = filters);
+    } catch (_) {
+      // Non-fatal: the quick-filter bar just stays empty.
+    }
+  }
+
+  void _applySaved(SavedFilter saved) {
+    final applied = TaskFilters.fromSavedMap(
+      saved.filters,
+      fallbackSort: _filters.sort,
+    );
+    if (_fixedProject) applied.projectId = _filters.projectId;
+    _searchController.text = applied.search ?? '';
+    setState(() => _filters = applied);
+    _load();
+  }
+
+  Future<void> _saveCurrentFilter() async {
+    final l10n = context.l10n;
+    _filters.search = _searchController.text.trim();
+    final name = await _promptFilterName();
+    if (name == null || name.trim().isEmpty) return;
+    try {
+      final saved = await _savedFilterService.create(
+        name: name.trim(),
+        filters: _filters.toSavedMap(),
+      );
+      if (!mounted) return;
+      setState(() => _savedFilters = [saved, ..._savedFilters]);
+      showSuccess(l10n.savedFiltersSaved);
+    } catch (e) {
+      showApiError(e, title: l10n.savedFiltersSaveFailed);
+    }
+  }
+
+  Future<String?> _promptFilterName() {
+    final controller = TextEditingController();
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.savedFiltersSaveCurrent),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          maxLength: 50,
+          decoration: InputDecoration(
+            labelText: context.l10n.savedFiltersName,
+            hintText: context.l10n.savedFiltersNameHint,
+          ),
+          onSubmitted: (v) => Navigator.of(context).pop(v),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(context.l10n.commonCancel),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.of(context).pop(controller.text),
+            child: Text(context.l10n.commonSave),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _deleteSaved(SavedFilter saved) async {
+    final l10n = context.l10n;
+    final confirmed = await confirmAction(
+      title: l10n.savedFiltersDeleteTitle,
+      message: l10n.savedFiltersDeleteConfirm(saved.name),
+      confirmLabel: l10n.commonDelete,
+      destructive: true,
+    );
+    if (!confirmed) return;
+    try {
+      await _savedFilterService.delete(saved.id);
+      if (!mounted) return;
+      setState(() =>
+          _savedFilters = _savedFilters.where((f) => f.id != saved.id).toList());
+      showSuccess(l10n.savedFiltersDeleted);
+    } catch (e) {
+      showApiError(e, title: l10n.commonError);
+    }
   }
 
   void _applyArguments() {
@@ -147,14 +243,54 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
     }
   }
 
+  /// P4-8 (D42, AF-14): horizontal quick-filter bar — tap a saved chip to
+  /// apply it, long-press to delete, plus a "save current" chip when any
+  /// filter is active. Hidden entirely when there is nothing to show.
+  Widget _quickFilterBar() {
+    final canSave = !_filters.isEmpty;
+    if (_savedFilters.isEmpty && !canSave) return const SizedBox.shrink();
+    return SizedBox(
+      height: 44,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        children: [
+          for (final saved in _savedFilters)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: InputChip(
+                label: Text(saved.name),
+                avatar: Icon(Icons.bookmark_outline,
+                    size: 16, color: context.appColors.primary),
+                onPressed: () => _applySaved(saved),
+                onDeleted: () => _deleteSaved(saved),
+                deleteIconBoxConstraints:
+                    const BoxConstraints(minWidth: 22, minHeight: 22),
+              ),
+            ),
+          if (canSave)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: ActionChip(
+                label: Text(context.l10n.savedFiltersSaveCurrent),
+                avatar: Icon(Icons.bookmark_add_outlined,
+                    size: 16, color: context.appColors.primary),
+                onPressed: _saveCurrentFilter,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       floatingActionButton: _auth.can(Permissions.taskManage)
           ? FloatingActionButton.extended(
               heroTag: 'fab_tasks',
-              backgroundColor: AppColors.primary,
+              backgroundColor: context.appColors.primary,
               foregroundColor: Colors.white,
               onPressed: () async {
                 await Get.toNamed('/add-task',
@@ -208,6 +344,7 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
       ),
       body: Column(
         children: [
+          _quickFilterBar(),
           if (_view != TaskViewMode.kanban)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
@@ -260,7 +397,7 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
                 visualDensity: VisualDensity.compact,
                 backgroundColor: WidgetStateProperty.resolveWith(
                   (states) => states.contains(WidgetState.selected)
-                      ? AppColors.primary.withValues(alpha: 0.12)
+                      ? context.appColors.primary.withValues(alpha: 0.12)
                       : null,
                 ),
               ),

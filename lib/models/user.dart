@@ -12,6 +12,9 @@ class User {
   /// P3-2 (D24): the current password was chosen by an admin — the app must
   /// force a password change before anything else.
   final bool mustChangePassword;
+
+  /// P4-1 (D30): API-relative avatar path, null = initials fallback.
+  final String? avatarUrl;
   final DateTime? createdAt;
 
   User({
@@ -25,6 +28,7 @@ class User {
     required this.organizationName,
     required this.active,
     this.mustChangePassword = false,
+    this.avatarUrl,
     this.createdAt,
   });
 
@@ -42,6 +46,7 @@ class User {
       organizationName: json['organizationName'] ?? '',
       active: json['active'] ?? true,
       mustChangePassword: json['mustChangePassword'] ?? false,
+      avatarUrl: json['avatarUrl'],
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'].toString())
           : null,
@@ -73,6 +78,7 @@ class User {
       roleId: json['roleId'],
       organizationName: '',
       active: json['active'] ?? true,
+      avatarUrl: json['avatarUrl'],
     );
   }
 }

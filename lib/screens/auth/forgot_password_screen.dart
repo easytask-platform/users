@@ -61,10 +61,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.appColors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.primary,
+        foregroundColor: context.appColors.primary,
         elevation: 0,
       ),
       body: SafeArea(
@@ -75,7 +75,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(Icons.lock_reset, size: 64, color: AppColors.primary),
+                Icon(Icons.lock_reset, size: 64, color: context.appColors.primary),
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.forgotTitle,
@@ -83,13 +83,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
-                      ?.copyWith(color: AppColors.primary),
+                      ?.copyWith(color: context.appColors.primary),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   context.l10n.forgotSubtitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: context.appColors.muted),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(

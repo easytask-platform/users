@@ -59,6 +59,11 @@ class AuthController extends GetxController {
     }
   }
 
+  /// Re-reads /me into the session state (e.g. after an avatar change).
+  Future<void> refreshMe() async {
+    currentUser.value = await _auth.me();
+  }
+
   Future<void> login(String email, String password) async {
     final result = await _auth.login(email, password);
     await _api.tokens.save(

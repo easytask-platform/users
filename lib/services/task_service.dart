@@ -11,6 +11,10 @@ class TaskFilters {
   String? priority;
   String? projectId;
   String? assigneeId;
+
+  /// P4-3 (D32): tag filter — only meaningful alongside [projectId] since
+  /// tags are project-scoped.
+  String? tagId;
   DateTime? dueFrom;
   DateTime? dueTo;
   bool? overdue;
@@ -22,6 +26,7 @@ class TaskFilters {
     this.priority,
     this.projectId,
     this.assigneeId,
+    this.tagId,
     this.dueFrom,
     this.dueTo,
     this.overdue,
@@ -34,6 +39,7 @@ class TaskFilters {
       priority == null &&
       projectId == null &&
       assigneeId == null &&
+      tagId == null &&
       dueFrom == null &&
       dueTo == null &&
       overdue == null;
@@ -43,6 +49,7 @@ class TaskFilters {
       (priority == null ? 0 : 1) +
       (projectId == null ? 0 : 1) +
       (assigneeId == null ? 0 : 1) +
+      (tagId == null ? 0 : 1) +
       (dueFrom == null ? 0 : 1) +
       (dueTo == null ? 0 : 1) +
       (overdue == null ? 0 : 1);
@@ -53,6 +60,7 @@ class TaskFilters {
         priority: priority,
         projectId: projectId,
         assigneeId: assigneeId,
+        tagId: tagId,
         dueFrom: dueFrom,
         dueTo: dueTo,
         overdue: overdue,
@@ -67,11 +75,45 @@ class TaskFilters {
         'priority': ?priority,
         'projectId': ?projectId,
         'assigneeId': ?assigneeId,
+        'tagId': ?tagId,
         if (dueFrom != null) 'dueFrom': _d(dueFrom!),
         if (dueTo != null) 'dueTo': _d(dueTo!),
         if (overdue != null) 'overdue': '$overdue',
         'sort': ?sort,
       };
+
+  /// P4-8 (D42): the flat string map persisted as a saved filter — the same
+  /// shape the dashboard stores, so filters follow the user across apps.
+  /// Empty values are omitted and dates serialize as yyyy-MM-dd, which is
+  /// exactly the query-param encoding.
+  Map<String, String> toSavedMap() => toQuery();
+
+  /// Rebuilds filters from a saved-filter map, applying only the keys this
+  /// app understands and ignoring the rest (the dashboard may store a
+  /// superset). [fallbackSort] keeps the caller's sort when the saved map
+  /// has none.
+  static TaskFilters fromSavedMap(
+    Map<String, String> map, {
+    String? fallbackSort,
+  }) {
+    String? value(String key) {
+      final v = map[key];
+      return (v == null || v.isEmpty) ? null : v;
+    }
+
+    return TaskFilters(
+      search: value('search'),
+      status: value('status'),
+      priority: value('priority'),
+      projectId: value('projectId'),
+      assigneeId: value('assigneeId'),
+      tagId: value('tagId'),
+      dueFrom: DateTime.tryParse(value('dueFrom') ?? ''),
+      dueTo: DateTime.tryParse(value('dueTo') ?? ''),
+      overdue: value('overdue') == 'true' ? true : null,
+      sort: value('sort') ?? fallbackSort,
+    );
+  }
 }
 
 class TaskService {
@@ -104,6 +146,7 @@ class TaskService {
     String? dueDate,
     double? estimatedHours,
     List<String>? assigneeIds,
+    List<String>? tagIds,
   }) async =>
       Task.fromJson(await _api.post('/tasks', body: {
         'projectId': projectId,
@@ -114,6 +157,7 @@ class TaskService {
         'dueDate': ?dueDate,
         'estimatedHours': ?estimatedHours,
         'assigneeIds': ?assigneeIds,
+        'tagIds': ?tagIds,
       }));
 
   Future<Task> update(
@@ -125,6 +169,7 @@ class TaskService {
     String? dueDate,
     double? estimatedHours,
     List<String>? assigneeIds,
+    List<String>? tagIds,
   }) async =>
       Task.fromJson(await _api.patch('/tasks/$taskId', body: {
         'title': ?title,
@@ -134,11 +179,25 @@ class TaskService {
         'dueDate': ?dueDate,
         'estimatedHours': ?estimatedHours,
         'assigneeIds': ?assigneeIds,
+        'tagIds': ?tagIds,
       }));
 
   Future<Task> changeStatus(String taskId, String status, {String? note}) async =>
       Task.fromJson(await _api.patch('/tasks/$taskId/status', body: {
         'status': status,
         if (note != null && note.isNotEmpty) 'note': note,
+      }));
+
+  /// P4-6 (D37): toggle the blocked/waiting flag. [reason] is required by
+  /// the backend when blocking (≤ 300 chars); allowed for assignees and
+  /// anyone with task:manage. Returns the updated task detail payload.
+  Future<Task> setBlocked(
+    String taskId, {
+    required bool blocked,
+    String? reason,
+  }) async =>
+      Task.fromJson(await _api.patch('/tasks/$taskId/blocked', body: {
+        'blocked': blocked,
+        'reason': ?reason,
       }));
 }

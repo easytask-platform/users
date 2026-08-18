@@ -113,7 +113,7 @@ class _TimeSectionState extends State<TimeSection>
             child: Text(l10n.commonCancel),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
+            style: ElevatedButton.styleFrom(backgroundColor: context.appColors.error),
             onPressed: () => Navigator.of(context).pop(true),
             child: Text(l10n.commonDelete),
           ),
@@ -163,7 +163,7 @@ class _TimeSectionState extends State<TimeSection>
           margin: const EdgeInsets.fromLTRB(12, 12, 12, 4),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.appColors.surface,
             borderRadius: BorderRadius.circular(12),
           ),
           child: Row(
@@ -174,7 +174,7 @@ class _TimeSectionState extends State<TimeSection>
                   children: [
                     Text(context.l10n.timeLoggedLabel,
                         style: TextStyle(
-                            fontSize: 12, color: Colors.grey.shade600)),
+                            fontSize: 12, color: context.appColors.muted)),
                     Text(
                       Labels.hours(page.totalLoggedHours),
                       style: const TextStyle(
@@ -190,7 +190,7 @@ class _TimeSectionState extends State<TimeSection>
                     children: [
                       Text(context.l10n.timeEstimatedLabel,
                           style: TextStyle(
-                              fontSize: 12, color: Colors.grey.shade600)),
+                              fontSize: 12, color: context.appColors.muted)),
                       Text(
                         Labels.hours(page.estimatedHours!),
                         style: const TextStyle(
@@ -210,7 +210,7 @@ class _TimeSectionState extends State<TimeSection>
                         value: (page.totalLoggedHours / page.estimatedHours!)
                             .clamp(0.0, 1.0),
                         strokeWidth: 5,
-                        backgroundColor: Colors.grey.shade200,
+                        backgroundColor: context.appColors.border,
                       ),
                       Center(
                         child: Text(
@@ -241,20 +241,20 @@ class _TimeSectionState extends State<TimeSection>
                       return Container(
                         margin: const EdgeInsets.only(bottom: 8),
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: context.appColors.surface,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: ListTile(
                           leading: CircleAvatar(
                             radius: 18,
                             backgroundColor:
-                                AppColors.primary.withValues(alpha: 0.1),
+                                context.appColors.primary.withValues(alpha: 0.1),
                             child: Text(
                               Labels.hours(entry.hoursSpent),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
-                                color: AppColors.primary,
+                                color: context.appColors.primary,
                               ),
                             ),
                           ),
@@ -294,7 +294,7 @@ class _TimeSectionState extends State<TimeSection>
             top: false,
             child: Container(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 8),
-              color: Colors.white,
+              color: context.appColors.surface,
               child: Row(
                 children: [
                   Expanded(
@@ -535,11 +535,11 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
           Center(
             child: Text(
               _display,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 44,
                 fontWeight: FontWeight.w700,
                 fontFeatures: [FontFeature.tabularFigures()],
-                color: AppColors.primary,
+                color: context.appColors.primary,
               ),
             ),
           ),
@@ -547,7 +547,7 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
           Center(
             child: Text(
               _stopwatch.isRunning ? context.l10n.timerRunning : context.l10n.timerPaused,
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: context.appColors.muted),
             ),
           ),
           const SizedBox(height: 20),
@@ -590,7 +590,7 @@ class _RunningTimerSheetState extends State<_RunningTimerSheet> {
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: Text(context.l10n.timerDiscard,
-                style: TextStyle(color: AppColors.error)),
+                style: TextStyle(color: context.appColors.error)),
           ),
         ],
       ),

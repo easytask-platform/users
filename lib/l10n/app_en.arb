@@ -94,6 +94,16 @@
   "commonInvalidEmail": "Enter a valid email address",
   "profileEmail": "Email",
   "profileLogoutFailed": "Logout failed",
+  "profileChangePhoto": "Change photo",
+  "profileRemovePhoto": "Remove photo",
+  "profilePhotoUpdated": "Profile photo updated",
+  "profilePhotoRemoved": "Profile photo removed",
+  "profilePhotoUpdateFailed": "Photo update failed",
+  "profilePhotoTooLarge": "Image must be 2 MB or smaller",
+  "profileTheme": "Theme",
+  "profileThemeSystem": "System default",
+  "profileThemeLight": "Light",
+  "profileThemeDark": "Dark",
   "profileLanguageEnglish": "English",
   "profileLanguageArabic": "العربية",
   "commonDone": "Done",
@@ -243,6 +253,8 @@
   "tasksEmptyFiltered": "No tasks match your filters.",
   "tasksClearAll": "Clear all",
   "tasksAnyProject": "Any project",
+  "tasksTag": "Tag",
+  "tasksAllTags": "All tags",
   "tasksAssignee": "Assignee",
   "tasksFilterByAssignee": "Filter by assignee",
   "tasksAnyone": "Anyone",
@@ -279,6 +291,61 @@
   "taskStatusChangeFailed": "Status change failed",
   "taskLogged": "Logged",
   "taskAssignees": "Assignees",
+  "taskChecklist": "Checklist",
+  "checklistProgress": "{done}/{total}",
+  "@checklistProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistProgressSemantics": "Checklist: {done} of {total} items done",
+  "@checklistProgressSemantics": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "checklistAddHint": "Add checklist item…",
+  "checklistEmpty": "No checklist items yet.",
+  "checklistRename": "Rename",
+  "checklistRenameTitle": "Rename item",
+  "checklistMoveUp": "Move up",
+  "checklistMoveDown": "Move down",
+  "checklistDeleteTitle": "Delete checklist item?",
+  "checklistDeleteMessage": "\"{title}\" will be removed from this task's checklist.",
+  "@checklistDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "checklistUpdateFailed": "Checklist update failed",
+  "taskBlockedBadge": "Blocked",
+  "taskBlockTooltip": "Mark as blocked",
+  "taskUnblockTooltip": "Unblock",
+  "blockSheetTitle": "Block this task",
+  "blockSheetHint": "What's blocking this task?",
+  "blockReasonRequired": "A reason is required to block a task.",
+  "blockConfirm": "Block",
+  "unblockTitle": "Unblock this task?",
+  "unblockMessage": "The blocker will be cleared and the task marked as workable again.",
+  "taskBlockedNow": "Task marked as blocked.",
+  "taskUnblockedNow": "Task unblocked.",
+  "taskBlockFailed": "Couldn't update the blocked flag",
+  "homeDailyFocus": "Daily focus",
+  "focusPinTooltip": "Pin to daily focus",
+  "focusUnpinTooltip": "Unpin from daily focus",
+  "focusPinFailed": "Couldn't update pin",
   "actionStartTask": "Start Task",
   "actionResumeWork": "Resume Work",
   "actionSubmitReview": "Submit for Review",
@@ -326,9 +393,21 @@
   "commentsEditFailed": "Edit failed",
   "commentsDeleteTitle": "Delete comment",
   "commentsDeleteBody": "This comment will be permanently deleted.",
+  "commentsDeleteBodyWithReplies": "This comment and its replies will be permanently deleted.",
   "commentsEmpty": "No comments yet. Start the conversation!",
   "commentsAddHint": "Add a comment…",
   "commentsEdited": "edited",
+  "commentsReply": "Reply",
+  "commentsReplyingTo": "Replying to {name}",
+  "@commentsReplyingTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsCancelReply": "Cancel reply",
+  "commentsMentionSuggestions": "Mention a member",
   "attachPickerFailed": "Could not open the file picker",
   "attachUnreadableTitle": "File could not be read",
   "attachUnreadableMsg": "Couldn't read {name}. Try a different file or copy it to local storage first.",
@@ -440,6 +519,7 @@
   "editTaskHoursPositive": "Enter a positive number of hours",
   "editTaskEstimatedHours": "Estimated Hours",
   "editTaskTapAssign": "Tap to assign people",
+  "editTaskTags": "Tags",
   "editTaskCreate": "Create Task",
   "attachUnreadableBody": "Couldn't read {name}. Try a different file or copy it to local storage first.",
   "@attachUnreadableBody": {
@@ -509,5 +589,31 @@
   "pickerSearchHint": "Search by name or email…",
   "pickerNoUsers": "No users found.",
   "pickerLoadMoreFailed": "Could not load more",
-  "pageNotFound": "Page not found"
+  "pageNotFound": "Page not found",
+  "summaryTitle": "My week",
+  "summaryPreviousWeek": "Previous week",
+  "summaryNextWeek": "Next week",
+  "summaryCompleted": "Completed",
+  "summaryOverdue": "Overdue",
+  "summaryUpcoming": "Upcoming",
+  "summaryNoCompleted": "Nothing completed this week yet.",
+  "summaryNoOverdue": "No overdue tasks — nicely done.",
+  "summaryNoUpcoming": "Nothing due this week.",
+  "homeLinkMyWeek": "My week",
+  "savedFiltersSaveCurrent": "Save current filters",
+  "savedFiltersName": "Filter name",
+  "savedFiltersNameHint": "e.g. High priority in review",
+  "savedFiltersSaved": "Filter saved",
+  "savedFiltersSaveFailed": "Could not save the filter",
+  "savedFiltersDeleteTitle": "Delete filter",
+  "savedFiltersDeleteConfirm": "Delete the saved filter \"{name}\"?",
+  "@savedFiltersDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "savedFiltersDeleted": "Filter deleted",
+  "savedFiltersEmptyName": "Enter a name for this filter"
 }

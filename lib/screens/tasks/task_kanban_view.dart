@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/l10n.dart';
 import 'package:users/core/util/labels.dart';
 import 'package:users/models/task.dart';
@@ -120,7 +121,7 @@ class _TaskKanbanViewState extends State<TaskKanbanView> {
       width: 290,
       margin: const EdgeInsetsDirectional.only(end: 12),
       decoration: BoxDecoration(
-        color: Colors.grey.shade100,
+        color: context.appColors.fieldFill,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(

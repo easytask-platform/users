@@ -104,7 +104,7 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: context.appColors.background,
       appBar: AppBar(title: Text(context.l10n.homeStatMyTeam)),
       body: Column(
         children: [
@@ -145,7 +145,7 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
                                 }
                                 final user = _items[i];
                                 return Card(
-                                  color: Colors.white,
+                                  color: context.appColors.surface,
                                   elevation: 0.5,
                                   margin: const EdgeInsets.only(bottom: 8),
                                   shape: RoundedRectangleBorder(
@@ -159,8 +159,8 @@ class _MyTeamScreenState extends State<MyTeamScreen> {
                                     }),
                                     leading: CircleAvatar(
                                       backgroundColor: user.active
-                                          ? AppColors.primaryLight
-                                          : Colors.grey.shade400,
+                                          ? context.appColors.primaryLight
+                                          : context.appColors.faint,
                                       child: Text(
                                         user.fullName.isEmpty
                                             ? '?'

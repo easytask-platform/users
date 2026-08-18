@@ -235,6 +235,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profileLogoutFailed => 'فشل تسجيل الخروج';
 
   @override
+  String get profileChangePhoto => 'تغيير الصورة';
+
+  @override
+  String get profileRemovePhoto => 'إزالة الصورة';
+
+  @override
+  String get profilePhotoUpdated => 'تم تحديث الصورة الشخصية';
+
+  @override
+  String get profilePhotoRemoved => 'تمت إزالة الصورة الشخصية';
+
+  @override
+  String get profilePhotoUpdateFailed => 'فشل تحديث الصورة';
+
+  @override
+  String get profilePhotoTooLarge => 'يجب ألا يتجاوز حجم الصورة 2 ميغابايت';
+
+  @override
+  String get profileTheme => 'المظهر';
+
+  @override
+  String get profileThemeSystem => 'حسب النظام';
+
+  @override
+  String get profileThemeLight => 'فاتح';
+
+  @override
+  String get profileThemeDark => 'داكن';
+
+  @override
   String get profileLanguageEnglish => 'English';
 
   @override
@@ -569,6 +599,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasksAnyProject => 'أي مشروع';
 
   @override
+  String get tasksTag => 'الوسم';
+
+  @override
+  String get tasksAllTags => 'كل الوسوم';
+
+  @override
   String get tasksAssignee => 'المكلَّف';
 
   @override
@@ -637,6 +673,97 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskAssignees => 'المكلَّفون';
+
+  @override
+  String get taskChecklist => 'قائمة التحقق';
+
+  @override
+  String checklistProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String checklistProgressSemantics(int done, int total) {
+    return 'قائمة التحقق: أُنجز $done من $total';
+  }
+
+  @override
+  String get checklistAddHint => 'أضف عنصرًا إلى قائمة التحقق…';
+
+  @override
+  String get checklistEmpty => 'لا توجد عناصر في قائمة التحقق بعد.';
+
+  @override
+  String get checklistRename => 'إعادة تسمية';
+
+  @override
+  String get checklistRenameTitle => 'إعادة تسمية العنصر';
+
+  @override
+  String get checklistMoveUp => 'نقل لأعلى';
+
+  @override
+  String get checklistMoveDown => 'نقل لأسفل';
+
+  @override
+  String get checklistDeleteTitle => 'حذف عنصر قائمة التحقق؟';
+
+  @override
+  String checklistDeleteMessage(String title) {
+    return 'سيُحذف \"$title\" من قائمة تحقق هذه المهمة.';
+  }
+
+  @override
+  String get checklistUpdateFailed => 'فشل تحديث قائمة التحقق';
+
+  @override
+  String get taskBlockedBadge => 'معطّلة';
+
+  @override
+  String get taskBlockTooltip => 'وضع علامة معطّلة';
+
+  @override
+  String get taskUnblockTooltip => 'إزالة التعطيل';
+
+  @override
+  String get blockSheetTitle => 'تعطيل المهمة';
+
+  @override
+  String get blockSheetHint => 'ما الذي يعطّل هذه المهمة؟';
+
+  @override
+  String get blockReasonRequired => 'سبب التعطيل مطلوب.';
+
+  @override
+  String get blockConfirm => 'تعطيل';
+
+  @override
+  String get unblockTitle => 'إزالة تعطيل المهمة؟';
+
+  @override
+  String get unblockMessage =>
+      'سيُمسح سبب التعطيل وتعود المهمة قابلة للعمل من جديد.';
+
+  @override
+  String get taskBlockedNow => 'تم وضع علامة معطّلة على المهمة.';
+
+  @override
+  String get taskUnblockedNow => 'تمت إزالة التعطيل عن المهمة.';
+
+  @override
+  String get taskBlockFailed => 'تعذّر تحديث حالة التعطيل';
+
+  @override
+  String get homeDailyFocus => 'مهام التركيز اليومي';
+
+  @override
+  String get focusPinTooltip => 'تثبيت في مهام التركيز اليومي';
+
+  @override
+  String get focusUnpinTooltip => 'إزالة التثبيت من مهام التركيز اليومي';
+
+  @override
+  String get focusPinFailed => 'تعذّر تحديث التثبيت';
 
   @override
   String get actionStartTask => 'بدء المهمة';
@@ -723,6 +850,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get commentsDeleteBody => 'سيُحذف هذا التعليق نهائياً.';
 
   @override
+  String get commentsDeleteBodyWithReplies =>
+      'سيُحذف هذا التعليق وجميع الردود عليه نهائياً.';
+
+  @override
   String get commentsEmpty => 'لا توجد تعليقات بعد. ابدأ النقاش!';
 
   @override
@@ -730,6 +861,20 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get commentsEdited => 'معدَّل';
+
+  @override
+  String get commentsReply => 'رد';
+
+  @override
+  String commentsReplyingTo(String name) {
+    return 'رد على $name';
+  }
+
+  @override
+  String get commentsCancelReply => 'إلغاء الرد';
+
+  @override
+  String get commentsMentionSuggestions => 'الإشارة إلى عضو';
 
   @override
   String get attachPickerFailed => 'تعذر فتح منتقي الملفات';
@@ -914,6 +1059,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get editTaskTapAssign => 'انقر لإسناد أشخاص';
 
   @override
+  String get editTaskTags => 'الوسوم';
+
+  @override
   String get editTaskCreate => 'إنشاء المهمة';
 
   @override
@@ -1018,4 +1166,63 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pageNotFound => 'الصفحة غير موجودة';
+
+  @override
+  String get summaryTitle => 'أسبوعي';
+
+  @override
+  String get summaryPreviousWeek => 'الأسبوع السابق';
+
+  @override
+  String get summaryNextWeek => 'الأسبوع التالي';
+
+  @override
+  String get summaryCompleted => 'المكتملة';
+
+  @override
+  String get summaryOverdue => 'المتأخرة';
+
+  @override
+  String get summaryUpcoming => 'القادمة';
+
+  @override
+  String get summaryNoCompleted => 'لم تكتمل أي مهمة هذا الأسبوع بعد.';
+
+  @override
+  String get summaryNoOverdue => 'لا مهام متأخرة — أحسنت.';
+
+  @override
+  String get summaryNoUpcoming => 'لا مهام مستحقة هذا الأسبوع.';
+
+  @override
+  String get homeLinkMyWeek => 'أسبوعي';
+
+  @override
+  String get savedFiltersSaveCurrent => 'حفظ عوامل التصفية الحالية';
+
+  @override
+  String get savedFiltersName => 'اسم الفلتر';
+
+  @override
+  String get savedFiltersNameHint => 'مثال: أولوية عالية قيد المراجعة';
+
+  @override
+  String get savedFiltersSaved => 'تم حفظ الفلتر';
+
+  @override
+  String get savedFiltersSaveFailed => 'تعذّر حفظ الفلتر';
+
+  @override
+  String get savedFiltersDeleteTitle => 'حذف الفلتر';
+
+  @override
+  String savedFiltersDeleteConfirm(String name) {
+    return 'حذف الفلتر المحفوظ \"$name\"؟';
+  }
+
+  @override
+  String get savedFiltersDeleted => 'تم حذف الفلتر';
+
+  @override
+  String get savedFiltersEmptyName => 'أدخل اسماً لهذا الفلتر';
 }

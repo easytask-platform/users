@@ -50,22 +50,25 @@ class Labels {
     }
   }
 
+  /// P4-2 (D31): resolved against the active brightness so badges stay
+  /// readable in dark mode (same ambient-context pattern as [_l10n]).
   static Color statusColor(String value) {
+    final p = AppPalette.current;
     switch (value) {
       case 'TO_DO':
-        return AppColors.statusToDo;
+        return p.statusToDo;
       case 'IN_PROGRESS':
-        return AppColors.statusInProgress;
+        return p.statusInProgress;
       case 'IN_REVIEW':
-        return AppColors.statusInReview;
+        return p.statusInReview;
       case 'APPROVED':
-        return AppColors.statusApproved;
+        return p.statusApproved;
       case 'REOPENED':
-        return AppColors.statusReopened;
+        return p.statusReopened;
       case 'CANCELLED':
-        return AppColors.statusCancelled;
+        return p.statusCancelled;
       default:
-        return AppColors.statusToDo;
+        return p.statusToDo;
     }
   }
 
@@ -86,17 +89,18 @@ class Labels {
   }
 
   static Color priorityColor(String value) {
+    final p = AppPalette.current;
     switch (value) {
       case 'LOW':
-        return AppColors.statusToDo;
+        return p.statusToDo;
       case 'MEDIUM':
-        return AppColors.statusInProgress;
+        return p.statusInProgress;
       case 'HIGH':
-        return AppColors.warning;
+        return p.warning;
       case 'CRITICAL':
-        return AppColors.error;
+        return p.error;
       default:
-        return AppColors.statusToDo;
+        return p.statusToDo;
     }
   }
 

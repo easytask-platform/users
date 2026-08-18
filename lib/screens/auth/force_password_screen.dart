@@ -43,7 +43,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: context.appColors.surface,
         body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -51,7 +51,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const SizedBox(height: 48),
-                Icon(Icons.key_rounded, size: 64, color: AppColors.primary),
+                Icon(Icons.key_rounded, size: 64, color: context.appColors.primary),
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.forceTitle,
@@ -65,7 +65,7 @@ class _ForcePasswordScreenState extends State<ForcePasswordScreen> {
                 Text(
                   context.l10n.forceSubtitle(email),
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: context.appColors.muted),
                 ),
                 const SizedBox(height: 36),
                 SizedBox(

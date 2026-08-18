@@ -71,10 +71,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.appColors.surface,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.primary,
+        foregroundColor: context.appColors.primary,
         elevation: 0,
       ),
       body: SafeArea(
@@ -85,7 +85,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Icon(Icons.key_rounded, size: 64, color: AppColors.primary),
+                Icon(Icons.key_rounded, size: 64, color: context.appColors.primary),
                 const SizedBox(height: 16),
                 Text(
                   context.l10n.newPasswordTitle,
@@ -93,13 +93,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   style: Theme.of(context)
                       .textTheme
                       .displaySmall
-                      ?.copyWith(color: AppColors.primary),
+                      ?.copyWith(color: context.appColors.primary),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   context.l10n.newPasswordSubtitle,
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade600),
+                  style: TextStyle(color: context.appColors.muted),
                 ),
                 const SizedBox(height: 28),
                 TextFormField(
@@ -119,7 +119,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     suffixIcon: IconButton(
                       icon: Icon(
                         _obscure ? Icons.visibility : Icons.visibility_off,
-                        color: Colors.black54,
+                        color: context.appColors.muted,
                       ),
                       onPressed: () => setState(() => _obscure = !_obscure),
                     ),

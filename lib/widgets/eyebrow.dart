@@ -18,7 +18,7 @@ class Eyebrow extends StatelessWidget {
         fontSize: 10.5,
         fontWeight: FontWeight.w700,
         letterSpacing: 1.1,
-        color: color ?? AppColors.faint,
+        color: color ?? context.appColors.faint,
       ),
     );
   }

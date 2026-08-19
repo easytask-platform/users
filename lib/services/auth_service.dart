@@ -42,6 +42,11 @@ class AuthService {
         'newPassword': newPassword,
       });
 
+  /// First-login password set for a user still on a temporary password.
+  /// Authenticated; no current password needed (login already proved it).
+  Future<void> setFirstLoginPassword(String newPassword) =>
+      _api.post('/auth/first-login-password', body: {'newPassword': newPassword});
+
   Future<void> forgotPassword(String email) =>
       _api.post('/auth/forgot-password', body: {'email': email}, auth: false);
 

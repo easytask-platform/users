@@ -623,6 +623,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tasksApplyFilters => 'تطبيق التصفية';
 
   @override
+  String get tasksChangeStatus => 'تغيير الحالة';
+
+  @override
   String get tasksPermissionDenied => 'تم رفض الإذن';
 
   @override

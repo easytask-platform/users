@@ -622,6 +622,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksApplyFilters => 'Apply Filters';
 
   @override
+  String get tasksChangeStatus => 'Change status';
+
+  @override
   String get tasksPermissionDenied => 'Permission Denied';
 
   @override

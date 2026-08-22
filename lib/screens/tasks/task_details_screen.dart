@@ -501,25 +501,6 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
   }
 
   Widget _actionBar() {
-    String label(String target) {
-      switch (target) {
-        case 'IN_PROGRESS':
-          return _task!.status == 'TO_DO'
-              ? context.l10n.actionStartTask
-              : context.l10n.actionResumeWork;
-        case 'IN_REVIEW':
-          return context.l10n.actionSubmitReview;
-        case 'APPROVED':
-          return context.l10n.actionApprove;
-        case 'REOPENED':
-          return context.l10n.actionReopen;
-        case 'CANCELLED':
-          return context.l10n.actionCancelTask;
-        default:
-          return Labels.status(target);
-      }
-    }
-
     IconData icon(String target) {
       switch (target) {
         case 'IN_PROGRESS':
@@ -551,30 +532,53 @@ class _TaskDetailsScreenState extends State<TaskDetailsScreen>
             ),
           ],
         ),
-        child: Row(
-          children: [
-            for (final target in _availableTargets) ...[
-              Expanded(
-                child: ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: target == 'CANCELLED'
-                        ? context.appColors.error
-                        : Labels.statusColor(target),
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  onPressed:
-                      _changingStatus ? null : () => _changeStatus(target),
-                  icon: Icon(icon(target), size: 18),
-                  label: Text(
-                    label(target),
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+        child: PopupMenuButton<String>(
+          enabled: !_changingStatus,
+          onSelected: (target) => _changeStatus(target),
+          itemBuilder: (context) => [
+            for (final target in _availableTargets)
+              PopupMenuItem<String>(
+                value: target,
+                child: Row(
+                  children: [
+                    Icon(
+                      icon(target),
+                      size: 18,
+                      color: target == 'CANCELLED'
+                          ? context.appColors.error
+                          : Labels.statusColor(target),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(Labels.status(target)),
+                  ],
                 ),
               ),
-              if (target != _availableTargets.last) const SizedBox(width: 8),
-            ],
           ],
+          child: Container(
+            height: 48,
+            decoration: BoxDecoration(
+              color: _changingStatus
+                  ? context.appColors.primary.withValues(alpha: 0.6)
+                  : context.appColors.primary,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  context.l10n.tasksChangeStatus,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                const Icon(Icons.arrow_drop_down, color: Colors.white),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -1286,6 +1286,12 @@ abstract class AppLocalizations {
   /// **'Apply Filters'**
   String get tasksApplyFilters;
 
+  /// No description provided for @tasksChangeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Change status'**
+  String get tasksChangeStatus;
+
   /// No description provided for @tasksPermissionDenied.
   ///
   /// In en, this message translates to:

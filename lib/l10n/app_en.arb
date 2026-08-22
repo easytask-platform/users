@@ -261,6 +261,7 @@
   "tasksSelectedUser": "Selected user",
   "tasksOverdueOnly": "Overdue only",
   "tasksApplyFilters": "Apply Filters",
+  "tasksChangeStatus": "Change status",
   "tasksPermissionDenied": "Permission Denied",
   "tasksOwnTasksOnly": "You can only view your own tasks.",
   "kanbanLoadMoreFailed": "Could not load more",

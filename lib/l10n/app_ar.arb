@@ -198,6 +198,7 @@
   "tasksSelectedUser": "مستخدم محدد",
   "tasksOverdueOnly": "المتأخرة فقط",
   "tasksApplyFilters": "تطبيق التصفية",
+  "tasksChangeStatus": "تغيير الحالة",
   "tasksPermissionDenied": "تم رفض الإذن",
   "tasksOwnTasksOnly": "يمكنك عرض مهامك فقط.",
   "kanbanLoadMoreFailed": "تعذر تحميل المزيد",

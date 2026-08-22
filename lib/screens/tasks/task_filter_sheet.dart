@@ -22,16 +22,21 @@ class TaskFilterSheet extends StatefulWidget {
   /// Hidden when browsing inside a fixed project.
   final bool showProjectField;
 
+  /// Employees are scoped to their own tasks, so the assignee field is hidden.
+  final bool isEmployee;
+
   const TaskFilterSheet({
     super.key,
     required this.filters,
     this.showProjectField = true,
+    this.isEmployee = false,
   });
 
   static Future<TaskFilters?> show(
     BuildContext context, {
     required TaskFilters filters,
     bool showProjectField = true,
+    bool isEmployee = false,
   }) {
     return showModalBottomSheet<TaskFilters>(
       context: context,
@@ -39,6 +44,7 @@ class TaskFilterSheet extends StatefulWidget {
       builder: (context) => TaskFilterSheet(
         filters: filters.copy(),
         showProjectField: showProjectField,
+        isEmployee: isEmployee,
       ),
     );
   }
@@ -197,7 +203,7 @@ class _TaskFilterSheetState extends State<TaskFilterSheet> {
                 ],
               ),
             ],
-            if (_auth.can(Permissions.userRead)) ...[
+            if (!widget.isEmployee && _auth.can(Permissions.userRead)) ...[
               const SizedBox(height: 16),
               _label(context.l10n.tasksAssignee),
               InkWell(

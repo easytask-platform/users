@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'package:users/controllers/auth_controller.dart';
+import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/util/permissions.dart';
 import 'package:users/core/theme/app_colors.dart';
 import 'package:users/core/util/l10n.dart';
@@ -46,6 +47,10 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
   TaskFilters _filters = TaskFilters(sort: 'dueDate,asc');
   bool _fixedProject = false;
   String? _contextLabel;
+
+  /// Employees may only ever see their own tasks; the assignee filter is
+  /// hidden for them and any foreign assigneeId is overridden with their id.
+  bool get _isEmployee => _auth.role == 'EMPLOYEE';
 
   final List<Task> _items = [];
   bool _loading = true;
@@ -160,6 +165,9 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
   }
 
   void _applyArguments() {
+    // Employees are always scoped to their own tasks, regardless of args.
+    if (_isEmployee) _filters.assigneeId = _auth.user?.id;
+
     final args = widget.standalone ? Get.arguments : null;
     if (args is! Map) return;
     _filters.projectId = args['projectId'] as String?;
@@ -167,8 +175,23 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
     _filters.status = args['status'] as String?;
     if (args['mine'] == true) _filters.assigneeId = _auth.user?.id;
     if (args['assigneeId'] != null) {
-      _filters.assigneeId = args['assigneeId'] as String;
-      _contextLabel = args['assigneeName'] as String?;
+      if (_isEmployee && args['assigneeId'] != _auth.user?.id) {
+        // Deep-linked to someone else's tasks — deny and stay on our own.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          showApiError(
+            ApiException(
+              status: 403,
+              code: 'FORBIDDEN',
+              message: context.l10n.tasksOwnTasksOnly,
+            ),
+            title: context.l10n.tasksPermissionDenied,
+          );
+        });
+      } else {
+        _filters.assigneeId = args['assigneeId'] as String;
+        _contextLabel = args['assigneeName'] as String?;
+      }
     }
     if (args['overdue'] == true) _filters.overdue = true;
     switch (args['view']) {
@@ -235,9 +258,13 @@ class _TasksBrowseScreenState extends State<TasksBrowseScreen> {
       context,
       filters: _filters,
       showProjectField: !_fixedProject,
+      isEmployee: _isEmployee,
     );
     if (updated != null) {
       if (_fixedProject) updated.projectId = _filters.projectId;
+      // The sheet hides the assignee field for employees; re-pin it to self
+      // so a cleared/edited filter can never widen their scope.
+      if (_isEmployee) updated.assigneeId = _auth.user?.id;
       setState(() => _filters = updated);
       _load();
     }

@@ -176,7 +176,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navNotifications => 'الإشعارات';
 
   @override
-  String get navProfile => 'الملف الشخصي';
+  String get navProfile => 'حسابي';
 
   @override
   String get profileTitle => 'الملف الشخصي';
@@ -621,6 +621,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tasksApplyFilters => 'تطبيق التصفية';
+
+  @override
+  String get tasksPermissionDenied => 'تم رفض الإذن';
+
+  @override
+  String get tasksOwnTasksOnly => 'يمكنك عرض مهامك فقط.';
 
   @override
   String get kanbanLoadMoreFailed => 'تعذر تحميل المزيد';

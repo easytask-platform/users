@@ -622,6 +622,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tasksApplyFilters => 'Apply Filters';
 
   @override
+  String get tasksPermissionDenied => 'Permission Denied';
+
+  @override
+  String get tasksOwnTasksOnly => 'You can only view your own tasks.';
+
+  @override
   String get kanbanLoadMoreFailed => 'Could not load more';
 
   @override

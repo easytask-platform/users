@@ -1286,6 +1286,18 @@ abstract class AppLocalizations {
   /// **'Apply Filters'**
   String get tasksApplyFilters;
 
+  /// No description provided for @tasksPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Denied'**
+  String get tasksPermissionDenied;
+
+  /// No description provided for @tasksOwnTasksOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only view your own tasks.'**
+  String get tasksOwnTasksOnly;
+
   /// No description provided for @kanbanLoadMoreFailed.
   ///
   /// In en, this message translates to:

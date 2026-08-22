@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart' show MediaType;
 
 import 'package:users/core/api/api_exception.dart';
 import 'package:users/core/auth/token_storage.dart';
@@ -63,8 +64,8 @@ class ApiClient {
       final request = http.MultipartRequest(method, _uri(path));
       final access = await tokens.readAccessToken();
       if (access != null) request.headers['Authorization'] = 'Bearer $access';
-      request.files.add(
-          http.MultipartFile.fromBytes(field, bytes, filename: filename));
+      request.files.add(http.MultipartFile.fromBytes(field, bytes,
+          filename: filename, contentType: _inferContentType(filename)));
       // http.MultipartRequest has no native progress hook; report completion.
       onProgress?.call(0.0);
       final streamed = await request.send();
@@ -78,6 +79,34 @@ class ApiClient {
     }
     final response = await http.Response.fromStream(streamed);
     return _handle(response);
+  }
+
+  /// The `http` package tags multipart bytes as `application/octet-stream`
+  /// when no content-type is given, which the backend rejects (avatars must be
+  /// an image type; attachments must be an allowed type). Infer it from the
+  /// filename extension so the server sees the real MIME type.
+  static MediaType _inferContentType(String filename) {
+    final ext = filename.contains('.')
+        ? filename.split('.').last.toLowerCase()
+        : '';
+    const mimeByExt = {
+      'png': 'image/png',
+      'jpg': 'image/jpeg',
+      'jpeg': 'image/jpeg',
+      'gif': 'image/gif',
+      'webp': 'image/webp',
+      'pdf': 'application/pdf',
+      'doc': 'application/msword',
+      'docx':
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'xls': 'application/vnd.ms-excel',
+      'xlsx':
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'zip': 'application/zip',
+      'txt': 'text/plain',
+      'csv': 'text/csv',
+    };
+    return MediaType.parse(mimeByExt[ext] ?? 'application/octet-stream');
   }
 
   /// Raw byte download (attachment download). Returns body bytes.
